@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+.env
+.env.*
+!.env.example
+dist
+build
+.next
+.turbo
+.DS_Store
+/docs
+/spdd/analysis

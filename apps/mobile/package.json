@@ -1,0 +1,17 @@
+{
+  "name": "@ducktility/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"TODO: scaffold React Native app\"",
+    "build": "echo \"TODO: build mobile app\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"TODO: lint mobile app\""
+  },
+  "dependencies": {
+    "@ducktility/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "workspace:*"
+  }
+}
