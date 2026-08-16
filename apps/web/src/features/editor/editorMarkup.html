@@ -1,0 +1,52 @@
+<div class="app">
+  <div class="top">
+    <a class="hback" id="backBtn" href="/new" aria-label="이전 화면"></a>
+    <span class="crumb">내 템플릿 / <b id="crumbTitle">2026 하반기 ___ 취향표</b> ▾</span>
+    <span class="savetag" id="savetag">이 브라우저에 자동 저장</span>
+    <span class="sp"></span>
+    <button class="btn ghost" id="resetBtn">초기화</button>
+    <button class="btn ghost" id="jsonBtn">JSON</button>
+    <span class="fava">문</span>
+    <button class="btn ghost" id="pvBtn">▶ 미리보기</button>
+    <button class="btn primary" id="pubBtn">게시하기</button>
+  </div>
+  <div class="main">
+    <aside class="left">
+      <div class="ph" id="layersPh">레이어 <span class="phi" data-tip="맨 위 = 맨 앞 · 드래그로 순서 정렬 · 문항 순서 = 응답 순서 = 다인용 취합 순서">?</span></div>
+      <div id="layers"></div>
+      <div class="ph" id="addPh">블록 추가</div>
+      <div class="addgrid">
+        <button data-add="question"><i>⬚</i>문항 블럭</button>
+        <button data-add="text"><i>T</i>글</button>
+        <button data-add="image"><i>🖼</i>이미지</button>
+        <button data-add="spacer"><i>↕</i>여백</button>
+      </div>
+      <details class="keys"><summary>단축키</summary><div class="keygrid" id="keygrid"></div></details>
+      <a class="panelLink" href="/licenses#fonts" target="_blank" rel="noreferrer">폰트 · 오픈소스 라이선스</a>
+    </aside>
+    <div class="stage" id="stage">
+      <div class="stagein">
+        <div class="fname" id="fname"></div>
+        <div id="wrap" style="position:relative">
+          <div class="canvas" id="canvas"></div>
+          <div class="ova" id="ova"></div>
+          <div class="ova" id="meas"></div>
+        </div>
+      </div>
+      <div class="fbar">
+        <button class="on" title="선택">↖</button>
+        <span class="vd"></span>
+        <button data-add="question" title="문항 블럭">⬚</button>
+        <button data-add="text" title="글">T</button>
+        <button data-add="image" title="이미지">🖼</button>
+        <span class="vd"></span>
+        <button id="undoBtn" title="되돌리기 ⌘Z">↶</button>
+        <button id="redoBtn" title="다시 실행 ⌘⇧Z">↷</button>
+      </div>
+      <div class="zoomp"><button data-z="-1">−</button><span id="zoomVal">100%</span><button data-z="1">＋</button></div>
+    </div>
+    <aside class="right" id="props"></aside>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast"></div>

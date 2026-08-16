@@ -1,11 +1,19 @@
 import type { ReactNode } from 'react';
-import { Pressable, Text, type PressableProps, type TextStyle, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  Text,
+  type PressableProps,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
 
 type ButtonVariant = 'primary' | 'secondary';
 
-type SharedButtonProps = PressableProps & {
+type SharedButtonProps = Omit<PressableProps, 'style'> & {
   children: ReactNode;
   variant?: ButtonVariant;
+  style?: StyleProp<ViewStyle>;
 };
 
 const baseStyle: ViewStyle = {

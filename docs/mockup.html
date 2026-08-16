@@ -1,0 +1,1696 @@
+<title>취향표 플랫폼 개편 목업</title>
+<style>
+  :root {
+    --brand: #3377ff;
+    --brand-50: #f0f5ff;
+    --brand-100: #e0eaff;
+    --brand-600: #2563eb;
+    --fg: #191f28;              /* Ink — 토스 그레이 램프(쿨 뉴트럴) */
+    --g50: #f2f4f6; --g100: #e5e8eb; --g200: #d1d6db; --g400: #8b95a1; --g500: #6b7684; --g600: #4e5968;
+    --ok: #16a34a; --ok-bg: #ecfdf3;
+    --danger: #e5484d;
+    --page-bg: #eef1f4;
+    --page-fg: #191f28;
+    --page-mut: #6b7684;
+    --panel: #ffffff;
+    --panel-line: #e5e8eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page-bg:#17171c; --page-fg:#4f5051; --page-mut:#9aa2ac; --panel:#202027; --panel-line:#2c2c35; }
+  }
+  :root[data-theme="dark"] { --page-bg:#17171c; --page-fg:#e8eaed; --page-mut:#9aa2ac; --panel:#202027; --panel-line:#2c2c35; }
+  :root[data-theme="light"] { --page-bg:#eef1f4; --page-fg:#191f28; --page-mut:#6b7684; --panel:#ffffff; --panel-line:#e5e8eb; }
+
+  body {
+    background: var(--page-bg);
+    color: var(--page-fg);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  /* ---------- page chrome ---------- */
+  .hero { max-width: 720px; margin-bottom: 20px; }
+  .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--brand); text-transform: uppercase; }
+  .hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin: 8px 0 10px; text-wrap: balance; }
+  .hero p { color: var(--page-mut); font-size: 15px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .meta span { font-size: 12px; font-weight: 600; color: var(--page-mut); background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 5px 12px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 44px; max-width: 980px; }
+  .toc a { font-size: 12px; font-weight: 700; color: var(--page-mut); background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+  .toc a b { color: var(--brand); font-weight: 800; margin-right: 4px; }
+  .toc a:hover { border-color: var(--brand); color: var(--page-fg); }
+
+  section.step { margin-bottom: 72px; scroll-margin-top: 24px; }
+  .step-head { max-width: 720px; margin-bottom: 24px; }
+  .step-head .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--brand); }
+  .step-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; }
+  .step-head p { color: var(--page-mut); font-size: 14.5px; margin: 0; }
+
+  .shelf { display: flex; gap: 28px; align-items: flex-start; overflow-x: auto; padding: 4px 4px 20px; }
+  .unit { flex-shrink: 0; }
+  .unit .cap { margin-top: 12px; width: 340px; font-size: 12.5px; color: var(--page-mut); }
+  .unit .cap b { color: var(--page-fg); font-weight: 700; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; max-width: 980px; margin-top: 6px; }
+  .note { display: flex; gap: 9px; font-size: 13px; color: var(--page-mut); align-items: baseline; }
+  .note::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; border-radius: 99px; background: var(--brand); transform: translateY(-1px); }
+  .note b { color: var(--page-fg); font-weight: 700; }
+
+  /* ---------- phone frame (앱은 라이트 전용) ---------- */
+  .phone {
+    width: 340px; background: #fff; color: var(--fg);
+    border-radius: 26px; border: 1px solid var(--panel-line);
+    box-shadow: 0 12px 32px rgba(16, 24, 40, .10);
+    overflow: hidden; font-size: 14px;
+  }
+  .appbar { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
+  .wordmark { font-weight: 800; font-size: 15px; }
+  .wordmark small { color: var(--brand); }
+  .appbar .sp { flex: 1; }
+  .icirc { width: 30px; height: 30px; border-radius: 99px; background: var(--g50); border: 1px solid var(--g100); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--g500); }
+  .body { padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+  .chips { display: flex; gap: 6px; overflow: hidden; }
+  .chip { flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--g500); background: var(--g50); border-radius: 999px; padding: 6px 11px; }
+  .chip.on { background: var(--fg); color: #fff; }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; padding: 13px; font-weight: 700; font-size: 14px; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.ghost { background: var(--g50); color: var(--g600); }
+  .btn.kakao { background: #fee500; color: #191919; }
+  .btn.white { background: #fff; border: 1px solid var(--g100); color: var(--fg); }
+  .btn.line { border: 1px dashed var(--g200); color: var(--g500); font-weight: 600; }
+
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+  .pill.live { background: var(--ok-bg); color: var(--ok); }
+  .pill.live::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: var(--ok); }
+  .pill.off { background: var(--g100); color: var(--g500); }
+  .pill.brand { background: var(--brand-50); color: var(--brand-600); }
+
+  .h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+  .h2 { font-size: 15px; font-weight: 700; }
+  .sub { font-size: 12.5px; color: var(--g400); }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .sp { flex: 1; }
+
+  .field { background: var(--g50); border: 1px solid var(--g100); border-radius: 12px; padding: 12px 13px; font-size: 13.5px; color: var(--g400); display: flex; align-items: center; gap: 8px; }
+  .field b { color: var(--fg); font-weight: 600; }
+  .flabel { font-size: 12px; font-weight: 700; color: var(--g600); margin-bottom: -6px; }
+
+  .avatar { width: 30px; height: 30px; border-radius: 99px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; }
+  .avatar.lg { width: 52px; height: 52px; font-size: 17px; }
+  .a1 { background: linear-gradient(135deg,#f9a8d4,#f472b6); } .a2 { background: linear-gradient(135deg,#93c5fd,#60a5fa); }
+  .a3 { background: linear-gradient(135deg,#fcd34d,#fbbf24); } .a4 { background: linear-gradient(135deg,#a7f3d0,#34d399); }
+  .a5 { background: linear-gradient(135deg,#c4b5fd,#a78bfa); }
+
+  /* 취향표 셀 (사진 자리 = 그라데이션 플레이스홀더) */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .pcell { display: block; aspect-ratio: 1; border-radius: 9px; position: relative; overflow: hidden; }
+  .pcell .tag { position: absolute; right: 4px; bottom: 4px; background: rgba(25,31,40,.85); color: #fff; font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; letter-spacing: 0; }
+  .pcell.empty { background: var(--g50); border: 1.5px dashed var(--g200); }
+  .pcell.empty .tag { background: var(--g200); color: var(--g600); }
+  .g1 { background: linear-gradient(140deg,#fbcfe8,#f9a8d4 55%,#fda4af); } .g2 { background: linear-gradient(140deg,#bfdbfe,#93c5fd 55%,#a5b4fc); }
+  .g3 { background: linear-gradient(140deg,#fde68a,#fcd34d 55%,#fdba74); } .g4 { background: linear-gradient(140deg,#bbf7d0,#86efac 55%,#6ee7b7); }
+  .g5 { background: linear-gradient(140deg,#ddd6fe,#c4b5fd 55%,#f0abfc); } .g6 { background: linear-gradient(140deg,#e2e8f0,#cbd5e1 55%,#94a3b8); }
+  .selcell { outline: 2.5px solid var(--brand); outline-offset: 1.5px; }
+  .selbox { outline: 2px solid var(--brand); outline-offset: 4px; position: relative; }
+  .selbox::after { content: ""; position: absolute; right: -8px; bottom: -8px; width: 7px; height: 7px; background: #fff; border: 1.5px solid var(--brand); border-radius: 2px; }
+
+  .card { border: 1px solid var(--g100); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .tcard { border: 1px solid var(--g100); border-radius: 16px; overflow: hidden; }
+  .tcard .thumb { padding: 10px; background: var(--g50); }
+  /* 갤러리 썸네일은 단조로운 톤 — 알록달록한 셀은 실제 캔버스 화면에서만 */
+  .thumb .pcell { background: linear-gradient(140deg,#e6eaef,#dbe1e8 55%,#cdd5de); }
+  .thumb .pcell:nth-child(even) { background: linear-gradient(140deg,#dfe4ea,#d2d9e2 55%,#c4cdd9); }
+  .tcard .info { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 3px; }
+  .tcard .tt { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .tcard .by { font-size: 11px; color: var(--g400); }
+
+  .divider { height: 1px; background: var(--g100); margin: 2px 0; }
+
+  .qitem { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--g100); border-radius: 14px; padding: 12px; }
+  .qnum { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: .04em; }
+  .srcpill { font-size: 10px; font-weight: 700; color: var(--g500); background: var(--g50); border-radius: 5px; padding: 2px 6px; }
+
+  .track { display: flex; align-items: center; gap: 9px; border-radius: 9px; padding: 7px 9px; }
+  .track.on { background: var(--brand-50); }
+  .cover { width: 34px; height: 34px; border-radius: 6px; flex-shrink: 0; }
+  .track .t { font-size: 12.5px; font-weight: 700; }
+  .track .a { font-size: 11px; color: var(--g400); }
+
+  .mrow { display: flex; align-items: center; gap: 7px; }
+  .mrow .mc { width: 34px; height: 34px; border-radius: 7px; }
+  .mrow .nm { font-size: 11px; font-weight: 700; width: 34px; }
+
+  .credit { text-align: center; font-size: 10px; color: var(--g400); letter-spacing: .02em; }
+
+  /* 검색 · 카탈로그 인물 행 */
+  .person { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--g50); }
+  .person:last-child { border-bottom: 0; }
+  .person .nm2 { font-size: 13.5px; font-weight: 700; }
+  .person .al { font-size: 11px; color: var(--g400); }
+  .person .ck { margin-left: auto; color: var(--brand); font-weight: 800; font-size: 14px; }
+
+  /* 통계 카드 (내 템플릿) */
+  .stats { display: flex; gap: 7px; }
+  .stat { flex: 1; background: var(--g50); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+  .stat b { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat b small { font-size: 10px; color: var(--ok); font-weight: 800; margin-left: 3px; }
+  .stat span { font-size: 10.5px; color: var(--g400); font-weight: 600; }
+
+  .done { width: 56px; height: 56px; border-radius: 99px; background: var(--brand-50); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; margin: 10px auto 0; }
+
+  /* ---------- desktop frame (에디터) ---------- */
+  .desktop {
+    width: 100%; max-width: 1000px; background: #fff; color: var(--fg);
+    border-radius: 16px; border: 1px solid var(--panel-line);
+    box-shadow: 0 12px 32px rgba(16,24,40,.10); overflow: hidden; font-size: 13px;
+  }
+  .dtop { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--g100); }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 9px; height: 9px; border-radius: 99px; background: var(--g100); display: block; }
+  .dgrid { display: grid; grid-template-columns: 250px minmax(0,1fr) 270px; min-height: 480px; }
+  .dgrid.short { min-height: 400px; }
+  .dpanel { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .dpanel.l { border-right: 1px solid var(--g100); }
+  .dpanel.r { border-left: 1px solid var(--g100); }
+  .dpanel .ph { font-size: 11px; font-weight: 800; color: var(--g400); letter-spacing: .08em; }
+  .dcanvas { background: var(--g50); display: flex; align-items: center; justify-content: center; padding: 22px; position: relative; overflow: hidden; }
+  .dcanvas::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--g100) 1px, transparent 1px), linear-gradient(90deg, var(--g100) 1px, transparent 1px); background-size: 24px 24px; opacity: .45; }
+  .dcanvas > * { position: relative; z-index: 1; }
+  .block { border: 1px solid var(--g100); border-radius: 9px; padding: 9px 11px; font-size: 12.5px; font-weight: 600; color: var(--g600); display: flex; align-items: center; gap: 7px; }
+  .block.on { border-color: var(--brand); background: var(--brand-50); color: var(--brand-600); }
+  .block .k { font-size: 10px; font-weight: 700; color: var(--g400); margin-left: auto; }
+  .toolrow { display: flex; gap: 6px; align-items: center; padding: 6px; border: 1px solid var(--g100); border-radius: 10px; background: #fff; }
+  .toolbtn { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: var(--g500); font-weight: 800; font-size: 12px; }
+  .toolbtn.on { background: var(--fg); color: #fff; }
+  .layerline { border: 1px solid transparent; border-radius: 8px; padding: 7px 8px; font-size: 12px; font-weight: 650; color: var(--g600); display: flex; align-items: center; gap: 7px; }
+  .layerline.on { border-color: var(--brand); background: var(--brand-50); color: var(--brand-600); }
+  .layerline .act { margin-left: auto; display: flex; gap: 5px; color: var(--g400); font-size: 11px; }
+  .prop-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prop-title b { font-size: 13px; }
+  .qrow { display: flex; align-items: center; gap: 7px; font-size: 12px; padding: 6px 8px 6px 22px; color: var(--g600); }
+  .qrow .srcpill { margin-left: auto; }
+  .swatches { display: flex; gap: 6px; }
+  .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.06); }
+  .sw.on { outline: 2px solid var(--brand); outline-offset: 1.5px; }
+  .seg { display: flex; background: var(--g50); border-radius: 8px; padding: 3px; }
+  .seg span { flex: 1; text-align: center; font-size: 11px; font-weight: 700; color: var(--g400); padding: 5px 0; border-radius: 6px; }
+  .seg span.on { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .radio { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--g600); padding: 4px 0; }
+  .radio i { width: 15px; height: 15px; border-radius: 99px; border: 1.5px solid var(--g200); display: block; flex-shrink: 0; }
+  .radio.on i { border: 4.5px solid var(--brand); }
+  .radio small { color: var(--g400); margin-left: auto; font-size: 11px; }
+
+  .canvas-doc { background: #fff7fa; border-radius: 12px; padding: 16px; width: 300px; box-shadow: 0 4px 16px rgba(0,0,0,.07); display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .snapline-x, .snapline-y { position: absolute; background: var(--brand); opacity: .75; pointer-events: none; }
+  .snapline-x { left: -26px; right: -26px; height: 1px; top: 50%; }
+  .snapline-y { top: -26px; bottom: -26px; width: 1px; left: 50%; }
+  .handle { position: absolute; width: 7px; height: 7px; border: 1.5px solid var(--brand); background: #fff; border-radius: 2px; }
+  .handle.tl { left: -4px; top: -4px; } .handle.tr { right: -4px; top: -4px; } .handle.bl { left: -4px; bottom: -4px; } .handle.br { right: -4px; bottom: -4px; }
+  .canvas-doc .ttl { font-size: 14px; font-weight: 800; }
+  .canvas-doc .ttl u { text-decoration-color: #f472b6; }
+
+  /* ---------- figma풍 에디터 크롬 ---------- */
+  .ftop { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--g100); font-size: 12.5px; }
+  .ftop .crumb { color: var(--g400); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .ftop .crumb b { color: var(--fg); font-weight: 800; }
+  .ftop .crumb .sl { color: var(--g200); }
+  .ftop .crumb .dn { color: var(--g400); font-size: 10px; }
+  .savetag { font-size: 11px; color: var(--g400); font-weight: 600; }
+  .fava { width: 24px; height: 24px; border-radius: 99px; background: linear-gradient(135deg,#f9a8d4,#f472b6); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff; }
+  .fcanvas { background: #eceef1; position: relative; display: flex; align-items: center; justify-content: center; padding: 46px 30px 58px; overflow: hidden; }
+  .rul { position: absolute; background: #fbfcfd; z-index: 2; }
+  .rul.x { top: 0; left: 14px; right: 0; height: 14px; border-bottom: 1px solid var(--g100); background-image: repeating-linear-gradient(90deg, var(--g200) 0 1px, transparent 1px 40px); }
+  .rul.y { top: 14px; left: 0; bottom: 0; width: 14px; border-right: 1px solid var(--g100); background-image: repeating-linear-gradient(180deg, var(--g200) 0 1px, transparent 1px 40px); }
+  .rul.c { top: 0; left: 0; width: 14px; height: 14px; border-right: 1px solid var(--g100); border-bottom: 1px solid var(--g100); z-index: 3; }
+  .zoom { position: absolute; right: 10px; top: 24px; background: #fff; border: 1px solid var(--g100); border-radius: 8px; font-size: 10.5px; font-weight: 700; color: var(--g500); padding: 4px 9px; z-index: 3; }
+  .fbar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--g100); border-radius: 13px; padding: 4px; box-shadow: 0 8px 24px rgba(16,24,40,.14); z-index: 3; }
+  .fbar .vd { width: 1px; height: 18px; background: var(--g100); margin: 0 4px; }
+  .fname { position: absolute; top: -19px; left: 0; right: 0; display: flex; align-items: baseline; gap: 6px; font-size: 9.5px; font-weight: 700; color: var(--g500); letter-spacing: 0; white-space: nowrap; }
+  .fname small { font-weight: 600; color: var(--g400); font-size: 9px; }
+  .szbadge { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); background: var(--brand); color: #fff; font-size: 9px; font-weight: 800; padding: 2.5px 7px; border-radius: 4px; letter-spacing: .02em; white-space: nowrap; z-index: 3; }
+  .dist { position: absolute; left: 50%; width: 1px; background: #f43f5e; z-index: 3; }
+  .dist::before, .dist::after { content: ""; position: absolute; left: -3px; width: 7px; height: 1px; background: #f43f5e; }
+  .dist::before { top: 0; } .dist::after { bottom: 0; }
+  .dist b { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); background: #f43f5e; color: #fff; font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 3px; line-height: 1.3; }
+  .dist.h { height: 1px; }
+  .dist.h::before, .dist.h::after { top: -3px; width: 1px; height: 7px; }
+  .dist.h::before { left: 0; } .dist.h::after { left: auto; right: 0; }
+  .dist.h b { left: 50%; top: 8px; transform: translate(-50%, 0); }
+  .lrow { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; color: var(--g600); padding: 5px 8px; border-radius: 7px; }
+  .lrow .cr { width: 10px; font-size: 8px; color: var(--g400); flex-shrink: 0; text-align: center; }
+  .lrow .ic2 { width: 15px; text-align: center; font-size: 10px; font-weight: 800; color: var(--g400); flex-shrink: 0; }
+  .lrow.on { background: var(--brand-50); color: var(--brand-600); }
+  .lrow.on .ic2, .lrow.on .cr { color: var(--brand-600); }
+  .lrow .act { margin-left: auto; display: flex; gap: 6px; color: var(--g400); font-size: 10px; }
+  .lrow .srcpill { margin-left: auto; }
+  .lrow.d1 { margin-left: 13px; } .lrow.d2 { margin-left: 26px; }
+  .addgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .addgrid .block { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: 10.5px; justify-content: center; text-align: center; }
+  .addgrid .block i { font-style: normal; font-size: 14px; }
+  .psec { display: flex; flex-direction: column; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--g50); }
+  .psec.nb { border-bottom: 0; }
+  .psec .pt { display: flex; align-items: center; font-size: 11px; font-weight: 800; color: var(--g600); letter-spacing: .02em; }
+  .psec .pt .padd { margin-left: auto; color: var(--g400); font-weight: 800; font-size: 13px; }
+  .alnrow { display: flex; justify-content: space-between; background: var(--g50); border-radius: 8px; padding: 3px 6px; }
+  .alnrow span { width: 26px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--g500); font-size: 11px; }
+  .alnrow span.on { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .frow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fin { display: flex; align-items: center; gap: 7px; background: var(--g50); border-radius: 7px; padding: 6px 9px; font-size: 11.5px; color: var(--fg); }
+  .fin > span { color: var(--g400); font-size: 9.5px; font-weight: 800; flex-shrink: 0; }
+  .fin b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fin .st { margin-left: auto; font-size: 10px; letter-spacing: .1em; }
+  .fin.mut b { color: var(--g400); font-weight: 600; }
+  .fillrow { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .fillrow .sw { flex-shrink: 0; }
+  .fillrow .hex { font-weight: 700; }
+  .fillrow .d { color: var(--g400); }
+  .fillrow .op { margin-left: auto; color: var(--g400); font-size: 10px; display: flex; gap: 8px; }
+  .varchip { display: inline-flex; align-items: center; gap: 3px; background: var(--g100); border-radius: 4px; padding: 1.5px 5px; font-size: 9px; font-weight: 700; color: var(--g500); letter-spacing: 0; }
+
+  /* ---------- 모바일 에디터 · 꾸미기 컨트롤 ---------- */
+  .lays { display: flex; gap: 10px; }
+  .lay { flex: 1; border: 1.5px solid var(--g100); border-radius: 12px; padding: 9px; display: flex; flex-direction: column; gap: 7px; align-items: center; }
+  .lay.on { border-color: var(--brand); background: var(--brand-50); }
+  .lay .nm { font-size: 11px; font-weight: 700; color: var(--g500); }
+  .lay.on .nm { color: var(--brand-600); }
+  .layprev { width: 54px; height: 54px; display: grid; gap: 3px; }
+  .layprev i { background: var(--g200); border-radius: 3px; display: block; }
+  .lay.on .layprev i { background: var(--brand); opacity: .55; }
+  .lp-grid { grid-template-columns: repeat(3, 1fr); }
+  .lp-mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
+  .lp-mosaic i.w { grid-column: span 2; }
+  .lp-rows { grid-template-columns: 1fr; }
+  .lp-cols { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+
+  .srccard { display: flex; align-items: center; gap: 11px; border: 1.5px solid var(--g100); border-radius: 12px; padding: 11px 12px; }
+  .srccard.on { border-color: var(--brand); background: var(--brand-50); }
+  .srccard .ic { width: 36px; height: 36px; border-radius: 9px; background: var(--g50); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .srccard.on .ic { background: #fff; }
+  .srccard .t { font-size: 13px; font-weight: 700; }
+  .srccard .d { font-size: 11px; color: var(--g400); }
+
+  .ctl { display: flex; flex-direction: column; gap: 8px; }
+  .ctl .lb { display: flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--g600); }
+  .ctl .lb small { margin-left: auto; font-weight: 600; color: var(--g400); font-size: 11px; }
+  .slider { height: 4px; background: var(--g100); border-radius: 99px; position: relative; }
+  .slider b { position: absolute; top: 0; left: 0; height: 100%; border-radius: 99px; background: var(--brand); }
+  .slider i { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 17px; height: 17px; background: #fff; border: 2px solid var(--brand); border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .tog { width: 38px; height: 23px; border-radius: 99px; background: var(--brand); position: relative; flex-shrink: 0; }
+  .tog i { position: absolute; right: 2.5px; top: 2.5px; width: 18px; height: 18px; background: #fff; border-radius: 99px; }
+  .sheet { border-top: 1px solid var(--g100); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(16,24,40,.08); padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 13px; }
+  .grab { width: 36px; height: 4px; border-radius: 99px; background: var(--g100); margin: 4px auto 0; }
+  .tabbar { display: flex; border-top: 1px solid var(--g100); }
+  .tabbar span { flex: 1; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--g400); padding: 10px 0 12px; }
+  .tabbar span.on { color: var(--brand); }
+  .tabbar span::before { content: attr(data-ic); display: block; font-size: 15px; margin-bottom: 2px; }
+
+  /* ---------- journey(sequence) · 확장 블록 ---------- */
+  .jrow { display: flex; align-items: center; gap: 10px; border: 1px solid var(--g100); border-radius: 12px; padding: 8px 10px; }
+  .jc { width: 40px; height: 40px; border-radius: 99px; flex-shrink: 0; }
+  .snake { display: flex; flex-direction: column; gap: 12px; background: var(--g50); border-radius: 12px; padding: 16px 12px 12px; position: relative; }
+  .snake.paper { background: #fafbfc; }
+  .snake .r { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+  .snake .r.rev { flex-direction: row-reverse; }
+  .snake .n { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; font-weight: 600; color: var(--g500); letter-spacing: 0; }
+  .snake .c { width: 34px; height: 34px; border-radius: 99px; display: block; }
+  .snake .ln { flex: 1; height: 0; border-top: 1.5px solid var(--g200); margin: 0 4px; transform: translateY(-8px); }
+  .snake .gg { color: var(--g400); font-weight: 800; font-size: 12px; letter-spacing: -1px; transform: translateY(-8px); }
+  .snake .cur { color: var(--brand-600); font-weight: 800; }
+  .snake .cur .c { box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--brand); }
+  .arc { position: absolute; width: 18px; border: 1.5px solid var(--g200); }
+  .arc.r { right: 2px; border-left: 0; border-radius: 0 22px 22px 0; }
+  .arc.l { left: 2px; border-right: 0; border-radius: 22px 0 0 22px; }
+  /* journey 다인용 — 행 = 응답자, 같은 대상으로 수렴 */
+  .jm { display: flex; flex-direction: column; gap: 12px; }
+  .jm .jr { display: flex; align-items: center; gap: 5px; }
+  .jm .hd2 { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 34px; flex-shrink: 0; font-size: 8px; font-weight: 700; color: var(--g600); letter-spacing: 0; margin-right: 3px; }
+  .jm .n { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 32px; flex-shrink: 0; font-size: 8px; font-weight: 600; color: var(--g500); letter-spacing: 0; }
+  .jm .c2 { width: 26px; height: 26px; border-radius: 99px; }
+  .jm .ar { color: var(--g200); font-size: 9px; font-weight: 800; transform: translateY(-6px); }
+  .jm .lar { flex: 1; min-width: 12px; height: 0; border-top: 1.5px solid #f59e0b; position: relative; transform: translateY(-6px); }
+  .jm .lar::after { content: ""; position: absolute; right: -1px; top: -4.5px; border: 4px solid transparent; border-left-color: #f59e0b; }
+  .jm .fin { color: var(--fg); font-weight: 800; width: auto; min-width: 36px; }
+  .mx { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+  .mx span { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; border-radius: 6px; background: var(--g50); color: var(--g500); letter-spacing: 0; }
+  .mx .hd { background: #fff; border: 1px solid var(--g100); color: var(--fg); font-size: 9.5px; }
+  .mx .dg { background: #fff; border: 1px dashed var(--g100); color: var(--g200); }
+  .lg { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--g600); background: var(--g50); border-radius: 999px; padding: 5px 10px; }
+  .lg i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .lg.on { outline: 1.5px solid var(--brand); background: var(--brand-50); }
+  .tbl { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 4px; }
+  .tbl .th { font-size: 10.5px; font-weight: 800; color: var(--g500); display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--g100); border-radius: 7px; padding: 7px 2px; text-align: center; }
+  .tbl .td { font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 7px; padding: 9px 4px; background: var(--g50); color: var(--g600); text-align: center; }
+
+  /* ---------- 라벨 위치 · 스타일 조합 프리뷰 ---------- */
+  .demo { background: #fff; color: var(--fg); border: 1px solid var(--panel-line); border-radius: 16px; box-shadow: 0 12px 32px rgba(16,24,40,.10); padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; max-width: 1000px; }
+  .demo .dh { font-size: 11px; font-weight: 800; color: var(--g400); letter-spacing: .08em; }
+  .vrow { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+  .vt { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .vt .box { width: 86px; display: flex; flex-direction: column; gap: 4px; }
+  .vt .vn { font-size: 11px; font-weight: 700; color: var(--g500); letter-spacing: 0; }
+  .vt .vn b { color: var(--brand); }
+  .qlab { font-size: 10px; font-weight: 700; letter-spacing: 0; }
+  .qchip { display: inline-flex; align-self: flex-start; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fce7f3; color: #9d174d; letter-spacing: 0; }
+  .ansin { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0 4px; background: linear-gradient(to top, rgba(27,29,31,.6), transparent); color: #fff; font-size: 9px; font-weight: 700; text-align: center; letter-spacing: 0; }
+  .ansb { font-size: 9.5px; font-weight: 600; color: var(--g500); text-align: center; letter-spacing: 0; }
+
+  .foot { color: var(--page-mut); font-size: 12.5px; border-top: 1px solid var(--panel-line); padding-top: 20px; max-width: 720px; }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">REDESIGN.md → MOCKUP · 전체 화면판</div>
+    <h1>취향표 템플릿 플랫폼, 개편 후의 모든 화면</h1>
+    <p>실제 데이터 없이 흐름 전체를 담은 목업입니다. 탐색 → 로그인 → 총대 → 응답 → 결과·공유 → 프로필 → 에디터 → 확장 블록까지, 토스·세탁특공대 계열의 디자인 언어로 — 쿨 뉴트럴 그레이 램프 위에 표가 주인공, 블루(#3377FF)는 액션·선택 신호로만.</p>
+    <div class="meta">
+      <span>토스·세탁특공대 스타일 — 쿨 뉴트럴</span><span>블루 = 액션 신호만</span><span>앱 화면은 라이트 고정</span><span>ko / en / ja</span><span>모든 인명·수치는 가짜</span>
+    </div>
+    <nav class="toc">
+      <a href="#s1"><b>1</b>탐색·검색</a>
+      <a href="#s2"><b>2</b>로그인·계정</a>
+      <a href="#s3"><b>3</b>총대 플로우</a>
+      <a href="#s4"><b>4</b>응답자 플로우</a>
+      <a href="#s5"><b>5</b>결과·공유</a>
+      <a href="#s6"><b>6</b>프로필·마이페이지</a>
+      <a href="#s7"><b>7</b>에디터 PC</a>
+      <a href="#s8"><b>8</b>에디터 모바일·게시</a>
+      <a href="#s9"><b>9</b>확장 블록</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================ STEP 1 -->
+  <section class="step" id="s1">
+    <div class="step-head">
+      <div class="eyebrow">STEP 1 · 탐색 · 검색</div>
+      <h2>홈 = 템플릿 갤러리, 검색은 템플릿·인물 통합</h2>
+      <p>그룹별 진입점 대신 해시태그 갤러리 — 팬덤은 자기 태그(#라이즈 #하이큐)로 만들고 모입니다. official 템플릿과 유저 제작 템플릿이 같은 구조로 나란히 놓이고, 검색 하나로 템플릿과 인물을 함께 찾습니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><span class="icirc">⌕</span><span class="icirc">A</span></div>
+          <div class="body">
+            <div class="chips"><span class="chip on">전체</span><span class="chip">#라이즈</span><span class="chip">#스트레이키즈</span><span class="chip">#하이큐</span><span class="chip">#침착맨</span><span class="chip">#연말결산</span></div>
+            <div class="row"><span class="h2">인기 템플릿</span><span class="sp"></span><span class="sub">최신순 ↓</span></div>
+            <div class="grid2">
+              <div class="tcard">
+                <div class="thumb"><div class="grid3"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g2"></i><i class="pcell g1"></i><i class="pcell g4"></i></div></div>
+                <div class="info"><span class="tt">2026 하반기 ___ 취향표</span><span class="by">@moonrise_psd · 참여 1,247</span></div>
+              </div>
+              <div class="tcard">
+                <div class="thumb"><div class="grid3"><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div>
+                <div class="info"><span class="tt">우리는 어디를 건너 하나가 되었는가</span><span class="by"><span class="pill brand">official</span> · 참여 8,932</span></div>
+              </div>
+              <div class="tcard">
+                <div class="thumb"><div class="grid2"><i class="pcell g3"></i><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g4"></i></div></div>
+                <div class="info"><span class="tt">최애 CP 외견 고찰표</span><span class="by">@yozora_39 · 참여 402</span></div>
+              </div>
+              <div class="tcard">
+                <div class="thumb"><div class="grid2"><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i><i class="pcell g2"></i></div></div>
+                <div class="info"><span class="tt">밴드 라이브 취향표</span><span class="by">@ampsound_ · 참여 96</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>홈 갤러리.</b> 카드에 제작자 핸들과 참여 수(social proof)가 붙는다. 분류는 자유 해시태그(인기순 동적 칩) — 고정 카테고리 없음(2026-07-10). 태그가 기존 제공 그룹과 매치되면 그 태그 모아보기 상단에 공식 기본 취향표 CTA.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><div class="field" style="flex:1;padding:8px 12px">⌕ <b>riize</b></div></div>
+          <div class="body" style="gap:10px">
+            <div class="seg"><span>템플릿 3</span><span class="on">인물·그룹 6</span></div>
+            <div class="person"><span class="avatar a2">R</span><div><div class="nm2">RIIZE <span class="srcpill">그룹 · 아이돌</span></div><div class="al">라이즈 · ライズ · 멤버 7</div></div><span class="ck">›</span></div>
+            <div class="person"><span class="avatar a3">원</span><div><div class="nm2">원빈</div><div class="al">RIIZE · Wonbin · ウォンビン</div></div><span class="ck">›</span></div>
+            <div class="person"><span class="avatar a1">성</span><div><div class="nm2">성찬</div><div class="al">RIIZE · Sungchan · ソンチャン</div></div><span class="ck">›</span></div>
+            <div class="person"><span class="avatar a4">쇼</span><div><div class="nm2">쇼타로</div><div class="al">RIIZE · Shotaro · ショウタロウ</div></div><span class="ck">›</span></div>
+            <a class="btn line">＋ 찾는 인물이 없어요 — 직접 등록하기</a>
+            <div class="sub" style="text-align:center">등록한 인물은 승인 후 모두에게 검색돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>통합 검색.</b> aliases(한/영/일 표기) 기반이라 "riize", "라이즈", "ライズ" 어느 쪽으로 쳐도 같은 결과 — pg_trgm + ilike. <b>MVP의 인물·그룹은 기존 제공분(운영자 관리)만</b> — 그룹을 누르면 공식 기본 취향표로 시작. 즉석 등록(승인제)과 카탈로그 상세 페이지(다음 화면)는 확장 단계.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">RIIZE</span><span class="sp"></span><span class="icirc">⚑</span></div>
+          <div class="body">
+            <div class="row"><span class="avatar lg a2">R</span><div><div style="font-size:15px;font-weight:800">RIIZE <span class="pill brand">아이돌</span></div><div class="sub">라이즈 · ライズ</div></div></div>
+            <div class="flabel">멤버 7</div>
+            <div class="row" style="flex-wrap:wrap;gap:5px"><span class="chip" style="font-size:11px">쇼타로</span><span class="chip" style="font-size:11px">은석</span><span class="chip" style="font-size:11px">성찬</span><span class="chip" style="font-size:11px">원빈</span><span class="chip" style="font-size:11px">승한</span><span class="chip" style="font-size:11px">소희</span><span class="chip" style="font-size:11px">앤톤</span></div>
+            <a class="btn primary">RIIZE 기본 취향표 만들기</a>
+            <div class="sub" style="text-align:center;margin-top:-6px">공식 기본 취향표 — 멤버 선택지가 자동으로 채워져요</div>
+            <div class="flabel">RIIZE 템플릿 — 12 <span class="sub" style="font-weight:500">라이즈 팬들이 등록한</span></div>
+            <div class="grid2">
+              <div class="tcard"><div class="thumb"><div class="grid3"><i class="pcell g2"></i><i class="pcell g1"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i></div></div><div class="info"><span class="tt">라이즈 ___ 취향표</span><span class="by">@moonrise_psd · 참여 812</span></div></div>
+              <div class="tcard"><div class="thumb"><div class="grid2"><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i><i class="pcell g2"></i></div></div><div class="info"><span class="tt">라이즈 첫직캠 표</span><span class="by">@yozora_39 · 참여 240</span></div></div>
+            </div>
+            <div class="credit">정보가 잘못됐나요? 표기 추가 제안 · 신고</div>
+          </div>
+        </div>
+        <div class="cap"><b>카탈로그 상세 (그룹) — [ticker]의 후계. 🕓 확장 단계 (2026-07-10 이연).</b> 하드코딩 그룹 페이지 대신 카탈로그가 만든 페이지. 공식 노출은 <b>기본 취향표 하나뿐</b>(그룹-무관 문서 1개를 끼워서 인스턴스화 — 연대기는 대상이 인물이라 그룹에 안 걸고 갤러리 공식). 아래 목록의 수집 기준은 <b>#라이즈 태그 매치 OR 제목·설명에 그룹/멤버 이름(aliases 포함) 매치</b> — 태그를 안 단 "라이즈 첫직캠 표"도 잡힌다. "이 그룹 scope를 쓰는 템플릿" 같은 기술 프레임이 아니라 라이즈 팬들이 만들어 올린 것(2026-07-10). 인물 페이지도 같은 구조. <b>응답 중 검색에서는 페이지로 안 가고 바로 선택</b>된다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span class="sp"></span><span class="icirc">↗</span><span class="icirc">⚑</span></div>
+          <div class="body">
+            <div class="grid3"><i class="pcell g1"><span class="tag">셀카</span></i><i class="pcell g2"><span class="tag">거울셀카</span></i><i class="pcell g3"><span class="tag">남찍사</span></i><i class="pcell g4"><span class="tag">조합</span></i><i class="pcell g5"><span class="tag">모에화</span></i><i class="pcell g6"><span class="tag">직캠</span></i><i class="pcell g2"><span class="tag">챌린지</span></i><i class="pcell g1"><span class="tag">커버곡</span></i><i class="pcell g4"><span class="tag">라방</span></i></div>
+            <div>
+              <div class="h1">2026 하반기 ___ 취향표</div>
+              <div class="sub">멤버·장르 상관없이 빈칸만 채우면 되는 양식이에요</div>
+            </div>
+            <div class="row"><span class="avatar a1">문</span><div><div style="font-size:13px;font-weight:700">@moonrise_psd</div><div class="sub">템플릿 12개 · 트위터 ↗</div></div><span class="sp"></span><span class="pill brand">전체 공개</span></div>
+            <div class="divider"></div>
+            <div class="flabel">문항 구성 — 9개</div>
+            <div class="qrow" style="padding-left:2px">Q1 셀카 <span class="srcpill">업로드 · 3:4</span></div>
+            <div class="qrow" style="padding-left:2px">Q2 최애 <span class="srcpill">인물 검색 · 1:1</span></div>
+            <div class="qrow" style="padding-left:2px">Q6 요즘 이 노래 <span class="srcpill">음악 · 1:1</span></div>
+            <div class="qrow" style="padding-left:2px;color:var(--g400)">…6개 더 보기</div>
+            <a class="btn primary">혼자 만들기</a>
+            <a class="btn ghost">링크로 모으기 (총대)</a>
+            <div class="credit">다운로드 이미지에 제작자 크레딧이 포함돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>템플릿 상세.</b> 문항 구성(소스·비율)이 미리 보이고, 진입은 두 갈래 — 혼자 만들기(비로그인 가능) / 링크로 모으기(총대, 로그인 필요). 우상단 ⚑는 신고(통지-삭제).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">2026 하반기 ___ 취향표</span><span class="sp"></span><span class="icirc" style="background:var(--brand-50);border-color:var(--brand-100);color:var(--brand)">⚑</span></div>
+          <div class="body" style="gap:10px;padding-bottom:0">
+            <div class="grid3" style="opacity:.35"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="h2">이 콘텐츠를 신고할게요</div>
+            <div class="radio on"><i></i>저작권·초상권 침해</div>
+            <div class="radio"><i></i>잘못된 정보 · 중복 등록</div>
+            <div class="radio"><i></i>불쾌한 콘텐츠</div>
+            <div class="radio"><i></i>스팸 · 도배</div>
+            <div class="field" style="padding:9px 11px;font-size:12.5px;color:var(--g400)">자세한 내용 (선택)</div>
+            <a class="btn primary" style="padding:11px">신고 보내기</a>
+            <div class="credit">로그인 없이도 신고할 수 있어요 · 검토 후 숨김·삭제로 처리돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>신고 시트.</b> 템플릿 상세·공유 페이지·카탈로그 인물 어디서든 ⚑로 여는 같은 시트 — reports 테이블 하나로 모이고, 어드민 신고 큐에서 숨김·삭제·기각. 신고에는 로그인 장벽을 두지 않는다(통지-삭제 대응).</div>
+      </div>
+    </div>
+    <div class="desktop" style="margin-bottom:20px">
+      <div class="dtop"><span class="dots"><i></i><i></i><i></i></span><span style="color:var(--g400);font-size:12px">ducktility.studio</span></div>
+      <div style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px">
+        <div class="row"><span class="wordmark">Ducktility<small>.</small></span>
+          <div class="chips" style="margin-left:14px"><span class="chip on">전체</span><span class="chip">#라이즈</span><span class="chip">#스트레이키즈</span><span class="chip">#하이큐</span><span class="chip">#침착맨</span><span class="chip">#연말결산</span><span class="chip">#첫직캠</span></div>
+          <span class="sp"></span><a class="btn ghost" style="padding:7px 14px;font-size:12.5px">로그인</a><a class="btn primary" style="padding:7px 14px;font-size:12.5px">템플릿 만들기</a></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="tcard"><div class="thumb"><div class="grid3"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g2"></i><i class="pcell g1"></i><i class="pcell g4"></i></div></div><div class="info"><span class="tt">2026 하반기 ___ 취향표</span><span class="by">@moonrise_psd · 참여 1,247</span></div></div>
+          <div class="tcard"><div class="thumb"><div class="grid3"><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div><div class="info"><span class="tt">우리는 어디를 건너 하나가 되었는가</span><span class="by"><span class="pill brand">official</span> · 참여 8,932</span></div></div>
+          <div class="tcard"><div class="thumb"><div class="grid2"><i class="pcell g3"></i><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g4"></i></div></div><div class="info"><span class="tt">최애 CP 외견 고찰표</span><span class="by">@yozora_39 · 참여 402</span></div></div>
+          <div class="tcard"><div class="thumb"><div class="grid2"><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i><i class="pcell g2"></i></div></div><div class="info"><span class="tt">밴드 라이브 취향표</span><span class="by">@ampsound_ · 참여 96</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>반응형:</b> 같은 갤러리가 모바일 2열 → PC 4열로 늘어난다. 응답/결과 화면은 PC에서도 중앙 정렬 단일 컬럼 유지.</span></div>
+      <div class="note"><span><b>official 템플릿</b>(일반 취향표 · journey)도 같은 문서 스키마로 렌더되는 그냥 템플릿 — 하드코딩 페이지 없음.</span></div>
+      <div class="note"><span><b>unlisted(링크 공개)</b> 템플릿은 갤러리·검색에 안 나오고 링크로만 접근 — RLS의 visibility 조건 그대로.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 2 -->
+  <section class="step" id="s2">
+    <div class="step-head">
+      <div class="eyebrow">STEP 2 · 로그인 · 계정</div>
+      <h2>로그인은 세 곳에서만, 항상 이유와 함께</h2>
+      <p>응답은 끝까지 비로그인. 템플릿 제작 · 총대 · 결과 공유 링크, 이 세 가지 순간에만 소셜 로그인을 요구하고 화면에 이유를 한 줄로 적습니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span class="sp"></span><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><span style="width:30px"></span></div>
+          <div class="body" style="gap:14px;padding-top:20px">
+            <div style="text-align:center">
+              <div class="h1">3초 만에 시작해요</div>
+              <div class="sub" style="margin-top:4px">만들고, 모으고, 프로필에 남기려면 계정이 필요해요</div>
+            </div>
+            <a class="btn kakao">카카오로 계속하기</a>
+            <a class="btn white">Google로 계속하기</a>
+            <div class="card" style="background:var(--g50);border:0;gap:6px">
+              <div class="row" style="align-items:baseline"><span style="color:var(--ok);font-weight:800">✓</span><span class="sub" style="color:var(--g600)">응답만 할 거예요 → 로그인 없이 링크로 바로</span></div>
+              <div class="row" style="align-items:baseline"><span style="color:var(--brand);font-weight:800">✓</span><span class="sub" style="color:var(--g600)">템플릿 만들기 · 총대 · 공유 링크 → 로그인 필요</span></div>
+            </div>
+            <div class="credit">계속하면 이용약관과 개인정보처리방침에 동의하게 돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>로그인.</b> Supabase Auth의 카카오/구글 OAuth. 어디서 진입했든 로그인 후 원래 하려던 작업으로 복귀하고, 작성 중이던 응답 초안은 localStorage에 보존된다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">프로필 만들기</span></div>
+          <div class="body" style="gap:13px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="avatar lg a1">문</span><span class="sub" style="color:var(--brand);font-weight:700">사진 바꾸기</span></div>
+            <div class="flabel">핸들 — 크레딧에 이렇게 박혀요</div>
+            <div class="field">@ <b>moonrise_psd</b><span class="sp"></span><span style="color:var(--ok);font-weight:700;font-size:12px">사용 가능 ✓</span></div>
+            <div class="flabel">트위터 (선택)</div>
+            <div class="field">x.com/ <b>moonrise_psd</b></div>
+            <div class="flabel">크레딧 미리보기</div>
+            <div class="card" style="background:var(--g50);border:0"><div class="credit" style="color:var(--g500)">template by @moonrise_psd · ducktility.studio</div></div>
+            <a class="btn primary">시작하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>핸들 온보딩.</b> 핸들 = 크레딧 그 자체 — 다운로드 이미지·갤러리 카드·템플릿 상세에 그대로 노출된다. 트위터 링크는 제작자 유입 보상(템플릿 페이지 → 팔로워).</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>결과 유실 금지:</b> 비로그인 상태에서 작성한 응답은 로컬 초안 → OAuth 왕복이 끝나면 계정으로 승격.</span></div>
+      <div class="note"><span><b>UX 라이팅:</b> 로그인 요구 화면에는 항상 이유 한 줄("내 취향표를 프로필에 저장하려면").</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 3 -->
+  <section class="step" id="s3">
+    <div class="step-head">
+      <div class="eyebrow">STEP 3 · 총대 플로우</div>
+      <h2>빈칸 채우기 → 링크 발급 → 취합 → 다운로드</h2>
+      <p>총대만 로그인합니다. 템플릿의 빈칸을 채워 세션을 만들면 짧은 응답 링크가 나오고, 응답을 모아 직접 수정한 뒤 이미지로 내려받습니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">링크로 모으기</span><span class="sp"></span><span class="pill brand">@nabi_04</span></div>
+          <div class="body">
+            <div class="row"><div class="tcard" style="width:64px;flex-shrink:0"><div class="thumb" style="padding:6px"><div class="grid3" style="gap:2px"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div></div><div><div style="font-size:13px;font-weight:700">2026 하반기 ___ 취향표</div><div class="sub">@moonrise_psd · 문항 9개</div></div></div>
+            <div class="flabel">빈칸 채우기 — 누구의 취향표인가요?</div>
+            <div class="field"><b>하늘</b></div>
+            <div class="flabel">제목 미리보기</div>
+            <div class="card" style="background:#fff7fa;border-color:#fbcfe8;align-items:center"><span style="font-size:13px;font-weight:800">2026 하반기 <u style="text-decoration-color:#db2777;color:#db2777;font-weight:800">하늘</u> 취향표</span></div>
+            <div class="flabel">모집 마감</div>
+            <div class="field">마감 없음 · 내가 직접 마감할게요 <span class="sp"></span>▾</div>
+            <a class="btn primary">응답 링크 만들기</a>
+          </div>
+        </div>
+        <div class="cap"><b>세션 만들기.</b> 템플릿의 빈칸("___")을 채우는 순간 이 세션만의 취향표가 된다 — "다른 멤버 버전 만들어 주세요" 요청이 사라지는 지점.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">하늘 취향표</span><span class="sp"></span><span class="pill live">모집 중</span></div>
+          <div class="body" style="gap:10px;padding-bottom:0">
+            <div class="card" style="opacity:.45">
+              <div class="row"><span class="h2">응답 0</span><span class="sp"></span><span class="sub">아직 응답이 없어요</span></div>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div style="text-align:center"><div class="h2">링크가 만들어졌어요 🎉</div><div class="sub">받은 사람은 로그인 없이 바로 응답할 수 있어요</div></div>
+            <div class="field" style="background:#fff;border-style:dashed"><b>duck.st/s/Xk3mP2</b><span class="sp"></span><span style="color:var(--brand);font-weight:700;font-size:12px">복사</span></div>
+            <a class="btn primary">𝕏 에 공유하기</a>
+            <a class="btn kakao" style="padding:10px">카카오톡으로 보내기</a>
+            <a class="btn line">✍ 내 응답 먼저 채우기</a>
+            <div class="credit">공유 문구가 자동으로 채워져요 — "하늘 취향표 채워 줘 🙏 duck.st/s/Xk3mP2"</div>
+          </div>
+        </div>
+        <div class="cap"><b>링크 공유 시트.</b> 트윗 문구까지 미리 채워서 공유 마찰을 없앤다. 링크는 계정에 귀속 — 잃어버려도 마이페이지에서 복구. <b>총대도 참여자</b> — 링크를 뿌리기 전에 자기 응답부터 채우는 트리거가 여기와 대시보드에 있다(응답자와 같은 플로우·파이프라인).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">하늘 취향표</span><span class="sp"></span><span class="pill live">모집 중</span></div>
+          <div class="body">
+            <div class="row"><span class="h2">응답 4</span><span class="sp"></span><a class="btn ghost" style="padding:7px 12px;font-size:12px">링크 복사</a><a class="btn ghost" style="padding:7px 12px;font-size:12px">마감하기</a></div>
+            <div class="card" style="gap:10px">
+              <div class="row" style="border:1.5px dashed var(--g200);border-radius:10px;padding:7px 10px"><span class="avatar a5">나</span><span style="font-size:13px;font-weight:600">내 응답</span><span class="sp"></span><a class="btn primary" style="padding:6px 13px;font-size:12px">작성하기</a></div>
+              <div class="row"><span class="avatar a1">두</span><span style="font-size:13px;font-weight:600">두리</span><span class="sp"></span><span class="sub">5분 전</span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+              <div class="row"><span class="avatar a2">뽀</span><span style="font-size:13px;font-weight:600">뽀삐</span><span class="sp"></span><span class="sub">22분 전</span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+              <div class="row"><span class="avatar a3">하</span><span style="font-size:13px;font-weight:600">하키</span><span class="sp"></span><span class="sub">1시간 전</span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+              <div class="row"><span class="avatar a4">모</span><span style="font-size:13px;font-weight:600">moni</span><span class="sp"></span><span class="sub">3시간 전</span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+            </div>
+            <div class="flabel">취합 미리보기</div>
+            <div class="card" style="gap:7px">
+              <div class="mrow"><span class="nm">두리</span><i class="mc pcell g1"></i><i class="mc pcell g2"></i><i class="mc pcell g3"></i><i class="mc pcell g4"></i><i class="mc pcell g5"></i></div>
+              <div class="mrow"><span class="nm">뽀삐</span><i class="mc pcell g4"></i><i class="mc pcell g1"></i><i class="mc pcell g5"></i><i class="mc pcell g2"></i><i class="mc pcell g3"></i></div>
+              <div class="mrow"><span class="nm">하키</span><i class="mc pcell g2"></i><i class="mc pcell empty" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--g400)">텅</i><i class="mc pcell g1"></i><i class="mc pcell g3"></i><i class="mc pcell g4"></i></div>
+              <div class="mrow"><span class="nm">moni</span><i class="mc pcell g5"></i><i class="mc pcell g3"></i><i class="mc pcell g2"></i><i class="mc pcell g6"></i><i class="mc pcell g1"></i></div>
+              <div class="sub" style="text-align:center">칸을 누르면 총대가 직접 수정할 수 있어요</div>
+            </div>
+            <a class="btn primary">취합해서 다운로드</a>
+          </div>
+        </div>
+        <div class="cap"><b>취합 대시보드.</b> 열 = 문항, 행 = 응답자. 1인용과 같은 템플릿 문서를 매트릭스로 렌더한 것. 응답 열람은 총대만(RLS). 맨 위의 <b>"내 응답 작성하기"</b>로 총대 본인 응답 — 이미 작성했으면 다른 응답처럼 수정 행으로 바뀐다. 하키의 두 번째 칸처럼 <b>"텅"</b>(선택 안 함)은 점선 + 텅 표기로 렌더된다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">두리의 응답</span></div>
+          <div class="body" style="gap:10px;padding-bottom:0">
+            <div class="grid3">
+              <i class="pcell g1"><span class="tag">셀카</span></i><i class="pcell g2"><span class="tag">최애</span></i><i class="pcell g3"><span class="tag">남찍사</span></i>
+              <i class="pcell g4"><span class="tag">조합</span></i><i class="pcell g5 selcell"><span class="tag">이 노래</span></i><i class="pcell g6"><span class="tag">직캠</span></i>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="row"><span class="qnum">Q6</span><span class="h2">요즘 이 노래</span><span class="sp"></span><span class="srcpill">음악 검색</span></div>
+            <div class="track on"><i class="cover g5"></i><div><div class="t">잊을 만하면 (feat. 헤이즈)</div><div class="a">지올 팍 — 두리가 고른 곡</div></div></div>
+            <a class="btn ghost" style="padding:10px;font-size:13px">다른 곡으로 바꾸기</a>
+            <div class="row" style="gap:8px">
+              <a class="btn ghost" style="flex:1;padding:10px;font-size:13px">칸 비우기</a>
+              <a class="btn ghost" style="flex:1;padding:10px;font-size:13px;color:var(--danger)">응답 삭제</a>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>총대의 응답 수정.</b> 칸을 누르면 그 문항의 소스에 맞는 편집 UI가 뜬다 — 오타 낸 응답자를 다시 부를 필요가 없다. 닉네임 수정·응답 삭제도 여기서.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">취합 완성</span></div>
+          <div class="body">
+            <div style="background:#fff;border:1px solid var(--g100);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+              <div style="font-size:13px;font-weight:800;text-align:center">2026 하반기 하늘 취향표</div>
+              <div style="display:grid;grid-template-columns:46px 40px 30px 71px 40px;gap:5px;align-items:start;justify-content:center">
+                <span></span>
+                <span class="chip" style="font-size:9px;padding:3px 0;text-align:center;justify-content:center;display:flex">최애</span>
+                <span class="chip" style="font-size:9px;padding:3px 0;text-align:center;justify-content:center;display:flex">셀카</span>
+                <span class="chip" style="font-size:9px;padding:3px 0;text-align:center;justify-content:center;display:flex">직캠</span>
+                <span class="chip" style="font-size:9px;padding:3px 0;text-align:center;justify-content:center;display:flex">이 노래</span>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="avatar a1" style="width:22px;height:22px;font-size:9px">두</span><span style="font-size:8px;font-weight:700">두리</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g2" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">별하</span></div>
+                <div><i class="pcell g1" style="width:30px;height:40px;aspect-ratio:auto"></i></div>
+                <div><i class="pcell g6" style="width:71px;height:40px;aspect-ratio:auto"></i></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g5" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">봄눈</span></div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="avatar a3" style="width:22px;height:22px;font-size:9px">하</span><span style="font-size:8px;font-weight:700">하키</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g4" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">서온</span></div>
+                <div><i class="pcell g3" style="width:30px;height:40px;aspect-ratio:auto"></i></div>
+                <div><i class="pcell g2" style="width:71px;height:40px;aspect-ratio:auto"></i></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g1" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">새벽비</span></div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="avatar a4" style="width:22px;height:22px;font-size:9px">모</span><span style="font-size:8px;font-weight:700">moni</span></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g5" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">별하</span></div>
+                <div><i class="pcell g6" style="width:30px;height:40px;aspect-ratio:auto"></i></div>
+                <div><i class="pcell g4" style="width:71px;height:40px;aspect-ratio:auto"></i></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><i class="pcell g3" style="width:40px;height:40px;aspect-ratio:auto"></i><span style="font-size:8px;color:var(--g500);font-weight:600">여름밤</span></div>
+              </div>
+              <div class="credit">template by @moonrise_psd · ducktility.studio</div>
+            </div>
+            <a class="btn primary">이미지 저장</a>
+          </div>
+        </div>
+        <div class="cap"><b>취합 다운로드 이미지.</b> 행 높이는 통일, 열 폭 = 비율 — 직캠(16:9)은 넓게, 셀카(3:4)는 좁게. 문항 이름은 열 헤더 칩으로 승격, 선택한 항목의 이름(인물·곡명)은 설정된 문항(최애·이 노래)에만 셀 아래에 표시.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span></div>
+          <div class="body" style="gap:13px;padding-top:16px">
+            <div style="text-align:center">
+              <span class="pill off">마감됨</span>
+              <div class="h1" style="margin-top:8px">하늘 취향표</div>
+              <div class="sub">모집이 끝났어요 — 총대가 완성본을 정리하고 있어요</div>
+            </div>
+            <div class="card" style="opacity:.55"><div class="grid3"><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i><i class="pcell g6"></i><i class="pcell g5"></i></div></div>
+            <a class="btn line">＋ 이 양식으로 나도 만들기</a>
+            <div class="credit">ducktility.studio</div>
+          </div>
+        </div>
+        <div class="cap"><b>마감된 링크.</b> 마감 후에는 insert 자체가 RLS에서 막히고, 화면은 성장 루프("나도 만들기")로 전환된다 — 늦게 온 사람도 그냥 돌려보내지 않는다.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>응답 열람·수정·삭제는 총대만.</b> 응답자끼리는 서로의 응답을 볼 수 없다 — 현행 open RLS 구멍의 수정.</span></div>
+      <div class="note"><span><b>모집 중일 때만</b> anon insert 허용. 마감(closed) 상태에서는 링크가 위 화면으로 바뀐다.</span></div>
+      <div class="note"><span><b>1인용도 mode='single' 세션</b> — 총대 플로우와 같은 파이프라인의 특수형.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 4 -->
+  <section class="step" id="s4">
+    <div class="step-head">
+      <div class="eyebrow">STEP 4 · 응답 플로우 (혼자 만들기 · 링크 응답)</div>
+      <h2>혼자든 링크로든, 로그인 없이 바로 작성</h2>
+      <p>1인용 "혼자 만들기"와 다인용 링크 응답은 같은 렌더러의 두 입구입니다. 문항마다 제작자가 정해둔 "선택지 소스"에 맞는 입력 UI — 업로드 · 카탈로그 검색 · 음악 검색 · 유튜브 링크, journey는 순서 있는 목록으로.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">혼자 만들기</span></div>
+          <div class="body">
+            <div class="row"><div class="tcard" style="width:64px;flex-shrink:0"><div class="thumb" style="padding:6px"><div class="grid3" style="gap:2px"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div></div><div><div style="font-size:13px;font-weight:700">2026 하반기 ___ 취향표</div><div class="sub">@moonrise_psd · 문항 9개</div></div></div>
+            <div class="card" style="background:var(--g50);border:0"><div class="sub" style="color:var(--g600)">로그인 없이 바로 시작해요 — 완성하면 이미지로 저장할 수 있고, 로그인하면 공유 링크와 프로필 저장까지</div></div>
+            <div class="flabel">빈칸 채우기 — 누구의 취향표인가요?</div>
+            <div class="field"><b>하늘</b></div>
+            <div class="flabel">제목 미리보기</div>
+            <div class="card" style="background:#fff7fa;border-color:#fbcfe8;align-items:center"><span style="font-size:13px;font-weight:800">2026 하반기 <u style="text-decoration-color:#db2777;color:#db2777;font-weight:800">하늘</u> 취향표</span></div>
+            <a class="btn primary">시작하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>혼자 만들기 — 시작.</b> 총대의 세션 만들기와 같은 구조지만 로그인도 마감 설정도 없다 — 내부적으로는 mode='single' 세션으로 같은 파이프라인. 빈칸 채우기는 동일.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">하늘 취향표</span><span class="sp"></span><span class="sub">3/9</span></div>
+          <div class="body">
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q3</span><span class="h2">남찍사</span><span class="sp"></span><span class="srcpill">사진 업로드</span></div>
+              <div class="pcell g3" style="aspect-ratio:16/7"><span class="tag">첨부됨 · 다시 선택</span></div>
+            </div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q4</span><span class="h2">조합</span><span class="sp"></span><span class="srcpill">사진 업로드</span></div>
+              <div class="pcell empty" style="aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:var(--g400);font-size:12.5px;font-weight:600">눌러서 사진 올리기</div>
+            </div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q5</span><span class="h2">최애</span><span class="sp"></span><span class="srcpill">인물 검색</span></div>
+              <div class="field">⌕ 이름으로 검색</div>
+            </div>
+            <a class="btn primary">표 완성하기</a>
+            <div class="credit">작성 중인 내용은 이 기기에 자동 저장돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>혼자 만들기 — 작성.</b> 링크 응답과 같은 문항 UI인데 닉네임 입력이 없다(내 표니까). 완성하면 STEP 5의 결과 페이지로 — 이미지 저장은 바로, 공유 URL은 로그인 후. 초안은 로컬 자동 저장.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><span class="chip" style="padding:4px 9px">한국어 ▾</span></div>
+          <div class="body">
+            <div>
+              <div class="h1">하늘 취향표</div>
+              <div class="sub">총대 @nabi_04 님이 응답을 모으고 있어요 · <span class="pill live">모집 중</span></div>
+            </div>
+            <div class="row"><span style="position:relative;flex-shrink:0"><span class="avatar lg a5">두</span><span style="position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:99px;background:#fff;border:1px solid var(--g100);display:flex;align-items:center;justify-content:center;font-size:9px">📷</span></span><div style="flex:1"><div class="flabel" style="margin-bottom:4px">표에 표시될 닉네임 · 프로필 사진</div><div class="field" style="background:#fff"><b>두리</b></div></div></div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q1</span><span class="h2">셀카</span><span class="sp"></span><span class="srcpill">사진 업로드</span></div>
+              <div class="pcell empty" style="aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:var(--g400);font-size:12.5px;font-weight:600">눌러서 사진 올리기</div>
+            </div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q2</span><span class="h2">최애</span><span class="sp"></span><span class="srcpill">인물 검색</span></div>
+              <div class="field">⌕ 이름으로 검색 (한/영/일 다 돼요)</div>
+              <div class="row"><span class="chip on" style="font-size:11px">별하 ✓</span><span class="chip" style="font-size:11px">서온</span><span class="chip" style="font-size:11px">류진</span><span class="chip" style="font-size:11px">Rei</span></div>
+            </div>
+            <a class="btn primary">응답 남기기</a>
+          </div>
+        </div>
+        <div class="cap"><b>응답 화면 1.</b> 닉네임과 <b>프로필 사진(📷 탭해서 업로드)</b>이 다인용 표의 행 머리가 된다 — 총대도 자기 행을 만들 때 똑같이 설정. 상단에 언어 전환(ko/en/ja) — 응답자 플로우가 최우선 번역 대상.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">하늘 취향표</span><span class="sp"></span><span class="sub">6/9</span></div>
+          <div class="body">
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q6</span><span class="h2">요즘 이 노래</span><span class="sp"></span><span class="srcpill">음악 검색</span></div>
+              <div class="field">⌕ 잊을 만하면</div>
+              <div class="track on"><i class="cover g5"></i><div><div class="t">잊을 만하면 (feat. 헤이즈)</div><div class="a">지올 팍 · 커버와 곡명이 표에 들어가요</div></div></div>
+              <div class="track"><i class="cover g3"></i><div><div class="t">잊을만하면 떠오르는</div><div class="a">어떤가요</div></div></div>
+            </div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q7</span><span class="h2">직캠</span><span class="sp"></span><span class="srcpill">유튜브 링크</span></div>
+              <div class="field">youtu.be/<b>dQw4...</b></div>
+              <div class="pcell g2" style="aspect-ratio:16/9"><span class="tag">썸네일 자동으로 가져옴</span></div>
+            </div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q8</span><span class="h2">모에화</span><span class="sp"></span><span class="srcpill">사진 업로드</span></div>
+              <div class="pcell g1" style="aspect-ratio:16/7"><span class="tag">첨부됨 · 다시 선택</span></div>
+            </div>
+            <a class="btn primary">응답 남기기</a>
+            <div class="credit">응답은 총대만 볼 수 있어요</div>
+          </div>
+        </div>
+        <div class="cap"><b>응답 화면 2.</b> 슬롯 소스별 입력 UI — 음악 검색(커버+곡명), 유튜브 URL→썸네일, 업로드. SlotSource 추상화가 그대로 UI가 된다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">Q2 최애 · 인물 검색</span></div>
+          <div class="body" style="gap:8px">
+            <div class="field" style="background:#fff">⌕ <b>wonbin</b></div>
+            <div class="person"><span class="avatar" style="background:var(--g50);color:var(--g500);border:1.5px dashed var(--g200);font-size:10px">텅</span><div><div class="nm2">선택 안 함</div><div class="al">이 칸은 비워 둘래요</div></div></div>
+            <div class="person"><span class="avatar a3">원</span><div><div class="nm2">원빈</div><div class="al">RIIZE · Wonbin · ウォンビン</div></div><span class="ck">✓</span></div>
+            <div class="row" style="gap:5px;margin:-2px 0 0 44px"><span class="chip" style="font-size:11px">카탈로그 사진 사용</span><span class="chip" style="font-size:11px">📷 내 사진으로 바꾸기</span></div>
+            <div class="row" style="gap:6px;margin:-1px 0 0 44px"><div class="field" style="flex:1;padding:7px 10px;font-size:12px;background:#fff"><b>εз 원빈 εз</b><span class="sp"></span><span style="color:var(--g400)">✎ 표시 이름</span></div></div>
+            <div class="person"><span class="avatar a2">원</span><div><div class="nm2">원빈</div><div class="al">배우 · Won Bin</div></div></div>
+            <div class="divider"></div>
+            <a class="btn line">＋ 찾는 인물이 없어요 — 직접 등록</a>
+            <div class="card" style="gap:9px">
+              <div class="flabel" style="margin:0">새 인물 등록</div>
+              <div class="field" style="padding:9px 11px;font-size:12.5px">이름 <b>미루</b></div>
+              <div class="field" style="padding:9px 11px;font-size:12.5px">그룹 (선택) <b>별무리</b></div>
+              <div class="field" style="padding:9px 11px;font-size:12.5px">다른 표기 <b>Miru, ミル</b></div>
+              <div class="pcell empty" style="aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;color:var(--g400);font-size:12px;font-weight:600">대표 사진 올리기</div>
+              <a class="btn primary" style="padding:10px;font-size:13px">등록하고 선택</a>
+              <div class="credit" style="color:var(--g500)">내 응답에는 바로 쓸 수 있어요 · 전체 검색에는 승인 후 노출 · 사용할 권리가 있는 사진만 올려 주세요</div>
+            </div>
+            <div class="credit">등록 없이 사진 + 이름만으로 답할 수도 있어요</div>
+          </div>
+        </div>
+        <div class="cap"><b>카탈로그 검색 + 즉석 등록.</b> 검색·텅·사진 교체·표시 이름·업로드 폴백은 MVP. <b>🕓 즉석 등록(승인제)만 확장 단계</b> — 개방 시 pending 상태로 내 응답에는 즉시 사용, 전체 노출은 승인 후. 어드민 = 승인 + 병합·숨김. <b>인물과 이미지·표시 이름은 분리</b> — 선택은 카탈로그(entityId)로 하되 이미지는 내 사진으로 교체(customImageUrl), 표시 이름도 가볍게 수정(customLabel — "εз 원빈 εз" 같은 이름 꾸미기, 집계는 entityId 유지). 카탈로그에 없는 대상은 <b>등록 없이 업로드 + 이름 입력 폴백</b>으로 응답한다(등록은 권유지 관문이 아님).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">나의 덕질 여정</span><span class="sp"></span><span class="pill brand">official</span></div>
+          <div class="body" style="gap:10px">
+            <div class="sub">지나온 덕질을 순서대로 추가하세요 — 마지막 항목이 "현재"가 돼요</div>
+            <div class="jrow"><span style="color:var(--g200)">≡</span><i class="jc pcell g1"></i><span style="font-size:13px;font-weight:600">헬로키티</span><span class="sp"></span><span style="color:var(--g200)">✕</span></div>
+            <div class="jrow"><span style="color:var(--g200)">≡</span><i class="jc pcell g3"></i><span style="font-size:13px;font-weight:600">커비</span><span class="sp"></span><span style="color:var(--g200)">✕</span></div>
+            <div class="jrow"><span style="color:var(--g200)">≡</span><i class="jc pcell g5"></i><span style="font-size:13px;font-weight:600">리락쿠마</span><span class="sp"></span><span style="color:var(--g200)">✕</span></div>
+            <a class="btn line">＋ 항목 추가 (사진 · 이름)</a>
+            <div class="flabel">미리보기 — 스네이크 배치</div>
+            <div class="snake">
+              <i class="arc r" style="top:33px;height:63px"></i>
+              <div class="r"><span class="n"><i class="c pcell g1"></i>헬로키티</span><span class="ln"></span><span class="n"><i class="c pcell g2"></i>실바니안</span><span class="ln"></span><span class="n"><i class="c pcell g3"></i>커비</span></div>
+              <div class="r rev"><span class="n"><i class="c pcell g6"></i>마이멜로디</span><span class="ln"></span><span class="n"><i class="c pcell g5"></i>리락쿠마</span><span class="ln"></span><span class="gg">«</span><span class="n cur"><i class="c pcell g4"></i>코리락쿠마</span></div>
+            </div>
+            <a class="btn primary">완성하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>journey(sequence) 응답.</b> 문항이 아니라 순서 있는 가변 길이 목록 — ≡ 핸들로 순서 변경, 원하는 만큼 추가. 줄 끝에서 방향이 꺾이고 마지막 항목에 "현재" 링.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span></div>
+          <div class="body" style="gap:13px">
+            <div class="done">✓</div>
+            <div style="text-align:center">
+              <div class="h1">응답을 남겼어요!</div>
+              <div class="sub">응답은 총대 @nabi_04 님만 볼 수 있어요<br>마감 전까지 이 기기에서 수정할 수 있어요</div>
+            </div>
+            <div class="card"><div class="flabel" style="margin:0">내 응답</div><div class="grid3"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div>
+            <a class="btn ghost">내 응답 수정하기</a>
+            <a class="btn line">＋ 이 양식으로 나도 만들기</a>
+          </div>
+        </div>
+        <div class="cap"><b>응답 완료.</b> 완료 화면은 다음 사용자를 만드는 화면 — "나도 만들기"가 응답자를 총대·제작자로 승격시키는 성장 루프의 접점.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><span class="chip" style="padding:4px 9px">日本語 ▾</span></div>
+          <div class="body">
+            <div>
+              <div class="h1">하늘 취향표</div>
+              <div class="sub">主催 @nabi_04 さんが回答を集めています · <span class="pill live">募集中</span></div>
+            </div>
+            <div class="row"><span class="avatar lg a4">ハ</span><div style="flex:1"><div class="flabel" style="margin-bottom:4px">表に表示されるニックネーム</div><div class="field" style="background:#fff"><b>ハル</b></div></div></div>
+            <div class="qitem">
+              <div class="row"><span class="qnum">Q1</span><span class="h2">셀카</span><span class="sp"></span><span class="srcpill">写真アップロード</span></div>
+              <div class="pcell empty" style="aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:var(--g400);font-size:12.5px;font-weight:600">タップして写真を追加</div>
+            </div>
+            <a class="btn primary">回答を送る</a>
+            <div class="credit">回答は主催者のみ閲覧できます</div>
+          </div>
+        </div>
+        <div class="cap"><b>다국어(ja) 응답 화면.</b> UI 크롬만 번역되고 문항 이름("셀카")은 제작자 언어 그대로 — 팬덤의 언어 혼용 문화를 존중. next-intl locale 라우팅(/ja/...).</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>SlotSource 추상화</b>가 그대로 UI가 된다: upload / catalog / music_track / youtube / options.</span></div>
+      <div class="note"><span><b>미응답 칸 허용</b> — CP표처럼 빈칸이 있는 채로도 완성 가능.</span></div>
+      <div class="note"><span><b>응답 수정</b>은 마감 전까지 같은 기기(로컬 토큰)에서 가능 — 계정 없이도 오타를 고칠 수 있다.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 5 -->
+  <section class="step" id="s5">
+    <div class="step-head">
+      <div class="eyebrow">STEP 5 · 결과 · 공유</div>
+      <h2>다운로드 이미지가 곧 광고판</h2>
+      <p>완성본에는 제작자 크레딧과 서비스 URL이 박혀 나가고, 공유 페이지의 "나도 만들기" 버튼이 성장 루프를 돌립니다. 공유 URL은 로그인 후에만.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">완성!</span></div>
+          <div class="body">
+            <div style="background:#fff7fa;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
+              <div style="font-size:14px;font-weight:800">2026 하반기 <u style="text-decoration-color:#db2777;color:#db2777;font-weight:800">하늘</u> 취향표</div>
+              <div class="grid3"><i class="pcell g1"><span class="tag">셀카</span></i><i class="pcell g2"><span class="tag">거울셀카</span></i><i class="pcell g3"><span class="tag">남찍사</span></i><i class="pcell g4"><span class="tag">조합</span></i><i class="pcell g5"><span class="tag">모에화</span></i><i class="pcell g6"><span class="tag">직캠</span></i><i class="pcell g2"><span class="tag">챌린지</span></i><i class="pcell g1"><span class="tag">커버곡</span></i><i class="pcell g4"><span class="tag">라방</span></i></div>
+              <div class="credit">template by @moonrise_psd · ducktility.studio</div>
+            </div>
+            <a class="btn primary">이미지 저장</a>
+            <div class="card" style="background:var(--brand-50);border-color:var(--brand-100);gap:6px">
+              <div style="font-size:13px;font-weight:700;color:var(--brand-600)">링크로 공유하려면 로그인이 필요해요</div>
+              <div class="sub">작성한 결과는 로그인해도 그대로 남고, 프로필에도 저장돼요</div>
+              <a class="btn kakao" style="padding:9px;font-size:13px">로그인하고 공유 링크 만들기</a>
+              <div class="credit" style="color:var(--g500)">괜찮아요, 이미지만 저장할게요</div>
+            </div>
+            <a class="btn line">＋ 이 양식으로 나도 만들기</a>
+          </div>
+        </div>
+        <div class="cap"><b>결과 페이지 (1인용).</b> 이미지 저장은 누구나, <b>공유 URL은 로그인 후에만</b>. 로그인 왕복 중 응답 초안은 보존된다(유실 금지).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><a class="btn ghost" style="padding:6px 12px;font-size:12px">로그인</a></div>
+          <div class="body">
+            <div class="row"><span class="avatar a2">나</span><div><div style="font-size:13px;font-weight:700">@nabi_04 님의 취향표</div><div class="sub">2026.07.09 기준</div></div></div>
+            <div style="background:#fff7fa;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
+              <div style="font-size:14px;font-weight:800">2026 하반기 <u style="text-decoration-color:#db2777;color:#db2777;font-weight:800">하늘</u> 취향표</div>
+              <div class="grid3"><i class="pcell g2"></i><i class="pcell g1"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g5"></i></div>
+              <div class="credit">template by @moonrise_psd · ducktility.studio</div>
+            </div>
+            <a class="btn primary">＋ 이 양식으로 나도 만들기</a>
+            <a class="btn ghost">템플릿 구경하기</a>
+            <div class="credit">⚑ 문제가 있는 콘텐츠 신고</div>
+          </div>
+        </div>
+        <div class="cap"><b>공유 페이지 (보는 사람 시점).</b> 트위터에서 링크를 누른 사람이 보는 화면 — CTA가 최우선, OG 이미지는 표 렌더 그대로. 신고(통지-삭제)도 여기 상주.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">완성!</span></div>
+          <div class="body">
+            <div style="background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+              <div style="font-size:14px;font-weight:800;text-align:center">두리의 최애 캐릭터 연대기</div>
+              <div class="snake paper">
+                <i class="arc r" style="top:33px;height:63px"></i>
+                <i class="arc l" style="top:96px;height:63px"></i>
+                <div class="r"><span class="n"><i class="c pcell g1"></i>헬로키티</span><span class="ln"></span><span class="n"><i class="c pcell g2"></i>실바니안</span><span class="ln"></span><span class="n"><i class="c pcell g3"></i>커비</span></div>
+                <div class="r rev"><span class="n"><i class="c pcell g6"></i>포차코</span><span class="ln"></span><span class="n"><i class="c pcell g5"></i>마이멜로디</span><span class="ln"></span><span class="n"><i class="c pcell g4"></i>폼폼푸린</span></div>
+                <div class="r"><span class="n"><i class="c pcell g2"></i>쿠로미</span><span class="ln"></span><span class="n"><i class="c pcell g5"></i>시나모롤</span><span class="ln"></span><span class="gg">»</span><span class="n cur"><i class="c pcell g4"></i>코리락쿠마</span></div>
+              </div>
+              <div class="credit" style="text-align:right">ⓓ 덕틸리티</div>
+            </div>
+            <a class="btn primary">이미지 저장</a>
+          </div>
+        </div>
+        <div class="cap"><b>journey 완성 이미지 (1인용).</b> 현행 "최애 도시 연대기" 렌더 그대로 — 스네이크 배치, 줄 끝은 바깥쪽 곡선으로 다음 줄과 연결, 마지막 항목 앞 "»"와 브랜드 링("현재"), 우하단 서비스 워터마크.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">취합 완성 — journey</span></div>
+          <div class="body">
+            <div style="background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:13px;box-shadow:0 4px 14px rgba(0,0,0,.06)">
+              <div style="font-size:12.5px;font-weight:800;text-align:center">우리는 어디를 건너 <span style="color:#f59e0b">소희</span>가 되었는가</div>
+              <div class="jm">
+                <div class="jr">
+                  <span class="hd2"><span class="avatar a1" style="width:26px;height:26px;font-size:10px">또</span>또히</span>
+                  <span class="n"><i class="c2 pcell g2"></i>RM</span>
+                  <span class="lar"></span>
+                  <span class="n fin"><i class="c2 pcell g1"></i>εз 소희 εз</span>
+                </div>
+                <div class="jr">
+                  <span class="hd2"><span class="avatar a3" style="width:26px;height:26px;font-size:10px">돌</span>돌또리</span>
+                  <span class="n"><i class="c2 pcell g3"></i>강다니엘</span><span class="ar">→</span>
+                  <span class="n"><i class="c2 pcell g5"></i>정국</span><span class="ar">→</span>
+                  <span class="n"><i class="c2 pcell g4"></i>안유진</span>
+                  <span class="lar"></span>
+                  <span class="n fin"><i class="c2 pcell g1"></i>εз 소희 εз</span>
+                </div>
+                <div class="jr">
+                  <span class="hd2"><span class="avatar a2" style="width:26px;height:26px;font-size:10px">o</span>oii</span>
+                  <span class="n"><i class="c2 pcell g6"></i>남우현</span><span class="ar">→</span>
+                  <span class="n"><i class="c2 pcell g2"></i>백현</span><span class="ar">→</span>
+                  <span class="n"><i class="c2 pcell g5"></i>원필</span>
+                  <span class="lar"></span>
+                  <span class="n fin"><i class="c2 pcell g1"></i>εз 소희 εз</span>
+                </div>
+                <div class="jr">
+                  <span class="hd2"><span class="avatar a4" style="width:26px;height:26px;font-size:10px">콩</span>콩</span>
+                  <span class="n"><i class="c2 pcell g3"></i>찬열</span><span class="ar">→</span>
+                  <span class="n"><i class="c2 pcell g6"></i>디오</span>
+                  <span class="lar"></span>
+                  <span class="n fin"><i class="c2 pcell g1"></i>εз 소희 εз</span>
+                </div>
+              </div>
+              <div class="credit" style="text-align:right">ⓓ 덕틸리티</div>
+            </div>
+            <a class="btn primary">이미지 저장</a>
+          </div>
+        </div>
+        <div class="cap"><b>journey 취합 이미지 (다인용).</b> 현행 "우리는 어디를 건너 하나가 되었는가" 렌더 그대로 — 행 = 응답자(아바타+닉네임), 각자의 여정이 왼→오 체인으로, 길이가 달라도 마지막은 같은 대상(빈칸에 채운 이름)으로 수렴. 수렴 화살표는 포인트 컬러.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>성장 루프:</b> 이미지 크레딧 → 유입 → "나도 만들기" → 새 표 생성 → 다시 트위터로. PostHog로 공유→방문→생성 전환 추적.</span></div>
+      <div class="note"><span><b>초안 보존:</b> 비로그인 응답은 로컬에 저장 → 로그인 완료 시 계정으로 승격. "로그인했더니 날아감"은 없다.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 6 -->
+  <section class="step" id="s6">
+    <div class="step-head">
+      <div class="eyebrow">STEP 6 · 프로필 · 마이페이지</div>
+      <h2>로그인의 보상 — 프로필 취향표와 제작자 통계</h2>
+      <p>내 취향표를 프로필에 고정하고 시즌마다 갱신, 지난 버전은 스냅샷으로. 제작자에게는 템플릿별 통계, 총대에게는 세션 관리가 계정에 귀속됩니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="wordmark">Ducktility<small>.</small></span><span class="sp"></span><span class="icirc">⚙</span></div>
+          <div class="body">
+            <div class="row"><span class="avatar lg a2">나</span><div><div style="font-size:15px;font-weight:800">@nabi_04</div><div class="sub">트위터 ↗ · 스냅샷 3개</div></div></div>
+            <div class="chips"><span class="chip on">내 취향표</span><span class="chip">템플릿 2</span><span class="chip">세션 3</span></div>
+            <div class="card" style="background:#fff7fa;border-color:#fbcfe8">
+              <div class="row"><span style="font-size:13px;font-weight:800">2026 상반기 취향표</span><span class="sp"></span><span class="pill brand">프로필 고정</span></div>
+              <div class="grid3"><i class="pcell g2"></i><i class="pcell g1"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g3"></i><i class="pcell g6"></i><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g5"></i></div>
+              <a class="btn ghost" style="background:#fff;font-size:13px">지금 취향으로 갱신하기</a>
+            </div>
+            <div class="flabel">스냅샷</div>
+            <div class="row" style="gap:6px"><span class="chip">2025 하반기</span><span class="chip">2025 상반기</span><span class="chip">2024 연말</span></div>
+          </div>
+        </div>
+        <div class="cap"><b>프로필 (공개 URL).</b> "갱신하기" 한 번이면 새 반기 표 — 시즌마다 돌아올 이유. 갱신 시 이전 버전은 자동으로 스냅샷 아카이브.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">내 템플릿</span><span class="sp"></span><a class="btn primary" style="padding:6px 13px;font-size:12px">＋ 새로</a></div>
+          <div class="body">
+            <div class="card" style="gap:9px">
+              <div class="row"><div class="tcard" style="width:56px;flex-shrink:0"><div class="thumb" style="padding:5px"><div class="grid3" style="gap:2px"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div></div><div><div style="font-size:13px;font-weight:700">2026 하반기 ___ 취향표</div><div class="sub"><span class="pill brand" style="font-size:10px">전체 공개</span></div></div><span class="sp"></span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+              <div class="stats">
+                <div class="stat"><b>1,247<small>+214</small></b><span>참여</span></div>
+                <div class="stat"><b>312</b><span>공유</span></div>
+                <div class="stat"><b>38</b><span>세션</span></div>
+              </div>
+            </div>
+            <div class="card" style="gap:9px">
+              <div class="row"><div class="tcard" style="width:56px;flex-shrink:0"><div class="thumb" style="padding:5px"><div class="grid2" style="gap:2px"><i class="pcell g3"></i><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g4"></i></div></div></div><div><div style="font-size:13px;font-weight:700">최애 CP 외견 고찰표</div><div class="sub"><span class="pill off" style="font-size:10px">링크 공개</span></div></div><span class="sp"></span><span class="sub" style="color:var(--brand);font-weight:700">수정 ›</span></div>
+              <div class="stats">
+                <div class="stat"><b>402<small>+12</small></b><span>참여</span></div>
+                <div class="stat"><b>67</b><span>공유</span></div>
+                <div class="stat"><b>9</b><span>세션</span></div>
+              </div>
+            </div>
+            <div class="sub" style="text-align:center">참여·공유 수는 갤러리 카드에도 표시돼요</div>
+          </div>
+        </div>
+        <div class="cap"><b>내 템플릿 관리.</b> 제작자 영입 피칭의 핵심 화면 — 도달이 숫자로 보인다(참여·공유·세션, 이번 주 증가분). 공개 범위 변경과 수정도 여기서.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">내 세션</span></div>
+          <div class="body">
+            <div class="card">
+              <div class="row"><span style="font-size:13px;font-weight:700">하늘 취향표</span><span class="sp"></span><span class="pill live">모집 중</span></div>
+              <div class="row"><span class="sub">응답 4 · 만든 지 3시간</span><span class="sp"></span><span class="sub" style="color:var(--brand);font-weight:700">링크 복사</span></div>
+            </div>
+            <div class="card">
+              <div class="row"><span style="font-size:13px;font-weight:700">봄콘 다녀온 사람 표</span><span class="sp"></span><span class="pill off">마감</span></div>
+              <div class="row"><span class="sub">응답 12 · 2026.05.18</span><span class="sp"></span><span class="sub" style="color:var(--brand);font-weight:700">이미지 다시 받기</span></div>
+            </div>
+            <div class="card">
+              <div class="row"><span style="font-size:13px;font-weight:700">나의 덕질 여정</span><span class="sp"></span><span class="pill off">1인용</span></div>
+              <div class="row"><span class="sub">2026.04.02</span><span class="sp"></span><span class="sub" style="color:var(--brand);font-weight:700">공유 링크 ›</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="flabel">설정</div>
+            <div class="row"><span class="sub" style="color:var(--g600)">언어</span><span class="sp"></span><span class="chip">한국어 ▾</span></div>
+            <div class="row"><span class="sub" style="color:var(--g600)">로그아웃</span><span class="sp"></span><span class="sub" style="color:var(--danger)">탈퇴</span></div>
+          </div>
+        </div>
+        <div class="cap"><b>내 세션 + 설정.</b> 총대가 만든 세션과 1인용 결과가 전부 계정에 남는다 — 링크를 잃어버려도, 몇 달 뒤 이미지를 다시 받아도 여기서.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>DB:</b> user_charts(pinned) + user_chart_snapshots — 프로필 페이지는 pinned 차트를 렌더러로 그대로 그림.</span></div>
+      <div class="note"><span><b>제작자 보상 5종:</b> 변형판 노가다 소멸 · 크레딧 도용 차단 · 통계 · 갤러리 재유통 · 트위터 유입.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 7 -->
+  <section class="step" id="s7">
+    <div class="step-head">
+      <div class="eyebrow">STEP 7 · 제작자 에디터 (PC)</div>
+      <h2>문항 블럭을 도형처럼 얹는, Figma 문법의 에디터</h2>
+      <p>문항은 Figma의 도형처럼 다룹니다 — 문항 블럭을 캔버스에 얹고, 배치는 스냅 가이드로 자유롭게, 클릭하면 그 블럭의 설정이 우측 패널에 열립니다. 결과물은 여전히 구조화된 TemplateDocument: 응답 플로우와 다인용 취합은 문항의 "순서"만 쓰므로 자유 배치와 충돌하지 않고, 다인용 취합 이미지도 두 번째 캔버스로 직접 디자인합니다.</p>
+    </div>
+    <div class="desktop">
+      <div class="ftop"><span class="dots"><i></i><i></i><i></i></span><span class="crumb">내 템플릿 <span class="sl">/</span> <b>2026 하반기 ___ 취향표</b> <span class="dn">▾</span></span><span class="savetag">모든 변경사항 저장됨</span><span class="sp" style="flex:1"></span><span class="fava">문</span><a class="btn ghost" style="padding:7px 13px;font-size:12px">▶ 미리보기</a><a class="btn primary" style="padding:7px 15px;font-size:12.5px">게시하기</a></div>
+      <div class="dgrid">
+        <div class="dpanel l">
+          <div class="seg"><span class="on">1인용 캔버스</span><span>다인용</span></div>
+          <div class="ph">레이어</div>
+          <div class="lrow"><span class="cr">▾</span><span class="ic2">⬚</span>취향표 캔버스<span class="act">1200 × 자동</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">T</span>제목 텍스트<span class="act">👁</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">T</span>설명 텍스트</div>
+          <div class="lrow d1 on"><span class="cr"></span><span class="ic2">⬚</span>Q1 셀카<span class="srcpill">업로드</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">⬚</span>Q2 최애<span class="srcpill">선택지</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">♪</span>Q6 요즘 이 노래<span class="srcpill">음악</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">▶</span>Q7 직캠<span class="srcpill">유튜브</span></div>
+          <div class="lrow d1" style="color:var(--g400)"><span class="cr"></span><span class="ic2">＋</span>문항 블럭 추가</div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">✦</span>장식 이미지</div>
+          <div class="lrow d1" style="color:var(--g400)"><span class="cr"></span><span class="ic2">©</span>credit<span class="act">🔒</span></div>
+          <div class="sub" style="font-size:10.5px">문항의 레이어 순서 = 응답 순서 · 다인용 취합 순서</div>
+          <div class="ph" style="margin-top:6px">블록 추가</div>
+          <div class="addgrid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="block"><i>⬚</i>문항 블럭</div>
+            <div class="block"><i>T</i>글</div>
+            <div class="block"><i>🖼</i>이미지</div>
+            <div class="block"><i>↕</i>여백</div>
+          </div>
+        </div>
+        <div class="fcanvas">
+          <span class="rul c"></span><span class="rul x"></span><span class="rul y"></span>
+          <span class="zoom">100% ▾</span>
+          <div class="canvas-doc">
+            <span class="fname">취향표 캔버스 <small>1200 × 자동</small></span>
+            <div class="ttl">2026 하반기 <u>＿＿</u> 취향표</div>
+            <div style="font-size:9.5px;color:var(--g500);letter-spacing:0;line-height:1.5">멤버·장르 상관없이 자유롭게!<br>비워 둔 칸이 있어도 괜찮아요</div>
+            <div class="grid3"><i class="pcell g1 selbox" style="position:relative"><span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span><span class="dist h" style="left:auto;right:-7px;top:50%;width:6px"><b>6</b></span><span class="szbadge">84 × 84</span><span class="tag">셀카</span></i><i class="pcell g2"><span class="tag">거울셀카</span></i><i class="pcell g3"><span class="tag">남찍사</span></i><i class="pcell g4"><span class="tag">조합</span></i><i class="pcell g5"><span class="tag">모에화</span></i><i class="pcell g6"><span class="tag">직캠</span></i><i class="pcell g2"><span class="tag">챌린지</span></i><i class="pcell g1"><span class="tag">커버곡</span></i><i class="pcell g4"><span class="tag">라방</span></i></div>
+            <div class="credit">template by @moonrise_psd · ducktility.studio</div>
+          </div>
+          <div class="fbar"><span class="toolbtn on">↖</span><span class="toolbtn">✋</span><span class="vd"></span><span class="toolbtn">⬚</span><span class="toolbtn">T</span><span class="toolbtn">🖼</span><span class="vd"></span><span class="toolbtn">💬</span></div>
+        </div>
+        <div class="dpanel r" style="gap:0">
+          <div class="psec" style="padding-top:0">
+            <div class="prop-title"><b>문항 블럭 — Q1 셀카</b><span class="pill brand">선택됨</span></div>
+            <div class="alnrow"><span>⇤</span><span class="on">⇔</span><span>⇥</span><span>⤒</span><span>⇕</span><span>⤓</span></div>
+            <div class="frow2">
+              <div class="fin"><span>X</span><b>16</b></div><div class="fin"><span>Y</span><b>96</b></div>
+              <div class="fin"><span>W</span><b>84</b></div><div class="fin"><span>H</span><b>84</b></div>
+              <div class="fin"><span>∠</span><b>0°</b></div><div class="fin"><span>◜</span><b>9</b></div>
+            </div>
+            <div class="sub" style="font-size:10.5px;line-height:1.5">도형처럼 자유 배치 — 드래그 · 핸들 · 스냅 가이드 전부 지원</div>
+          </div>
+          <div class="psec">
+            <div class="pt">응답 설정</div>
+            <div class="fin"><span>소스</span><b>사진 업로드</b><span class="st">▾</span></div>
+            <div class="frow2"><div class="fin"><span>비율</span><b>1:1 고정</b><span class="st">▾</span></div><div class="fin"><span>순서</span><b>Q1</b><span class="st">− ＋</span></div></div>
+            <div class="sub" style="font-size:10.5px;line-height:1.5">순서는 응답 플로우 · 다인용 취합에 쓰여요 — 위치와 무관</div>
+          </div>
+          <div class="psec">
+            <div class="pt">채우기 (빈 상태) <span class="padd">＋</span></div>
+            <div class="fillrow"><span class="sw" style="background:#fff7fa"></span><span class="hex">FFF7FA</span><span class="d">100%</span><span class="op">👁 −</span></div>
+            <div style="height:56px;border-radius:8px;position:relative;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,#ff5ca8)"><i style="position:absolute;right:18%;top:22%;width:12px;height:12px;border:2px solid #fff;border-radius:99px;box-shadow:0 1px 3px rgba(0,0,0,.4);display:block"></i></div>
+            <div style="height:10px;border-radius:99px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></div>
+            <div class="sub" style="font-size:10.5px">프리셋 없는 자유 컬러 — 스포이드 · HEX 직접 입력</div>
+          </div>
+          <div class="psec">
+            <div class="pt">테두리 <span class="padd">＋</span></div>
+            <div class="fillrow"><span class="sw" style="background:#f472b6"></span><span class="hex">F472B6</span><span class="d">안쪽 · 2px</span><span class="op">👁 −</span></div>
+          </div>
+          <div class="psec">
+            <div class="pt">효과 <span class="padd">＋</span></div>
+            <div class="fillrow"><span class="sw" style="background:linear-gradient(180deg,#fff 40%,#d1d6db)"></span><span class="hex">드롭 섀도</span><span class="d">Y4 · B16</span><span class="op">👁 −</span></div>
+          </div>
+          <div class="psec">
+            <div class="pt">라벨 — 컴포넌트 속성</div>
+            <div class="ctl"><div class="lb">문항 이름 보이기<span class="sp" style="flex:1"></span><span class="tog"><i></i></span></div></div>
+            <div class="field" style="padding:7px 10px;font-size:12px">T <b>셀카</b><span class="sp"></span>✎</div>
+            <div class="frow2"><div class="fin"><span>위치</span><b>모서리</b><span class="st">▾</span></div><div class="fin"><span>스타일</span><b>배경 칩</b><span class="st">▾</span></div></div>
+            <div class="frow2"><div class="fin"><span>크기</span><b>12</b><span class="st"><span class="varchip">◇ 테마</span></span></div><div class="fin"><span>컬러</span><b>9D174D</b><span class="st"><span class="varchip">◇ 테마</span></span></div></div>
+            <div class="ctl"><div class="lb">항목 이름 보이기 <small>인물 · 곡명</small><span class="sp" style="flex:1"></span><span class="tog"><i></i></span></div></div>
+            <div class="fin"><span>위치</span><b>아래</b><span class="st">▾</span></div>
+            <div class="sub" style="font-size:10.5px;line-height:1.5">값은 테마 변수(◇)에 연결 — 여기서 바꾸면 이 문항만 분리, 테마에서 바꾸면 전체 반영</div>
+          </div>
+          <div class="psec nb">
+            <div class="pt">정렬 도구</div>
+            <a class="btn ghost" style="padding:8px;font-size:11.5px">▦ 선택한 블럭 그리드 정렬</a>
+            <div class="sub" style="font-size:10.5px;line-height:1.5">여러 문항을 선택하면 열 · 간격을 정해 한 번에 배치 — 묶는 게 아니라 정렬만, 이후 개별 이동 가능</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="desktop short" style="margin-top:24px">
+      <div class="ftop"><span class="dots"><i></i><i></i><i></i></span><span class="crumb"><b>다인용 캔버스</b> — 취합 이미지도 직접 디자인</span><span class="sp" style="flex:1"></span><span class="pill brand">응답자 행 머리 선택됨</span></div>
+      <div class="dgrid short">
+        <div class="dpanel l">
+          <div class="seg"><span>1인용 캔버스</span><span class="on">다인용</span></div>
+          <div class="ph">레이어</div>
+          <div class="lrow"><span class="cr">▾</span><span class="ic2">⬚</span>다인용 캔버스<span class="act">1600 × 자동</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">T</span>취합 제목</div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">▤</span>문항 이름 헤더</div>
+          <div class="lrow d1 on"><span class="cr">▾</span><span class="ic2">☰</span>응답자 행<span class="act">반복 ×N</span></div>
+          <div class="lrow d2 on"><span class="cr"></span><span class="ic2">◉</span>행 머리 — 프로필 + 이름</div>
+          <div class="lrow d2"><span class="cr"></span><span class="ic2">⬚</span>응답 칸<span class="act">1인용 상속</span></div>
+          <div class="lrow d1" style="color:var(--g400)"><span class="cr"></span><span class="ic2">©</span>credit<span class="act">🔒</span></div>
+          <div class="sub" style="font-size:10.5px;line-height:1.55">행은 응답자 수만큼 반복되는 <b style="color:var(--fg)">반복 요소</b> — 한 행을 꾸미면 전체 행에 적용돼요</div>
+        </div>
+        <div class="fcanvas">
+          <span class="rul c"></span><span class="rul x"></span><span class="rul y"></span>
+          <span class="zoom">80% ▾</span>
+          <div class="canvas-doc" style="width:320px">
+            <span class="fname">다인용 캔버스 <small>1600 × 자동 · 응답 2명 미리보기</small></span>
+            <div class="ttl">하늘이네 <u>취향표</u> 모음</div>
+            <div class="row" style="gap:8px"><span style="width:58px"></span><span class="qlab" style="width:32px;text-align:center">셀카</span><span class="qlab" style="width:32px;text-align:center">최애</span><span class="qlab" style="width:32px;text-align:center">노래</span></div>
+            <div class="row" style="gap:8px">
+              <span class="row selbox" style="gap:5px;position:relative;width:53px"><span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span><span class="szbadge">행 머리 — 반복</span><span class="avatar a1" style="width:24px;height:24px;font-size:9px;border:1.5px solid #f472b6">유</span><b style="font-size:11.5px">유나</b></span>
+              <i class="pcell g1" style="width:32px"></i><i class="pcell g3" style="width:32px"></i><i class="pcell g5" style="width:32px"></i>
+            </div>
+            <div class="row" style="gap:8px">
+              <span class="row" style="gap:5px;width:53px"><span class="avatar a2" style="width:24px;height:24px;font-size:9px;border:1.5px solid #f472b6">담</span><b style="font-size:11.5px">담이</b></span>
+              <i class="pcell g2" style="width:32px"></i><i class="pcell g4" style="width:32px"></i><i class="pcell g6" style="width:32px"></i>
+            </div>
+            <div class="credit">collected by @nabi_04 · ducktility.studio</div>
+          </div>
+          <div class="fbar"><span class="toolbtn on">↖</span><span class="toolbtn">✋</span><span class="vd"></span><span class="toolbtn">T</span><span class="toolbtn">🖼</span></div>
+        </div>
+        <div class="dpanel r" style="gap:0">
+          <div class="psec" style="padding-top:0">
+            <div class="prop-title"><b>응답자 행 머리</b><span class="pill brand">선택됨</span></div>
+            <div class="seg"><span>기본 제공</span><span class="on">직접 설정</span></div>
+          </div>
+          <div class="psec">
+            <div class="pt">프로필 사진</div>
+            <div class="frow2"><div class="fin"><span>크기</span><b>28</b></div><div class="fin"><span>라운드</span><b>999</b></div></div>
+            <div class="fillrow"><span class="sw" style="background:#f472b6"></span><span class="hex">테두리 F472B6</span><span class="d">1.5px</span><span class="op">👁 −</span></div>
+          </div>
+          <div class="psec">
+            <div class="pt">응답자 이름</div>
+            <div class="field" style="padding:8px 10px;font-size:12px"><b>Pretendard JP</b><span class="sp"></span>▾</div>
+            <div class="frow2"><div class="fin"><span>크기</span><b>13</b></div><div class="fin"><span>굵기</span><b>700</b><span class="st">▾</span></div></div>
+            <div class="fillrow"><span class="sw" style="background:#1b1d1f"></span><span class="hex">1B1D1F</span><span class="d">100%</span><span class="op">👁 −</span></div>
+          </div>
+          <div class="psec nb">
+            <div class="pt">간격</div>
+            <div class="frow2"><div class="fin"><span>항목</span><b>6</b></div><div class="fin"><span>행</span><b>12</b></div></div>
+            <div class="sub" style="font-size:10.5px;line-height:1.55">배경 · 취합 제목 · 문항 이름 헤더도 각각 클릭해 1인용과 같은 문법으로 — 안 만지면 1인용 테마를 상속해요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="desktop short" style="margin-top:24px">
+      <div class="ftop"><span class="dots"><i></i><i></i><i></i></span><span class="crumb"><b>직접 선택</b> — 캔버스에서 제목을 클릭한 상태</span><span class="sp" style="flex:1"></span><span class="pill brand">제목 텍스트 선택됨</span></div>
+      <div class="dgrid short">
+        <div class="dpanel l">
+          <div class="ph">레이어</div>
+          <div class="lrow"><span class="cr">▾</span><span class="ic2">⬚</span>취향표 캔버스</div>
+          <div class="lrow d1 on"><span class="cr"></span><span class="ic2">T</span>제목 텍스트<span class="act">👁 🔓</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">⬚</span>Q1 셀카</div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">⬚</span>Q2 거울셀카</div>
+          <div class="lrow d1" style="color:var(--g400)"><span class="cr"></span><span class="ic2">⋯</span>문항 4개 더</div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">✦</span>장식 이미지</div>
+          <div class="sub" style="font-size:11px;line-height:1.55;margin-top:6px">캔버스의 <b style="color:var(--fg)">제목 · 문항 이름 · 선택지 라벨 · 칸</b>을 클릭해도 같은 선택이 일어나요 — 레이어에서 고르든, 화면에서 집든. 더블클릭은 인라인 편집.</div>
+        </div>
+        <div class="fcanvas">
+          <span class="rul c"></span><span class="rul x"></span><span class="rul y"></span>
+          <span class="zoom">100% ▾</span>
+          <div class="canvas-doc">
+            <span class="fname">취향표 캔버스 <small>1200 × 자동</small></span>
+            <div class="ttl selbox" style="position:relative"><span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span><span class="szbadge">268 × 34</span>2026 하반기 <u>＿＿</u> 취향표</div>
+            <div class="grid3"><i class="pcell g1"><span class="tag">셀카</span></i><i class="pcell g2"><span class="tag">거울셀카</span></i><i class="pcell g3"><span class="tag">남찍사</span></i><i class="pcell g4"><span class="tag">조합</span></i><i class="pcell g5"><span class="tag">모에화</span></i><i class="pcell g6"><span class="tag">직캠</span></i></div>
+            <div class="credit">template by @moonrise_psd · ducktility.studio</div>
+          </div>
+          <div class="fbar"><span class="toolbtn on">↖</span><span class="toolbtn">✋</span><span class="vd"></span><span class="toolbtn">⬚</span><span class="toolbtn">T</span><span class="toolbtn">🖼</span></div>
+        </div>
+        <div class="dpanel r" style="gap:0">
+          <div class="psec" style="padding-top:0">
+            <div class="prop-title"><b>제목 텍스트</b><span class="pill brand">선택됨</span></div>
+            <div class="frow2"><div class="fin"><span>X</span><b>16</b></div><div class="fin"><span>Y</span><b>16</b></div><div class="fin"><span>W</span><b>268</b></div><div class="fin mut"><span>H</span><b>자동</b></div></div>
+          </div>
+          <div class="psec">
+            <div class="pt">타이포그래피</div>
+            <div class="field" style="padding:8px 10px;font-size:12px"><b>Pretendard JP</b><span class="sp"></span>▾</div>
+            <div class="frow2"><div class="fin"><span>크기</span><b>28</b></div><div class="fin"><span>굵기</span><b>800</b><span class="st">▾</span></div><div class="fin"><span>행간</span><b>135%</b></div><div class="fin"><span>자간</span><b>−2%</b></div></div>
+            <div class="seg"><span>왼쪽</span><span class="on">가운데</span><span>오른쪽</span></div>
+            <div class="sub" style="font-size:10.5px">한·영·일 글리프 지원 폰트만 목록에 떠요 — 기본 제공 + Google Fonts</div>
+          </div>
+          <div class="psec">
+            <div class="pt">채우기 <span class="padd">＋</span></div>
+            <div class="fillrow"><span class="sw" style="background:#1b1d1f"></span><span class="hex">1B1D1F</span><span class="d">100%</span><span class="op">👁 −</span></div>
+            <div class="swatches"><span class="sw on" style="background:#1b1d1f"></span><span class="sw" style="background:#f472b6"></span><span class="sw" style="background:#3377ff"></span><span class="sw" style="background:#fff"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div>
+          </div>
+          <div class="psec nb">
+            <div class="sub" style="font-size:11px;line-height:1.55">문항 이름을 클릭하면 <b style="color:var(--fg)">문항 타이포 + 칩 스타일</b>, 선택지 라벨을 클릭하면 <b style="color:var(--fg)">선택지 타이포</b> 패널로 바뀌어요. 값은 theme.typography의 역할별 기본값 — 문항별 덮어쓰기도 가능.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="desktop short" style="margin-top:24px">
+      <div class="ftop"><span class="dots"><i></i><i></i><i></i></span><span class="crumb"><b>PSD 배경 이식</b> — 캔버스(배경)를 선택한 상태</span><span class="sp" style="flex:1"></span><span class="pill brand">배경 이미지 모드</span></div>
+      <div class="dgrid short">
+        <div class="dpanel l">
+          <div class="ph">레이어</div>
+          <div class="lrow on"><span class="cr">▾</span><span class="ic2">⬚</span>취향표 캔버스<span class="act">👁 🔓</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">🖼</span>배경 이미지<span class="act">psd_bg.png</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">⬚</span>Q1 셀카<span class="srcpill">업로드 · 3:4</span></div>
+          <div class="lrow d1"><span class="cr"></span><span class="ic2">⬚</span>Q2 최애<span class="srcpill">선택지 · 1:1</span></div>
+          <div class="lrow d1" style="color:var(--g400)"><span class="cr"></span><span class="ic2">＋</span>문항 블럭 추가</div>
+          <div class="sub" style="font-size:10.5px;line-height:1.55;margin-top:6px">PSD 이식 = 배경 위에 문항 블럭을 <b style="color:var(--fg)">도형처럼 얹는 것</b> — 일반 편집과 같은 메커니즘</div>
+        </div>
+        <div class="fcanvas">
+          <span class="rul c"></span><span class="rul x"></span><span class="rul y"></span>
+          <span class="zoom">100% ▾</span>
+          <div class="canvas-doc" style="background:linear-gradient(150deg,#fde7f1,#e5d4f7 55%,#cfe0fb)">
+            <span class="fname">취향표 캔버스 <small>1080 × 1350 · 4:5</small></span>
+            <div class="ttl" style="font-family:Georgia,serif">my little universe ✧</div>
+            <div class="grid3" style="gap:8px">
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 1</span></i>
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 2</span></i>
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 3</span></i>
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 4</span></i>
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 5</span></i>
+              <i class="pcell empty" style="border-color:var(--brand);border-style:dashed"><span class="tag" style="background:var(--brand)">슬롯 6</span></i>
+            </div>
+            <div class="credit">template by @moonrise_psd</div>
+          </div>
+          <div class="fbar"><span class="toolbtn on">↖</span><span class="toolbtn">✋</span><span class="vd"></span><span class="toolbtn">⬚</span><span class="toolbtn">T</span><span class="toolbtn">🖼</span></div>
+        </div>
+        <div class="dpanel r" style="gap:0">
+          <div class="psec" style="padding-top:0">
+            <div class="prop-title"><b>캔버스</b><span class="pill brand">선택됨</span></div>
+            <div class="pt">판 크기</div>
+            <div class="seg"><span>자동</span><span>1:1</span><span class="on">4:5</span><span>5:4</span><span>9:16</span><span>16:9</span></div>
+            <div class="frow2"><div class="fin"><span>W</span><b>1080</b></div><div class="fin"><span>H</span><b>1350</b></div></div>
+          </div>
+          <div class="psec">
+            <div class="pt">배경</div>
+            <div class="seg"><span>단색</span><span>그라데이션</span><span class="on">이미지</span></div>
+            <div class="field" style="padding:8px 10px;font-size:12px">🖼 <b>psd_bg_final.png</b><span class="sp"></span>교체</div>
+            <div class="frow2"><div class="fin"><span>불투명</span><b>100%</b></div><div class="fin"><span>맞춤</span><b>채우기</b><span class="st">▾</span></div></div>
+            <div class="sub" style="font-size:11px;line-height:1.55">디자인은 포토샵에서 완성하고, 여기서는 <b style="color:var(--fg)">사진이 들어갈 슬롯만</b> 얹으세요. 기존 PSD 양식을 그대로 웹으로 이식하는 경로예요.</div>
+          </div>
+          <div class="psec nb">
+            <div class="pt">슬롯 공통</div>
+            <div class="ctl"><div class="lb">모서리 라운드 <small>10</small></div><div class="slider"><b style="width:32%"></b><i style="left:32%"></i></div></div>
+            <div class="radio on"><i></i>문항 이름 숨김 <small>배경에 이미 있음</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes" style="margin-top:20px">
+      <div class="note"><span><b>문항 블럭 = 1급 캔버스 요소 (2026-07-10):</b> Figma에서 도형 넣듯 — 추가하면 캔버스에 얹히고, 배치는 자유(좌표 · 크기 · 회전 · 라운드), 클릭하면 그 블럭의 설정. "문항 그리드" 구조 블록은 폐기. 그리드는 여러 블럭을 선택해 열 · 간격으로 한 번에 배치하는 <b>정렬 도구</b>일 뿐.</span></div>
+      <div class="note"><span><b>순서와 위치는 분리:</b> 응답 플로우 · 다인용 매트릭스는 문항의 순서(레이어 순서)만 쓴다. 1인용 다운로드는 캔버스 그대로, 다인용은 다인용 캔버스로 렌더 — 그래서 자유 배치가 취합을 깨지 않는다.</span></div>
+      <div class="note"><span><b>라벨 = 컴포넌트 속성 (2026-07-10):</b> Figma 컴포넌트의 property처럼 — 보이기(boolean 토글), 텍스트(입력 즉시 캔버스 반영), 위치·스타일(variant 드롭다운). 크기·컬러는 테마 변수(◇)에 연결: 문항에서 바꾸면 그 문항만 분리(detach), 테마에서 바꾸면 전체 반영.</span></div>
+      <div class="note"><span><b>블록 팔레트는 4종 (2026-07-10):</b> 문항 블럭 · 글 · 이미지 · 여백. 덕질 여정은 공식 템플릿 전용이라 UGC 팔레트에서 제외. 스티커 라이브러리는 기본 제공하지 않는다 — 대신 투명 PNG를 이미지 블록으로 붙이면 스티커처럼 쓸 수 있다.</span></div>
+      <div class="note"><span><b>다인용 캔버스 (2026-07-10):</b> 취합 이미지도 자동 생성이 아니라 두 번째 캔버스(페이지). 배경 · 취합 제목 · 문항 이름 헤더 · 행 머리를 1인용과 같은 문법으로 커스텀. 응답자 행은 반복 요소 — 한 행 꾸미면 전체 적용. 안 만지면 1인용 테마 상속(기본 제공 다인용 스타일).</span></div>
+      <div class="note"><span><b>같은 렌더러</b>가 에디터 미리보기 · 응답 화면 · 다운로드 이미지를 전부 그린다 — 캔버스가 곧 결과물.</span></div>
+      <div class="note"><span><b>캔버스 선택 시</b> 우측 패널은 판 크기(프리셋 1:1 · 4:5 · 5:4 · 9:16 · 16:9 + 자유 W×H 최대 2000px + 자동) · 배경(단색/그라데이션/이미지) · 기본 폰트 — canvas.* 스키마 그대로. 공개 범위 · 크레딧은 패널에서 빠지고 게시하기(STEP 8)로.</span></div>
+      <div class="note"><span><b>설명 텍스트는 textarea</b> — 줄바꿈이 그대로 렌더된다(pre-wrap). 제목 아래 안내 문단이 대표 사용처.</span></div>
+      <div class="note"><span><b>폰트는 2단계:</b> 기본 제공(자체 호스팅) + Google Fonts(한/일 subset 필터, self-host 캐시). 로컬 폰트는 미지원 — 남의 기기에서 다시 렌더되는 문서라 깨진다. 로컬 폰트파는 PSD 배경 이식으로.</span></div>
+      <div class="note"><span><b>PSD 이식 모드</b>가 제작자 온보딩의 기본 경로 — 에디터가 포토샵을 이길 필요가 없다. 슬롯 = 문항 블럭이라 별도 모드가 아니라 "배경 이미지 + 자유 배치" 그 자체.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 8 -->
+  <section class="step" id="s8">
+    <div class="step-head">
+      <div class="eyebrow">STEP 8 · 제작자 에디터 (모바일 — 후속 단계) · 게시</div>
+      <h2>웹 에디터 먼저, 모바일은 그 다음 — 게시는 공통</h2>
+      <p>구현 순서는 웹 우선(2026-07-10): PC에서 편집 모델(문항 블럭 자유 배치 · 컴포넌트 속성 · 다인용 캔버스)을 완성한 뒤, 같은 문서를 모바일 패널 배치(하단 탭 + 바텀시트)로 옮깁니다. 아래 모바일 화면들은 후속 단계의 참조 목업이고, 게시 플로우는 MVP 공통입니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">새 템플릿</span><span class="sp"></span><span class="pill off">임시저장</span><a class="btn primary" style="padding:6px 13px;font-size:12px">게시</a></div>
+          <div class="body" style="gap:10px">
+            <div class="dcanvas" style="border-radius:12px;padding:14px">
+              <div class="canvas-doc" style="width:200px;padding:11px;gap:7px">
+                <div class="ttl" style="font-size:11px">2026 하반기 <u>＿＿</u> 취향표</div>
+                <div class="grid3" style="gap:4px"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div>
+                <div class="credit" style="font-size:7px">template by @moonrise_psd</div>
+              </div>
+            </div>
+            <div class="block">≡ T 제목 텍스트 <span class="k">빈칸 1개</span></div>
+            <div class="block on">≡ ⬚ Q1 셀카 <span class="k">업로드 · 3:4</span></div>
+            <div class="block">≡ ⬚ Q2 최애 <span class="k">선택지 · 1:1</span></div>
+            <div class="block">≡ ♪ Q3 요즘 이 노래 <span class="k">음악 · 1:1</span></div>
+            <div class="block">≡ ✦ 장식 이미지 <span class="k">투명 PNG</span></div>
+            <div class="block" style="border-style:dashed;color:var(--g400)">＋ 문항 블럭 · 글 · 이미지 추가</div>
+          </div>
+          <div class="tabbar"><span class="on" data-ic="＋">Add</span><span data-ic="☰">Layers</span><span data-ic="⚙">Properties</span><span data-ic="◎">Preview</span></div>
+        </div>
+        <div class="cap"><b>모바일 에디터.</b> 위 캔버스가 실시간 미리보기, 아래는 Add/Layers/Properties 탭. 문항 블럭도 캔버스에서 직접 드래그하되, 작은 화면의 세밀 조정은 바텀시트의 stepper/nudge로. ≡ 드래그로 바꾸는 <b>레이어 순서 = 응답 순서</b>.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">문항 블럭 추가</span></div>
+          <div class="body" style="gap:12px">
+            <div class="flabel">빠른 정렬 — 여러 블럭을 한 번에 배치 (선택 사항)</div>
+            <div class="lays">
+              <div class="lay"><span class="layprev lp-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="nm">그리드</span></div>
+              <div class="lay on"><span class="layprev lp-mosaic"><i class="w"></i><i></i><i></i><i class="w"></i></span><span class="nm">모자이크</span></div>
+              <div class="lay"><span class="layprev lp-rows"><i></i><i></i><i></i></span><span class="nm">세로 리스트</span></div>
+              <div class="lay"><span class="layprev lp-cols"><i></i><i></i><i></i></span><span class="nm">가로 리스트</span></div>
+            </div>
+            <div class="flabel">새 문항 — 응답자가 무엇으로 답하나요?</div>
+            <div class="srccard on"><span class="ic">⬆</span><div><div class="t">사진 업로드</div><div class="d">응답자가 직접 첨부 — 가장 많이 쓰는 방식</div></div></div>
+            <div class="srccard"><span class="ic">☰</span><div><div class="t">선택지 직접 만들기</div><div class="d">이미지 + 이름 목록을 제작자가 제공 — 멤버 선택지도 이걸로</div></div></div>
+            <div class="srccard"><span class="ic">♪</span><div><div class="t">음악 검색</div><div class="d">곡 커버와 제목이 칸에 들어가요</div></div></div>
+            <div class="srccard"><span class="ic">▶</span><div><div class="t">유튜브 링크</div><div class="d">URL을 넣으면 썸네일로</div></div></div>
+            <div class="srccard"><span class="ic">✎</span><div><div class="t">텍스트 입력</div><div class="d">글자만 — 한 줄 평, 좋아하는 가사·대사</div></div></div>
+            <a class="btn primary">문항 추가</a>
+          </div>
+        </div>
+        <div class="cap"><b>빠른 정렬 + 선택지 소스.</b> 정렬 프리셋 4종(그리드 · 모자이크 · 세로/가로)은 여러 문항 블럭을 한 번에 배치하는 도구일 뿐 — 적용 후에도 블럭은 개별로 드래그된다. 소스 5종 — 응답자가 이 문항에 무엇으로 답하는지를 제작자가 정한다. <b>"인물 검색"은 에디터에 없다</b>: 멤버 데이터(catalog)는 공식 기본 취향표의 내부 구현이고, UGC의 멤버 문항은 사진 업로드(응답자가 자기 짤 첨부) 또는 선택지 직접 만들기(제작자가 멤버 사진 구성)로 만든다 — 범위니 카탈로그 연결이니 하는 개념이 제작자에게 노출되지 않는다(2026-07-10).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">Q5 포지션 · 선택지 만들기</span><span class="sp"></span><span style="color:var(--brand);font-weight:800;font-size:13px">완료</span></div>
+          <div class="body" style="gap:8px">
+            <div class="sub" style="font-size:11px">응답자는 아래 중에서 골라요 — 이미지와 이름을 채워 주세요</div>
+            <div class="row" style="gap:8px"><span style="color:var(--g400)">☰</span><i class="pcell g1" style="width:40px"></i><div class="field" style="flex:1;padding:8px 11px;font-size:12.5px"><b>보컬</b></div><span class="icirc" style="width:24px;height:24px;font-size:11px">✕</span></div>
+            <div class="row" style="gap:8px"><span style="color:var(--g400)">☰</span><i class="pcell g2" style="width:40px"></i><div class="field" style="flex:1;padding:8px 11px;font-size:12.5px"><b>댄서</b></div><span class="icirc" style="width:24px;height:24px;font-size:11px">✕</span></div>
+            <div class="row" style="gap:8px"><span style="color:var(--g400)">☰</span><i class="pcell g3" style="width:40px"></i><div class="field" style="flex:1;padding:8px 11px;font-size:12.5px"><b>래퍼</b></div><span class="icirc" style="width:24px;height:24px;font-size:11px">✕</span></div>
+            <div class="row" style="gap:8px"><span style="color:var(--g400)">☰</span><i class="pcell empty" style="width:40px;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:var(--g400);font-weight:700">이미지</i><div class="field" style="flex:1;padding:8px 11px;font-size:12.5px;color:var(--g400)">이름 입력</div><span class="icirc" style="width:24px;height:24px;font-size:11px">✕</span></div>
+            <a class="btn line">＋ 선택지 추가</a>
+            <div class="credit" style="color:var(--g500)">☰ 드래그로 순서 변경 · 이미지를 탭하면 교체</div>
+          </div>
+        </div>
+        <div class="cap"><b>선택지 직접 만들기 (options 소스).</b> 제작자가 이미지 + 이름 쌍을 목록으로 정의 — 응답자는 이 중에서 고르기만 한다. 순서 변경(드래그) · 삭제 · 이미지 교체(탭). 스키마의 <code>options: {id, label, imageUrl}[]</code> 그대로. 포지션·공수·밸런스 같은 고정 선택지는 물론, <b>멤버 선택지도 이걸로</b> — 그룹 전용 템플릿이니 제작자가 자기 그룹 멤버 사진 + 이름을 직접 구성하면 된다(2026-07-10).</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">Q1 셀카 · 꾸미기</span><span class="sp"></span><span style="color:var(--brand);font-weight:800;font-size:13px">완료</span></div>
+          <div class="body" style="align-items:center;padding-bottom:8px">
+            <div style="width:132px"><div class="pcell g1" style="aspect-ratio:3/4;border-radius:14px;border:2px solid #f472b6"><span class="tag">셀카</span></div></div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="ctl"><div class="lb">사진 비율</div><div class="row" style="flex-wrap:wrap;gap:5px"><span class="chip">1:1</span><span class="chip">2:1</span><span class="chip">1:2</span><span class="chip">16:9</span><span class="chip">9:16</span><span class="chip on">3:4</span><span class="chip">4:3</span></div></div>
+            <div class="ctl"><div class="lb">크기 · 위치 <small>stepper / nudge</small></div><div class="row" style="gap:6px"><div class="fin" style="flex:1"><span>W</span><b>84</b></div><div class="fin" style="flex:1"><span>H</span><b>84</b></div><div class="fin" style="flex:1"><span>X</span><b>16</b></div><div class="fin" style="flex:1"><span>Y</span><b>96</b></div></div></div>
+            <div class="ctl"><div class="lb">모서리 라운드 <small>14</small></div><div class="slider"><b style="width:44%"></b><i style="left:44%"></i></div></div>
+            <div class="ctl"><div class="lb">테두리 <small>2px</small><span class="sp" style="flex:1"></span><span class="tog"><i></i></span></div>
+              <div class="swatches"><span class="sw on" style="background:#f472b6"></span><span class="sw" style="background:#1b1d1f"></span><span class="sw" style="background:#3377ff"></span><span class="sw" style="background:#fff"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div></div>
+            <div class="ctl"><div class="lb">문항 이름 <small>이 문항만 덮어쓰기</small></div><div class="seg"><span>위</span><span>아래</span><span class="on">모서리</span><span>숨김</span></div></div>
+            <div class="ctl"><div class="lb">선택한 항목 이름 <small>인물 · 곡명</small></div><div class="seg"><span class="on">아래</span><span>안쪽</span><span>숨김</span></div></div>
+          </div>
+        </div>
+        <div class="cap"><b>문항 꾸미기.</b> 비율 7종(1:1 · 2:1 · 1:2 · 16:9 · 9:16 · 3:4 · 4:3), 크기, 라운드, 테두리, 라벨 2층(문항 이름 · 선택한 항목 이름)을 문항 단위로 — 안 만지면 테마값 상속. 마지막 스와치는 자유 컬러 피커.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">문항 이름 스타일</span><span class="sp"></span><span style="color:var(--brand);font-weight:800;font-size:13px">완료</span></div>
+          <div class="body" style="align-items:center;padding-bottom:10px">
+            <div style="width:120px;display:flex;flex-direction:column;gap:6px">
+              <span class="qchip selbox" style="font-size:11px">셀카</span>
+              <i class="pcell g1" style="display:block"></i>
+            </div>
+            <div class="sub">캔버스에서 라벨을 탭하면 이 시트가 열려요</div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="ctl"><div class="lb">표시 방식</div><div class="seg"><span>글자만</span><span class="on">배경 칩</span></div></div>
+            <div class="row" style="gap:8px">
+              <div class="ctl" style="flex:1.5"><div class="lb">폰트</div><div class="field" style="padding:8px 10px;font-size:12px"><b>Pretendard JP</b><span class="sp"></span>▾</div></div>
+              <div class="ctl" style="flex:1"><div class="lb">크기</div><div class="field" style="padding:8px 10px;font-size:12px"><b>12</b><span class="sp"></span>px</div></div>
+            </div>
+            <div class="ctl"><div class="lb">굵기</div><div class="seg"><span>400</span><span>600</span><span class="on">700</span><span>800</span></div></div>
+            <div class="ctl"><div class="lb">글자 컬러</div><div class="swatches"><span class="sw on" style="background:#9d174d"></span><span class="sw" style="background:#1b1d1f"></span><span class="sw" style="background:#fff"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div></div>
+            <div class="ctl"><div class="lb">칩 배경 <small>라운드 999 = 알약</small></div><div class="row"><div class="swatches"><span class="sw on" style="background:#fce7f3"></span><span class="sw" style="background:#1b1d1f"></span><span class="sw" style="background:#e0eaff"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div><span class="sp"></span></div><div class="slider"><b style="width:88%"></b><i style="left:88%"></i></div></div>
+            <div class="ctl"><div class="lb">칩 테두리 <small>1.5px</small><span class="sp" style="flex:1"></span><span class="tog"><i></i></span></div><div class="swatches"><span class="sw on" style="background:#f472b6"></span><span class="sw" style="background:#9d174d"></span><span class="sw" style="background:#1b1d1f"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div></div>
+          </div>
+        </div>
+        <div class="cap"><b>문항 이름 스타일 (탭으로 트리거).</b> 글자만 vs 배경 칩, 폰트·크기·굵기·글자색, 칩 배경색·라운드·테두리 — theme.typography.question + chip 스키마 그대로. 제목·선택지 라벨도 같은 방식으로 탭해서 연다. 제목은 <b>정렬(왼쪽/가운데/오른쪽)</b>도 여기서.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">다인용 스타일</span><span class="sp"></span><span style="color:var(--brand);font-weight:800;font-size:13px">완료</span></div>
+          <div class="body" style="padding-bottom:6px;gap:7px">
+            <div class="row" style="gap:7px"><span class="avatar a1" style="width:24px;height:24px;font-size:9px;border:1.5px solid #f472b6">유</span><b style="font-size:11.5px">유나</b><i class="pcell g1" style="width:32px"></i><i class="pcell g3" style="width:32px"></i><i class="pcell g5" style="width:32px"></i></div>
+            <div class="row" style="gap:7px"><span class="avatar a2" style="width:24px;height:24px;font-size:9px;border:1.5px solid #f472b6">담</span><b style="font-size:11.5px">담이</b><i class="pcell g2" style="width:32px"></i><i class="pcell g4" style="width:32px"></i><i class="pcell g6" style="width:32px"></i></div>
+            <div class="sub" style="font-size:10.5px">미리보기 — 취합 이미지의 행 머리(프로필 + 이름)와 간격</div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="ctl"><div class="lb">다인용 스타일</div><div class="seg"><span>기본 제공</span><span class="on">직접 설정</span></div></div>
+            <div class="ctl"><div class="lb">프로필 사진 크기 <small>28px</small><span class="sp" style="flex:1"></span>테두리 <span class="tog"><i></i></span></div><div class="slider"><b style="width:40%"></b><i style="left:40%"></i></div></div>
+            <div class="ctl"><div class="lb">프로필 라운드 <small>999 = 원형</small></div><div class="slider"><b style="width:100%"></b><i style="left:100%"></i></div></div>
+            <div class="row" style="gap:8px">
+              <div class="ctl" style="flex:1.5"><div class="lb">이름 폰트</div><div class="field" style="padding:8px 10px;font-size:12px"><b>Pretendard JP</b><span class="sp"></span>▾</div></div>
+              <div class="ctl" style="flex:1"><div class="lb">크기</div><div class="field" style="padding:8px 10px;font-size:12px"><b>13</b><span class="sp"></span>px</div></div>
+            </div>
+            <div class="ctl"><div class="lb">이름 굵기 · 컬러</div><div class="row" style="gap:8px"><div class="seg" style="flex:1"><span>400</span><span class="on">700</span><span>800</span></div><div class="swatches"><span class="sw on" style="background:#1b1d1f"></span><span class="sw" style="background:#9d174d"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div></div></div>
+            <div class="row" style="gap:8px">
+              <div class="ctl" style="flex:1"><div class="lb">항목 간격</div><div class="field" style="padding:8px 10px;font-size:12px"><b>6</b><span class="sp"></span>px</div></div>
+              <div class="ctl" style="flex:1"><div class="lb">행 간격</div><div class="field" style="padding:8px 10px;font-size:12px"><b>12</b><span class="sp"></span>px</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>다인용 스타일 — PC 다인용 캔버스의 모바일 시트판.</b> 같은 문서를 편집한다: 행 머리(프로필 · 이름)뿐 아니라 배경 · 취합 제목 · 문항 이름 헤더도 캔버스에서 탭해 같은 방식으로 커스텀. <b>직접 설정하지 않으면 1인용 테마를 상속한 기본 다인용 스타일</b>이 적용되므로 1인용만 만들고도 게시할 수 있다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">제목 꾸미기</span></div>
+          <div class="body" style="gap:12px">
+            <div class="flabel">제목에서 단어를 탭하세요</div>
+            <div class="field" style="background:#fff;font-size:13.5px;flex-wrap:wrap;gap:4px"><b>2026 하반기</b><span class="chip on" style="font-size:12px;padding:3px 10px">라이즈</span><b>취향표</b></div>
+            <div class="row" style="gap:8px"><a class="btn primary" style="flex:1.2;padding:10px;font-size:13px">✨ 강조하기</a><a class="btn line" style="flex:1;padding:10px;font-size:13px">＿ 빈칸으로</a></div>
+            <div class="card" style="gap:10px">
+              <div style="font-size:13px;font-weight:700">2026 하반기 <u style="text-decoration-color:#db2777;color:#db2777;font-weight:800">라이즈</u> 취향표 <span class="sub" style="font-weight:600">← 강조된 모습</span></div>
+              <div class="ctl"><div class="lb">굵게<span class="sp" style="flex:1"></span><span class="tog"><i></i></span></div>
+                <div class="row"><div class="swatches"><span class="sw on" style="background:#db2777"></span><span class="sw" style="background:#3377ff"></span><span class="sw" style="background:#191f28"></span><span class="sw" style="background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"></span></div><span class="sp"></span><span class="chip on" style="font-size:11px">밑줄 ✓</span></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="sub" style="font-size:11px;line-height:1.6">＿ <b>빈칸으로 만들면</b> 이 단어는 응답을 시작할 때마다 채워져요 — "라이즈 ＿＿ 취향표"를 원빈 버전·소희 버전으로 돌려쓰는 빈 틀. 강조 스타일은 채워진 이름에 그대로 적용돼요.</div>
+          </div>
+          <div class="tabbar"><span data-ic="＋">Add</span><span data-ic="☰">Layers</span><span class="on" data-ic="⚙">Properties</span><span data-ic="◎">Preview</span></div>
+        </div>
+        <div class="cap"><b>제목 꾸미기 — 강조가 기본, 빈칸은 보조 (2026-07-10 재정의).</b> 단어를 탭하면 우선 <b>강조</b>(굵게 · 색 · 밑줄 — 인라인 스팬): 그룹 전용 템플릿의 제목은 대부분 고정 텍스트라 이게 주 동작. "빈칸으로"는 같은 자리의 두 번째 옵션 — 멤버 버전으로 돌려 쓰는 빈 틀 · 연대기 대상 · 공식 기본 취향표가 쓴다. 빈칸 = blankKey 붙은 스팬이라 스타일 구조는 강조와 동일. "변수"라는 말은 UI에 없고 질문 문구·key는 자동.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">게시하기</span></div>
+          <div class="body" style="gap:11px">
+            <div class="row" style="justify-content:center"><div class="tcard" style="width:110px"><div class="thumb" style="padding:7px"><div class="grid3" style="gap:2px"><i class="pcell g1"></i><i class="pcell g2"></i><i class="pcell g3"></i><i class="pcell g4"></i><i class="pcell g5"></i><i class="pcell g6"></i></div></div></div></div>
+            <div class="sub" style="text-align:center;margin-top:-4px">썸네일은 캔버스에서 자동 생성돼요</div>
+            <a class="btn line" style="padding:9px;font-size:12.5px">✦ 예시 응답 만들어서 썸네일 채우기</a>
+            <div class="sub" style="text-align:center;margin-top:-6px">예시가 있는 템플릿이 훨씬 더 많이 사용돼요</div>
+            <div class="flabel">제목</div>
+            <div class="field"><b>2026 하반기 ___ 취향표</b></div>
+            <div class="flabel">설명</div>
+            <div class="field"><b>멤버·장르 상관없이 빈칸만 채우면 되는 양식이에요</b></div>
+            <div class="flabel">해시태그</div>
+            <div class="field" style="gap:5px;flex-wrap:wrap"><span class="chip on" style="font-size:11px">#라이즈</span><span class="chip on" style="font-size:11px">#하반기결산</span><span style="color:var(--g400)">＋ 추가</span></div>
+            <div class="flabel">공개 범위</div>
+            <div class="radio on"><i></i>전체 공개 <small>갤러리 · 검색에 노출</small></div>
+            <div class="radio"><i></i>링크 공개 <small>링크로만 접근</small></div>
+            <div class="radio"><i></i>비공개 <small>나만 보기</small></div>
+            <div class="radio on"><i></i>크레딧 표시 <small>@moonrise_psd</small></div>
+            <a class="btn primary">게시하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>게시.</b> visibility 3단계 + 크레딧 토글이 templates 테이블 컬럼 그대로. 게시 후에도 수정하면 즉시 반영(문서 스키마 하나만 갱신). <b>예시 응답(선택)</b>: 응답 플로우를 그대로 재사용해 제작자가 예시 하나를 채우면 썸네일·상세 미리보기가 완성본 렌더로 바뀐다 — 갤러리에서 "이게 뭘 만드는 표인지" 바로 와닿고, 만드는 과정 자체가 셀프 QA. 없으면 빈 틀 렌더 폴백.</div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="dh">라벨 위치 · 스타일 — 전 조합 미리보기</div>
+      <div class="vrow">
+        <div class="vt"><div class="box"><span class="qlab">셀카</span><i class="pcell g1"></i></div><span class="vn">문항 이름 · <b>위</b></span></div>
+        <div class="vt"><div class="box"><i class="pcell g1"></i><span class="qlab">셀카</span></div><span class="vn">문항 이름 · <b>아래</b></span></div>
+        <div class="vt"><div class="box"><i class="pcell g1"><span class="tag">셀카</span></i></div><span class="vn">문항 이름 · <b>모서리</b></span></div>
+        <div class="vt"><div class="box"><i class="pcell g1"></i></div><span class="vn">문항 이름 · <b>숨김</b></span></div>
+      </div>
+      <div class="vrow">
+        <div class="vt"><div class="box"><i class="pcell g2"></i><span class="ansb">별하</span></div><span class="vn">선택 항목 이름 · <b>아래</b></span></div>
+        <div class="vt"><div class="box"><i class="pcell g2"><span class="ansin">별하</span></i></div><span class="vn">선택 항목 이름 · <b>안쪽</b></span></div>
+        <div class="vt"><div class="box"><i class="pcell g2"></i></div><span class="vn">선택 항목 이름 · <b>숨김</b></span></div>
+        <div class="vt"><div class="box"><span class="qlab">최애</span><i class="pcell g2"><span class="ansin">별하</span></i></div><span class="vn">조합 — 위 + 안쪽</span></div>
+        <div class="vt"><div class="box"><i class="pcell g2"><span class="tag">최애</span></i><span class="ansb">별하</span></div><span class="vn">조합 — 모서리 + 아래</span></div>
+        <div class="vt"><div class="box"><i class="pcell g2"><span class="ansin">별하</span></i><span class="qlab" style="text-align:center">최애</span></div><span class="vn">조합 — 아래 + 안쪽</span></div>
+      </div>
+      <div class="vrow">
+        <div class="vt"><div class="box"><span class="qlab">커버곡</span><i class="pcell g3"></i></div><span class="vn">스타일 · <b>글자만</b></span></div>
+        <div class="vt"><div class="box"><span class="qchip">커버곡</span><i class="pcell g3"></i></div><span class="vn">스타일 · <b>배경 칩</b></span></div>
+        <div class="vt"><div class="box"><span class="qchip" style="background:#fff;border:1.5px solid #f472b6;color:#be185d;border-radius:6px">커버곡</span><i class="pcell g3"></i></div><span class="vn">칩 + <b>테두리</b> · 라운드 6</span></div>
+        <div class="vt"><div class="box"><span class="qchip" style="background:#1b1d1f;color:#fff;border-radius:2px">커버곡</span><i class="pcell g3"></i></div><span class="vn">칩 배경 · 라운드 <b>자유</b></span></div>
+      </div>
+    </div>
+    <div class="notes" style="margin-top:20px">
+      <div class="note"><span><b>문항 꾸미기 = 스키마의 slot.style</b> (ratio · span · radius · border) + labelStyle 덮어쓰기.</span></div>
+      <div class="note"><span><b>타이포는 역할이 3개:</b> 제목 · 문항 이름 · 선택지 라벨 — 각각 폰트·크기·굵기·색을 따로(theme.typography). 문항 이름은 추가로 글자만/배경 칩 스타일.</span></div>
+      <div class="note"><span><b>트리거는 직접 선택:</b> 캔버스의 요소를 클릭(PC)/탭(모바일)하면 그 요소의 속성 패널·시트가 열린다 — 설정 메뉴를 뒤질 필요 없음.</span></div>
+      <div class="note"><span><b>확장 여지:</b> "＋ 블록 추가"에 table(행×열 라벨 격자) · pair_matrix(RPS) · tier_board가 나중에 들어온다 — 문항 그리드와 다른 패러다임이라 별도 블록.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STEP 9 -->
+  <section class="step" id="s9">
+    <div class="step-head">
+      <div class="eyebrow">STEP 9 · 확장 블록 미리보기</div>
+      <h2>RPS · 공수 · 표 형식 — 로드맵 6단계</h2>
+      <p>MVP 이후의 확장 블록들. 전부 지금 스키마의 union에 추가만 하면 되는 구조로 설계돼 있습니다.</p>
+    </div>
+    <div class="shelf">
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">별무리 RPS 취향표</span></div>
+          <div class="body" style="gap:11px">
+            <div class="row" style="flex-wrap:wrap;gap:5px">
+              <span class="lg"><i style="background:#ef4444"></i>OTP</span>
+              <span class="lg on"><i style="background:#f9a8d4"></i>좋아함</span>
+              <span class="lg"><i style="background:#fcd34d"></i>괜찮음</span>
+              <span class="lg"><i style="background:#93c5fd"></i>별로</span>
+              <span class="lg"><i style="background:#1b1d1f"></i>지뢰</span>
+            </div>
+            <div class="sub">범례를 고르고 칸을 눌러 칠하세요 · 안 칠한 칸 = 관심없음</div>
+            <div class="mx">
+              <span class="hd" style="color:var(--g400)">공＼수</span><span class="hd">별</span><span class="hd">온</span><span class="hd">류</span><span class="hd">단</span><span class="hd">늘</span>
+              <span class="hd">별</span><span class="dg">♡</span><span>별온</span><span style="background:#f9a8d4;color:#9d174d">별류</span><span>별단</span><span>별늘</span>
+              <span class="hd">온</span><span>온별</span><span class="dg">♡</span><span>온류</span><span style="background:#ef4444;color:#fff">온단</span><span>온늘</span>
+              <span class="hd">류</span><span>류별</span><span>류온</span><span class="dg">♡</span><span>류단</span><span style="background:#fcd34d;color:#92400e">류늘</span>
+              <span class="hd">단</span><span style="background:#f9a8d4;color:#9d174d">단별</span><span>단온</span><span>단류</span><span class="dg">♡</span><span>단늘</span>
+              <span class="hd">늘</span><span>늘별</span><span style="background:#1b1d1f;color:#fff">늘온</span><span>늘류</span><span>늘단</span><span class="dg">♡</span>
+            </div>
+            <div class="sub">"별류"와 "류별"은 다른 칸 — 방향(공/수)이 있는 표라서요</div>
+            <a class="btn primary">완성하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>pair_matrix (RPS 취향표).</b> 축 인물·축약명·범례(라벨+색) 전부 제작자 정의, 대각선은 자동 비활성(♡). 셀 텍스트 "별"+"류"→"별류" 자동 조합. 응답 = { row, col, legendId }[].</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">별무리 공수취향표</span></div>
+          <div class="body" style="gap:10px">
+            <div class="qitem" style="gap:10px">
+              <div class="row"><span class="avatar a1">별</span><span class="h2">별하</span></div>
+              <div class="ctl"><div class="lb"><small style="margin:0">공</small><span class="sp" style="flex:1"></span><small>수</small></div><div class="slider"><b style="width:78%"></b><i style="left:78%"></i></div></div>
+              <div class="field" style="padding:9px 11px;font-size:12.5px"><b>순해 보이는데 아님</b></div>
+            </div>
+            <div class="qitem" style="gap:10px">
+              <div class="row"><span class="avatar a3">서</span><span class="h2">서온</span></div>
+              <div class="ctl"><div class="lb"><small style="margin:0">공</small><span class="sp" style="flex:1"></span><small>수</small></div><div class="slider"><b style="width:22%"></b><i style="left:22%"></i></div></div>
+              <div class="field" style="padding:9px 11px;font-size:12.5px;color:var(--g400)">한 줄 평 (선택)</div>
+            </div>
+            <a class="btn primary">완성하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>공수취향표 (scale + text 슬롯).</b> rows 레이아웃 + 문항=멤버 + 양끝 라벨 슬라이더 + 한 줄 평 — 새 블록이 아니라 새 SlotSource 2종으로 표현된다.</div>
+      </div>
+
+      <div class="unit">
+        <div class="phone">
+          <div class="appbar"><span class="icirc">‹</span><span style="font-weight:700;font-size:14px">첫인상 ↔ 현인상 표</span></div>
+          <div class="body" style="gap:10px">
+            <div class="tbl">
+              <span class="th" style="background:var(--g50);border:0"></span><span class="th">첫인상</span><span class="th">현인상</span>
+              <span class="th"><span class="row" style="gap:5px"><span class="avatar a1" style="width:20px;height:20px;font-size:9px">별</span>별하</span></span><span class="td">차가워 보임</span><span class="td" style="background:#fef3c7;color:#92400e">세상 다정</span>
+              <span class="th"><span class="row" style="gap:5px"><span class="avatar a3" style="width:20px;height:20px;font-size:9px">서</span>서온</span></span><span class="td">강아지상</span><span class="td" style="background:#fce7f3;color:#9d174d">여전히 강아지</span>
+              <span class="th"><span class="row" style="gap:5px"><span class="avatar a5" style="width:20px;height:20px;font-size:9px">류</span>류진</span></span><span class="td">무서움</span><span class="td" style="background:#dbeafe;color:#1e40af">최고 개그맨</span>
+            </div>
+            <div class="sub" style="text-align:center">행 = 인물, 열 = 라벨 — 셀이 곧 응답 슬롯 (텍스트·인물·업로드 재사용)</div>
+            <a class="btn primary">완성하기</a>
+          </div>
+        </div>
+        <div class="cap"><b>table 블록 (첫인상표 · "~~한다면 누구와?"류).</b> 행 라벨 × 열 라벨의 2차원 격자 — 문항 목록(question_grid)과 다른 패러다임이라 별도 블록 패밀리. pair_matrix는 이것의 특수형.</div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span><b>확장 순서:</b> pair_matrix(구조화된 표라 1순위) → table → scale·text 슬롯 → tier_board(유일한 자유 배치).</span></div>
+      <div class="note"><span><b>전부 union 추가</b>로 끝난다 — 렌더러·응답 파이프라인·다인용 매트릭스는 그대로.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    이 목업은 REDESIGN.md의 스키마(TemplateDocument · SlotSource · sessions)를 화면으로 옮긴 것으로, 모든 인명·수치·이미지는 가짜입니다. 앱 화면은 현재 서비스와 동일하게 라이트 테마 고정이며, 이 문서 페이지의 배경만 보는 사람의 테마를 따릅니다. 화면 수: 모바일 32 + 데스크톱 5 + 라벨 조합 프리뷰. 에디터를 직접 만져 보려면 <b>docs/editor-mockup.html</b> — 문항 블럭 드래그 · 리사이즈 · 속성 편집이 실제로 동작하는 인터랙티브 목업.
+  </footer>
+</div>

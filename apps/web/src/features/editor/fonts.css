@@ -1,0 +1,563 @@
+@font-face {
+  font-family: "YeogiOttaeJalnan";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 여기어때 잘난체 */
+/* - ‘여기어때 잘난체’는 본 저작권 안내와 라이선스 전문을 포함해서 다른 소프트웨어에 임베딩
+또는 번들하여 판매하거나 재배포가 가능합니다. 라이선스 전문을 포함하기 어려울 경우
+‘여기어때 잘난체’의 출처 표기를 권장합니다. */
+
+@font-face {
+  font-family: "Aggravo";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff")
+    format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aggravo";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff")
+    format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aggravo";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroB.woff")
+    format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* 어그로체 */
+/* 샌드박스 어그로체의 지식 재산권은 (주)샌드박스네트워크가 보유합니다.
+샌드박스에서 무료로 배포하는 어그로체는 개인, 기업 사용자 모두 자유롭게 수정 및 변경해
+영리, 비영리 목적으로 사용할 수 있습니다 */
+
+@font-face {
+  font-family: "Cafe24Surround";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 카페24 써라운드 */
+/* - 카페24에서 제작한 모든 글꼴의 지적 재산권은 카페24(주)에 있습니다.
+- 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 상업적인 사용이 가능합니다. 단,  글꼴 자체를 유료로 판매하는 행위를 금지합니다.
+- 웹디자인, 출판, 웹폰트, CI/BI 제작, 영상 제작 및 자막, 소프트웨어의 번들, 특정 프로그램의 임베드 등 사용범위 제한없이 자유롭게 이용할 수 있습니다.
+- 수정, 재배포가 가능하며 수정한 폰트에도 OFL(OpenFont License)을 적용하여야 합니다.
+- 카페24 폰트를 사용한 결과물은 카페24의 프로모션을 위해 활용될 수 있습니다. 이를 원치 않는 사용자는 언제든지 당사로 연락 주시기 바랍니다. */
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-1Thin.woff2")
+    format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-2ExtraLight.woff2")
+    format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-3Light.woff2")
+    format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-4Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-5Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-6SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-7Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-8ExtraBold.woff2")
+    format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "A2z";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/에이투지체-9Black.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+/* 에이투지체 */
+/* 상업적 사용 가능한가요?
+네. 에이투지체는 모든 상업적 사용이 가능하며 폰트의 수정 및 재배포도 가능합니다. 다만, 폰트 자체 유료판매는 허용되지 않습니다.
+
+상업적 사용 시 출처 표기가 필요한가요?
+출처 표기 없이 사용 가능합니다. 단, 에이투지체를 널리널리 알려주시면 감사하겠습니다. */
+
+@font-face {
+  font-family: "Isamanru";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10@1.0/GongGothicLight.woff")
+    format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Isamanru";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10@1.0/GongGothicMedium.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Isamanru";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10@1.0/GongGothicBold.woff")
+    format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+/* 이사만루 */
+/* 이사만루체의 지적 재산권 및 모든 권리는 (주)공게임즈에 있습니다.
+상업적 용도를 포함하여 누구나 자유롭게 사용할 수 있으나, 임의로 수정하여 유료로 판매하는 것은 금지합니다. */
+
+@font-face {
+  font-family: "Ria";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-1@1.0/RiaSans-ExtraBold.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 리아체 */
+/* 저작권
+롯데리아 촵땡겨체(LOTTERIA CHAB), 롯데리아 딱붙어체(LOTTERIA
+DDAG)의 지적 재산권을 포함한 모든 권리는 롯데GRS에 있습니다.
+
+사용 범위
+개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공합니다.
+(아래 사용 범위 참조)
+
+제한 사항
+서체 파일을 유료로 판매, 임의 수정 및 개작하여 재배포하는 것을 금지하며,
+당사의 이미지를 훼손할 수 있는 불법 사이트나 허위과장 광고,
+기타 공서양속에 반하는 인쇄/광고물에 사용을 금지합니다.
+
+기타
+롯데리아 촵땡겨체, 롯데리아 딱붙어체를 사용한 인쇄물, 광고물(온/오프라인) 등의
+이미지는 롯데GRS 마케팅을 위해 활용될 수 있습니다.
+인쇄	브로슈어, 포스터, 책, 잡지 및 출판용 인쇄물 등	사용 가능
+웹사이트	웹페이지, 광고 배너, 메일, E-브로슈어 등	사용 가능
+포장지	판매용 상품의 패키지	사용 가능
+영상	유튜브, CF, 상업영화, 뮤직비디오, 영상 자막, 영상 오프닝/엔딩 크레딧 등	사용 가능
+임베딩	웹사이트 및 프로그램 서버 내 폰트 탑재, E-book 제작	사용 가능
+OFL	폰트 파일의 수정·복제·배포 및 유료 판매 모두 금지	
+BI/CI	회사명, 브랜드명, 상품명, 로고, 마크, 슬로건, 캐치프레이즈에 사용 금지 */
+
+@font-face {
+  font-family: "SchoolSafetyRoundedSmile";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SchoolSafetyRoundedSmile";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* 학교안심 둥근미소 */
+/* 국제 SIL(Summer Institute of Linguistics)에서 만든 오픈폰트 라이선스로, OFL 폰트는 이용 대상 및 목적에 제한없이 자유롭게 이용 가능 합니다. */
+
+@font-face {
+  font-family: "Cafe24SurroundAir";
+  src: url("https://gcore.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 카페24 써라운드에어 */
+/* - 카페24에서 제작한 모든 글꼴의 지적 재산권은 카페24(주)에 있습니다.
+- 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 상업적인 사용이 가능합니다. 단,  글꼴 자체를 유료로 판매하는 행위를 금지합니다.
+- 웹디자인, 출판, 웹폰트, CI/BI 제작, 영상 제작 및 자막, 소프트웨어의 번들, 특정 프로그램의 임베드 등 사용범위 제한없이 자유롭게 이용할 수 있습니다.
+- 수정, 재배포가 가능하며 수정한 폰트에도 OFL(OpenFont License)을 적용하여야 합니다.
+- 카페24 폰트를 사용한 결과물은 카페24의 프로모션을 위해 활용될 수 있습니다. 이를 원치 않는 사용자는 언제든지 당사로 연락 주시기 바랍니다. */
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2")
+    format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2")
+    format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2")
+    format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2")
+    format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Paperozi";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+/* 페이퍼로지 */
+/* 페이퍼로지체는 상업용으로 사용 가능한 무료 폰트입니다.
+SIL 오픈폰트라이선스(OFL)에 따라  글꼴 단독 판매 또는 글꼴 라이선스 변경을 제외한 모든 상업적 행위 및 수정, 재배포가 가능합니다. */
+
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff")
+    format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff")
+    format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GMarketSans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff")
+    format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+/* G마켓 산스 */
+/* G마켓  브랜드 아이덴티티를 담은 서체 'Gmarket Sans'를 소개합니다.
+
+Gmarket Sans는 다양한 브랜드, 판매자, 사용자가 함께 성장하며 가치를 나눌 수 있도록 만든 글꼴입니다.
+
+누구나 아무 제약 없이 쉽게 사용할 수 있습니다.
+
+Gmarket Sans는 누구나 제약 없이 자유롭게 수정하고 재배포 하실 수 있습니다. */
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-1Thin.woff")
+    format("woff");
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-2ExtraLight.woff")
+    format("woff");
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff")
+    format("woff");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff")
+    format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff")
+    format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff")
+    format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-8Heavy.woff")
+    format("woff");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Escoredream";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-9Black.woff")
+    format("woff");
+  font-weight: 900;
+  font-display: swap;
+}
+/* 에스코어드림 */
+/* 1. S-Core 홈페이지를 통해 배포되는 에스코어 글꼴의 지적 재산권은 S-Core에 있습니다.
+2. 에스코어 글꼴은 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 자유롭게 재배포 하실 수 있습니다.
+3. 에스코어 글꼴은 어떠한 이유로도 지적 재산권 이외의 사용자가 수정, 판매할 수 없으며 배포되는 형태 그대로 사용해야 합니다.
+4. 에스코어 글꼴은 본 저작권 안내를 포함해서 다른 소프트웨어와 번들하거나 재배포 또는 판매가 가능합니다. 에스코어  글꼴 저작권 안내를 포함하기 어려울 경우, 에스코어 글꼴의 출처 표기를 권장합니다.
+5. 예) 이 페이지에는 S-Core에서 제공한 에스코어 드림이 적용되어 있습니다.
+6. 에스코어 글꼴을 사용한 인쇄물, 광고물(온라인 포함)의 이미지는 S-Core의 프로모션을 위해 활용될 수 있습니다. 이를 원치 않을 경우, 언제든지 당사에 요청하실 수 있습니다. */
+
+@font-face {
+  font-family: "Mabiyet";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2207-01@1.0/MabinogiClassicR.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 마비옛체 */
+/* • 마비옛체 서체의 지적 재산권을 포함한 모든 권리는 ㈜넥슨코리아에 있습니다.
+• 마비옛체 서체는 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 자유롭게 사용 및 배포하실 수 있습니다.
+• 단, 임의로 수정, 편집 등을 할 수 없으며 배포되는 형태 그대로 사용해야 합니다.
+•  글꼴 자체를 유료로 판매하는 것은 금지되며, 마비옛체 서체의 본 저작권 안내를 포함해서 다른 소프트웨어와 번들하거나 임베디드 폰트로 사용하실 수 있습니다.
+• 마비옛체 서체의 출처 표기를 권장합니다. 예) 이 페이지에는 마비노기가 제공한 마비옛체 서체가 적용되어 있습니다.
+• 마비옛체 서체를 사용한 인쇄물, 광고물(온라인 포함)은 넥슨의 프로모션을 위해 활용될 수 있습니다.
+• 이를 원치 않는 사용자는 언제든지 넥슨에 요청하실 수 있습니다. */
+/* 웹사이트	웹페이지,  광고 배너, 메일, E-브로슈어 등	사용 가능
+포장지	판매용 상품의 패키지	사용 가능
+영상	유튜브, CF, 상업영화, 뮤직비디오, 영상 자막, 영상 오프닝/엔딩 크레딧 등	사용 가능
+임베딩	웹사이트 및 프로그램 서버 내 폰트 탑재, E-book 제작	조건부 허용
+BI/CI	회사명, 브랜드명, 상품명, 로고, 마크, 슬로건, 캐치프레이즈	사용 가능 */
+
+@font-face {
+  font-family: "OngleipParkDahyeon";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 온글잎 박다현체 */
+/* 저작재산권은 (주)보이저엑스와 해당 손글씨 제공자에게 있습니다.
+해당 폰트를 사용한 인쇄물, 광고물(온라인 포함)의 이미지는
+온글잎(또는 (주)보이저엑스) 프로모션을 위해 활용될 수 있습니다.
+(문의처: ownglyph@voyagerx.com) */
+
+@font-face {
+  font-family: "NostalgicCocochoitoon";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Cocochoitoon-Rg.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 그리운 코코초이툰 */
+/* 모든 사용 범위에서 자유롭게 사용이 가능합니다.
+다만, 폰트파일 개작⋅수정⋅판매는 금지됩니다. */
+
+@font-face {
+  font-family: "GangwonEducationSaeum";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEduSaeeum_OTFMediumA.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 강원교육새음체 */
+/* 강원교육서체 저작권 안내
+강원교육서체는 누구나 무료로 다운로드 받아 자유롭게 사용 가능합니다.(출처 표기 권장)
+영상매체, 인쇄매체, 웹, 모바일 CI, BI, 판매용 저작물 등 다양한 매체에 자유롭게 사용이 가능하며, 특별한 허가절차 없이 사용할 수 있습니다.
+다만, 강원교육 서체를 유료로 양도하거나 판매하는 등 상업적 행위는 금지하고 있습니다. */
+
+@font-face {
+  font-family: "Cafe24Dongdong";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Dongdong.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+
+/* 카페24 동동 */
+/* - 카페24에서 제작한 모든 글꼴의 지적 재산권은 카페24(주)에 있습니다.
+- 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 상업적인 사용이 가능합니다. 단,  글꼴 자체를 유료로 판매하는 행위를 금지합니다.
+- 웹디자인, 출판, 웹폰트, CI/BI 제작, 영상 제작 및 자막, 소프트웨어의 번들, 특정 프로그램의 임베드 등 사용범위 제한없이 자유롭게 이용할 수 있습니다.
+- 수정, 재배포가 가능하며 수정한 폰트에도 OFL(OpenFont License)을 적용하여야 합니다.
+- 카페24 폰트를 사용한 결과물은 카페24의 프로모션을 위해 활용될 수 있습니다. 이를 원치 않는 사용자는 언제든지 당사로 연락 주시기 바랍니다. */
+
+@font-face {
+  font-family: "RoundedFixedsys";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 둥근모꼴+ Fixedsys */
+/* 원본과 동일한 퍼블릭 도메인으로 재배포, 수정, 영리 목적 사용 등 걱정 없이 자유롭게 쓰면 됩니다.
+둥근모꼴과 Fixedsys Excelsior 참조
+퍼블릭 도메인 알아보기 https://ko.m.wikipedia.org/wiki/퍼블릭_도메인 */
+
+@font-face {
+  font-family: "PfStardust";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/PFStardust.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* PF스타더스트 */
+/* 1. PF스타더스트폰트의 저작권은 제작자인 피나타(campanula913@naver.com)에게 있습니다.
+2. PF스타더스터 폰트는 개인 및 기업사용자를 포함한 모두가 무료로 상업적 사용이 가능합니다.
+3. 제작자의 허락없이 수정 및 재배포, 유료로 판매하는 행위는 금지합니다. */
+
+@font-face {
+  font-family: "DosGothic";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_eight@1.0/DOSGothic.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 도스고딕 */
+/* FAQ
+1. 상업적 이용 문의 (라이선스 관련) 현재 MIT 라이선스로 배포하고 있습니다.
+2. 영리목적 사용 (메신저 이모티콘 등) 가능합니다. 대신 부가 설명에 ‘글꼴(폰트)로 도스샘물체(leedheo 제작)를 사용하였습니다’ 형태로 기재하시면 되겠습니다.
+3. 폰트 출처 및 이용 명시 등에 관하여 폰트 원출처는 https://github.com/hurss/fonts 입니다. */
+
+@font-face {
+  font-family: "Umdot";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-4@1.1/Umdot12.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 움돋체 */
+/* Copyright 2025 Monad ABXY (https://monadabxy.com), with Reserved  Font Name "Umdot".
+Copyright 2024 The Gulim and Dotum Project Authors (https://github.com/googlefonts/gulim)
+
+This Font  Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org */
+
+@font-face {
+  font-family: "Rimgul";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-4@1.1/Limgul12.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 림굴체 */
+/* Copyright 2025 Monad ABXY (https://monadabxy.com), with Reserved  Font Name "Limgul".
+Copyright 2024 The Gulim and Dotum Project Authors (https://github.com/googlefonts/gulim)
+
+This Font  Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org */
+
+@font-face {
+  font-family: "DosStory";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/DOSIyagiMedium.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+/* 도스이야기 */
+/* FAQ
+1. 상업적 이용 문의 (라이선스 관련) 현재 MIT 라이선스로 배포하고 있습니다.
+2. 영리목적 사용 (메신저 이모티콘 등) 가능합니다. 대신 부가 설명에 ‘글꼴(폰트)로 도스샘물체(leedheo 제작)를 사용하였습니다’ 형태로 기재하시면 되겠습니다.
+3. 폰트 출처 및 이용 명시 등에 관하여 폰트 원출처는 https://github.com/hurss/fonts 입니다. */

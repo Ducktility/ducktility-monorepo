@@ -8,5 +8,5 @@ build
 .next
 .turbo
 .DS_Store
-/docs
+# /docs
 /spdd/analysis

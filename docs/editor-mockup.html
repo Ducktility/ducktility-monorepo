@@ -1,0 +1,2438 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ducktility 에디터 — 인터랙티브 목업</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Gowun+Dodum&family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap"
+    />
+    <style>
+      :root {
+        --brand: #3377ff;
+        --brand-50: #f0f5ff;
+        --brand-100: #e0eaff;
+        --brand-600: #2563eb;
+        --fg: #191f28;
+        --g50: #f2f4f6;
+        --g100: #e5e8eb;
+        --g200: #d1d6db;
+        --g400: #8b95a1;
+        --g500: #6b7684;
+        --g600: #4e5968;
+        --snap: #f43f5e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #eceef1;
+        color: var(--fg);
+        font-family:
+          "Pretendard Variable",
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Apple SD Gothic Neo",
+          "Noto Sans KR",
+          sans-serif;
+        letter-spacing: -0.02em;
+        font-size: 13px;
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+        letter-spacing: inherit;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: inherit;
+        padding: 0;
+      }
+      input,
+      select {
+        font: inherit;
+        letter-spacing: inherit;
+      }
+
+      .app {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- top bar ---------- */
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        background: #fff;
+        border-bottom: 1px solid var(--g100);
+        z-index: 20;
+      }
+      .top .crumb {
+        color: var(--g400);
+        font-weight: 600;
+        font-size: 12.5px;
+      }
+      .top .crumb b {
+        color: var(--fg);
+        font-weight: 800;
+      }
+      .savetag {
+        font-size: 11px;
+        color: var(--g400);
+        font-weight: 600;
+      }
+      .sp {
+        flex: 1;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 10px;
+        padding: 7px 13px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .btn.primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      .btn.ghost {
+        background: var(--g50);
+        color: var(--g600);
+      }
+      .fava {
+        width: 24px;
+        height: 24px;
+        border-radius: 99px;
+        background: linear-gradient(135deg, #f9a8d4, #f472b6);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+      }
+
+      /* ---------- left panel ---------- */
+      .left {
+        width: 238px;
+        background: #fff;
+        border-right: 1px solid var(--g100);
+        padding: 12px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .right {
+        width: 262px;
+        background: #fff;
+        border-left: 1px solid var(--g100);
+        padding: 12px;
+        overflow-y: auto;
+        flex-shrink: 0;
+      }
+      .seg {
+        display: flex;
+        background: var(--g50);
+        border-radius: 8px;
+        padding: 3px;
+      }
+      .seg > * {
+        flex: 1;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--g400);
+        padding: 5px 0;
+        border-radius: 6px;
+      }
+      .seg > .on {
+        background: #fff;
+        color: var(--fg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .seg > .dis {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+      .ph {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--g400);
+        letter-spacing: 0.08em;
+      }
+
+      .lr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--g600);
+        padding: 5px 6px 5px 8px;
+        border-radius: 7px;
+        cursor: grab;
+      }
+      .lr.dropa {
+        box-shadow: 0 -2px 0 var(--brand);
+      }
+      .lr.dropb {
+        box-shadow: 0 2px 0 var(--brand);
+      }
+      .lr:hover {
+        background: var(--g50);
+      }
+      .lr.on {
+        background: var(--brand-50);
+        color: var(--brand-600);
+      }
+      .lr.dim {
+        opacity: 0.45;
+      }
+      .lr .lic {
+        width: 15px;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--g400);
+        flex-shrink: 0;
+      }
+      .lr.on .lic {
+        color: var(--brand-600);
+      }
+      .lr .lnm {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .lr .lact {
+        display: none;
+        gap: 2px;
+      }
+      .lr:hover .lact,
+      .lr.on .lact {
+        display: flex;
+      }
+      .lr .lact button {
+        font-size: 9px;
+        color: var(--g400);
+        padding: 2px 3px;
+        border-radius: 4px;
+      }
+      .lr .lact button:hover {
+        background: var(--g100);
+        color: var(--fg);
+      }
+
+      .addgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .addgrid button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        border: 1px solid var(--g100);
+        border-radius: 9px;
+        padding: 10px 4px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--g600);
+      }
+      .addgrid button:hover {
+        border-color: var(--brand);
+        background: var(--brand-50);
+        color: var(--brand-600);
+      }
+      .addgrid button i {
+        font-style: normal;
+        font-size: 14px;
+      }
+      .hint {
+        font-size: 10.5px;
+        color: var(--g400);
+        line-height: 1.6;
+        margin: 0;
+      }
+      .hint b {
+        color: var(--g600);
+      }
+
+      /* ---------- stage / canvas ---------- */
+      .stage {
+        flex: 1;
+        overflow: auto;
+        position: relative;
+        display: flex;
+      }
+      .stagein {
+        margin: auto;
+        padding: 52px 40px 76px;
+        position: relative;
+      }
+      .fname {
+        position: absolute;
+        top: 32px;
+        left: 40px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--g500);
+        white-space: nowrap;
+      }
+      .fname small {
+        font-weight: 600;
+        color: var(--g400);
+      }
+      .canvas {
+        position: relative;
+        background: #fff;
+        box-shadow: 0 4px 20px rgba(16, 24, 40, 0.1);
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+      }
+      .ova {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+      }
+      .ova .selbox {
+        position: absolute;
+        outline: 2px solid var(--brand);
+        pointer-events: auto;
+        cursor: grab;
+      }
+      .ova .hd {
+        pointer-events: auto;
+      }
+
+      .blk {
+        position: absolute;
+        cursor: grab;
+      }
+      .blk:hover {
+        outline: 1.5px solid var(--brand-100);
+      }
+      .blk .qfill {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .blk .qsrc {
+        font-size: 15px;
+        font-weight: 700;
+        color: rgba(25, 31, 40, 0.38);
+        letter-spacing: 0;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .qlab {
+        position: absolute;
+        font-weight: 700;
+        letter-spacing: 0;
+        white-space: nowrap;
+        pointer-events: none;
+        line-height: 1.4;
+      }
+      .qlab.top {
+        top: -28px;
+        left: 0;
+      }
+      .qlab.bottom {
+        bottom: -28px;
+        left: 0;
+      }
+      .qlab.corner {
+        right: 7px;
+        bottom: 7px;
+      }
+      .alab {
+        position: absolute;
+        pointer-events: none;
+        white-space: nowrap;
+        line-height: 1.4;
+        letter-spacing: 0;
+      }
+      .blk .txt {
+        width: 100%;
+        height: 100%;
+        outline: none;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        overflow: hidden;
+      }
+      .blk .txt[contenteditable="true"] {
+        overflow: visible;
+        cursor: text;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .canvas,
+      .ova {
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .wm {
+        position: absolute;
+        right: 10px;
+        bottom: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: rgba(25, 31, 40, 0.32);
+        pointer-events: none;
+        z-index: 998;
+      }
+      .blk img {
+        -webkit-user-drag: none;
+      }
+      .blk img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .imgph {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(140deg, #e6eaef, #dbe1e8 55%, #cdd5de);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--g500);
+        letter-spacing: 0;
+        line-height: 1.6;
+      }
+      .spc {
+        width: 100%;
+        height: 100%;
+        border: 2px dashed var(--g200);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--g400);
+        letter-spacing: 0;
+      }
+
+      .hd {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #fff;
+        border: 1.5px solid var(--brand);
+        border-radius: 2px;
+        z-index: 5;
+      }
+      .hd.tl {
+        left: -5px;
+        top: -5px;
+      }
+      .hd.tr {
+        right: -5px;
+        top: -5px;
+      }
+      .hd.bl {
+        left: -5px;
+        bottom: -5px;
+      }
+      .hd.br {
+        right: -5px;
+        bottom: -5px;
+        cursor: nwse-resize;
+      }
+      .szb {
+        position: absolute;
+        left: 50%;
+        bottom: -28px;
+        transform: translateX(-50%);
+        background: var(--brand);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        padding: 2.5px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      .guide {
+        position: absolute;
+        background: var(--snap);
+        display: none;
+        z-index: 9;
+        pointer-events: none;
+      }
+      .mline {
+        position: absolute;
+        background: var(--snap);
+        pointer-events: none;
+        z-index: 8;
+      }
+      .mline.h {
+        height: 1px;
+      }
+      .mline.h::before,
+      .mline.h::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        width: 1px;
+        height: 7px;
+        background: var(--snap);
+      }
+      .mline.h::before {
+        left: 0;
+      }
+      .mline.h::after {
+        right: 0;
+      }
+      .mline.v {
+        width: 1px;
+      }
+      .mline.v::before,
+      .mline.v::after {
+        content: "";
+        position: absolute;
+        left: -3px;
+        width: 7px;
+        height: 1px;
+        background: var(--snap);
+      }
+      .mline.v::before {
+        top: 0;
+      }
+      .mline.v::after {
+        bottom: 0;
+      }
+      .mtag {
+        position: absolute;
+        background: var(--snap);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        padding: 1px 5px;
+        border-radius: 4px;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 9;
+      }
+      #gx {
+        top: -24px;
+        bottom: -24px;
+        width: 1px;
+      }
+      #gy {
+        left: -24px;
+        right: -24px;
+        height: 1px;
+      }
+
+      .fbar {
+        position: absolute;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        background: #fff;
+        border: 1px solid var(--g100);
+        border-radius: 13px;
+        padding: 4px;
+        box-shadow: 0 8px 24px rgba(16, 24, 40, 0.16);
+        z-index: 15;
+      }
+      .fbar button {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--g500);
+        font-weight: 800;
+        font-size: 13px;
+      }
+      .fbar button:hover {
+        background: var(--g50);
+      }
+      .fbar button.on {
+        background: var(--fg);
+        color: #fff;
+      }
+      .fbar .vd {
+        width: 1px;
+        height: 18px;
+        background: var(--g100);
+        margin: 0 4px;
+      }
+      .zoomp {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        background: #fff;
+        border: 1px solid var(--g100);
+        border-radius: 8px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--g500);
+        padding: 4px 7px;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .zoomp button {
+        font-weight: 800;
+        color: var(--g400);
+        font-size: 12px;
+        width: 14px;
+      }
+      .zoomp button:hover {
+        color: var(--fg);
+      }
+
+      /* ---------- properties ---------- */
+      .psec {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--g50);
+      }
+      .psec:first-child {
+        padding-top: 2px;
+      }
+      .psec:last-child {
+        border-bottom: 0;
+      }
+      .pt {
+        display: flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--g600);
+        letter-spacing: 0.02em;
+        gap: 6px;
+      }
+      .ptitle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .ptitle b {
+        font-size: 13px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 3px 9px;
+        background: var(--brand-50);
+        color: var(--brand-600);
+      }
+      .frow2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .fin {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--g50);
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .fin > span {
+        color: var(--g400);
+        font-size: 9.5px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .fin input[type="number"],
+      .fin input[type="text"] {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        background: none;
+        outline: none;
+        font-weight: 700;
+        font-size: 11.5px;
+        padding: 1px 0;
+      }
+      .fin select {
+        width: 100%;
+        border: 0;
+        background: none;
+        outline: none;
+        font-weight: 700;
+        font-size: 11.5px;
+        appearance: auto;
+      }
+      .fin input[type="color"] {
+        width: 22px;
+        height: 22px;
+        border: 0;
+        padding: 0;
+        background: none;
+        border-radius: 6px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .fin input[type="range"] {
+        width: 100%;
+        accent-color: var(--brand);
+      }
+      .alnrow {
+        display: flex;
+        justify-content: space-between;
+        background: var(--g50);
+        border-radius: 8px;
+        padding: 3px 5px;
+      }
+      .alnrow button {
+        width: 26px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        color: var(--g500);
+        font-size: 11px;
+      }
+      .alnrow button:hover {
+        background: #fff;
+        color: var(--fg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .ctog {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--g600);
+      }
+      .ctog .sp {
+        flex: 1;
+      }
+      .tog {
+        width: 34px;
+        height: 20px;
+        border-radius: 99px;
+        background: var(--g200);
+        position: relative;
+        flex-shrink: 0;
+        transition: background 0.12s;
+      }
+      .tog::after {
+        content: "";
+        position: absolute;
+        left: 2.5px;
+        top: 2.5px;
+        width: 15px;
+        height: 15px;
+        background: #fff;
+        border-radius: 99px;
+        transition: left 0.12s;
+      }
+      .tog.on {
+        background: var(--brand);
+      }
+      .tog.on::after {
+        left: 16.5px;
+      }
+      .varchip {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: var(--g100);
+        border-radius: 4px;
+        padding: 1.5px 5px;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--g500);
+        flex-shrink: 0;
+      }
+      .psub {
+        font-size: 10.5px;
+        color: var(--g400);
+        line-height: 1.55;
+        margin: 0;
+      }
+      .pbtn {
+        border: 1px solid var(--g100);
+        border-radius: 9px;
+        padding: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--g600);
+        text-align: center;
+      }
+      .pbtn:hover {
+        border-color: var(--brand);
+        background: var(--brand-50);
+        color: var(--brand-600);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translate(-50%, 10px);
+        background: var(--fg);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+        z-index: 99;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      body.pv .left,
+      body.pv .right,
+      body.pv .fbar,
+      body.pv .fname,
+      body.pv .zoomp {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="top">
+        <span class="crumb">내 템플릿 / <b>2026 하반기 ___ 취향표</b> ▾</span>
+        <span class="savetag" id="savetag">이 브라우저에 자동 저장</span>
+        <span class="sp"></span>
+        <button class="btn ghost" id="resetBtn">초기화</button>
+        <button class="btn ghost" id="jsonBtn">JSON</button>
+        <span class="fava">문</span>
+        <button class="btn ghost" id="pvBtn">▶ 미리보기</button>
+        <button class="btn primary" id="pubBtn">게시하기</button>
+      </div>
+      <div class="main">
+        <aside class="left">
+          <div class="seg">
+            <span class="on">1인용 캔버스</span
+            ><span
+              class="dis"
+              title="후속 단계 — 취합 이미지도 두 번째 캔버스로 편집"
+              >다인용</span
+            >
+          </div>
+          <div class="ph">
+            레이어
+            <span
+              style="font-weight: 600; letter-spacing: 0; text-transform: none"
+            >
+              — 맨 위 = 맨 앞 · 드래그로 정렬 · 문항 순서 = 응답 순서</span
+            >
+          </div>
+          <div id="layers"></div>
+          <div class="ph">블록 추가</div>
+          <div class="addgrid">
+            <button data-add="question"><i>⬚</i>문항 블럭</button>
+            <button data-add="text"><i>T</i>글</button>
+            <button data-add="image"><i>🖼</i>이미지</button>
+            <button data-add="spacer"><i>↕</i>여백</button>
+          </div>
+          <p class="hint">
+            <b>⌘Z</b> 되돌리기 · <b>⌘⇧Z/⌘Y</b> 다시 실행 ·
+            <b>⌘C/⌘X/⌘V</b> 복사·잘라내기·붙여넣기 · <b>⌘D</b> 복제 ·
+            <b>⌘A</b> 전체 선택 · <b>⌘S</b> 저장 · <b>shift-클릭</b> 다중 선택 ·
+            <b>방향키</b> 이동(⇧=10px) · <b>⌫</b> 삭제 · <b>더블클릭</b> 텍스트
+            편집 · <b>⌥ 호버</b> 거리 측정 · <b>PNG 붙여넣기</b> = 이미지 블록
+          </p>
+        </aside>
+        <div class="stage" id="stage">
+          <div class="stagein">
+            <div class="fname" id="fname"></div>
+            <div id="wrap" style="position: relative">
+              <div class="canvas" id="canvas"></div>
+              <div class="ova" id="ova"></div>
+              <div class="ova" id="meas"></div>
+            </div>
+          </div>
+          <div class="fbar">
+            <button class="on" title="선택">↖</button>
+            <span class="vd"></span>
+            <button data-add="question" title="문항 블럭">⬚</button>
+            <button data-add="text" title="글">T</button>
+            <button data-add="image" title="이미지">🖼</button>
+            <span class="vd"></span>
+            <button id="undoBtn" title="되돌리기 ⌘Z">↶</button>
+            <button id="redoBtn" title="다시 실행 ⌘⇧Z">↷</button>
+          </div>
+          <div class="zoomp">
+            <button data-z="-1">−</button><span id="zoomVal">100%</span
+            ><button data-z="1">＋</button>
+          </div>
+        </div>
+        <aside class="right" id="props"></aside>
+      </div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden />
+    <div class="toast" id="toast"></div>
+
+    <script>
+      "use strict";
+      const $ = (s) => document.querySelector(s);
+      const PRESETS = {
+        "1:1": { w: 720, h: 720 },
+        "4:5": { w: 720, h: 900 },
+        "5:4": { w: 900, h: 720 },
+        "9:16": { w: 720, h: 1280 },
+        "16:9": { w: 1280, h: 720 },
+        자동: { w: 720, h: null },
+      };
+      const cvW = () => (typeof doc !== "undefined" && doc ? doc.w : 720);
+      const RATIOS = {
+        자유: null,
+        "1:1": 1,
+        "4:3": 4 / 3,
+        "3:4": 3 / 4,
+        "16:9": 16 / 9,
+        "9:16": 9 / 16,
+        "2:1": 2,
+        "1:2": 0.5,
+      };
+      const SRC = {
+        upload: "⬆ 사진 업로드",
+        options: "☰ 선택지",
+        music: "♪ 음악 검색",
+        youtube: "▶ 유튜브",
+        text: "✎ 텍스트",
+      };
+      /* 폰트 스택은 반드시 작은따옴표 — style="..." 속성 안에 들어가므로 큰따옴표면 속성이 깨진다 */
+      const FONTS = {
+        pretendard: {
+          l: "프리텐다드",
+          v: "'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif",
+        },
+        serif: { l: "노토 명조", v: "'Noto Serif KR',serif" },
+        gowun: { l: "고운 돋움", v: "'Gowun Dodum',sans-serif" },
+        blackhan: { l: "블랙 한 산스", v: "'Black Han Sans',sans-serif" },
+        gaegu: { l: "개구쟁이", v: "'Gaegu',cursive" },
+        pen: { l: "나눔 펜", v: "'Nanum Pen Script',cursive" },
+      };
+      const fontCSS = (k) => (FONTS[k] || FONTS.pretendard).v;
+      const KEY = "ducktility-editor-mock-v2";
+      let zoom = 1;
+      let uid = 1;
+      let doc,
+        sel = new Set(),
+        editingId = null,
+        fileTarget = null;
+
+      function newBlock(type, over) {
+        const base = {
+          id: "b" + uid++,
+          type,
+          x: 40,
+          y: 40,
+          w: 220,
+          h: 220,
+          rot: 0,
+          radius: 16,
+          hidden: false,
+          fill: "#fbcfe8",
+          border: { on: false, color: "#f472b6", width: 3 },
+          label: {
+            on: true,
+            text: "문항",
+            pos: "corner",
+            align: "right",
+            style: "chip",
+            size: 16,
+            color: "#9d174d",
+            bg: "#fce7f3",
+            font: "pretendard",
+          },
+          ans: {
+            on: true,
+            pos: "bottom",
+            align: "center",
+            style: "plain",
+            size: 14,
+            weight: 600,
+            color: "#8b95a1",
+            bg: "#ffffff",
+            radius: 999,
+            font: "pretendard",
+          },
+          source: "upload",
+          ratio: "1:1",
+          text: "글을 입력하세요",
+          tsize: 24,
+          tweight: 700,
+          tcolor: "#191f28",
+          talign: "left",
+          font: "pretendard",
+          img: null,
+          opacity: 100,
+        };
+        if (type === "text") Object.assign(base, { w: 400, h: 36 });
+        if (type === "spacer")
+          Object.assign(base, { w: cvW() - 64, h: 60, x: 32 });
+        return Object.assign(base, over || {});
+      }
+
+      function seed() {
+        uid = 1;
+        const W = PRESETS["4:5"].w;
+        const fills = [
+          "#fbcfe8",
+          "#bfdbfe",
+          "#fde68a",
+          "#bbf7d0",
+          "#ddd6fe",
+          "#e2e8f0",
+          "#bfdbfe",
+          "#fbcfe8",
+          "#bbf7d0",
+        ];
+        const labels = [
+          "셀카",
+          "거울셀카",
+          "남찍사",
+          "조합",
+          "모에화",
+          "직캠",
+          "챌린지",
+          "커버곡",
+          "라방",
+        ];
+        const srcs = [
+          "upload",
+          "upload",
+          "upload",
+          "upload",
+          "upload",
+          "youtube",
+          "upload",
+          "music",
+          "upload",
+        ];
+        const blocks = [
+          newBlock("text", {
+            text: "2026 하반기 ＿＿ 취향표",
+            tsize: 38,
+            tweight: 800,
+            talign: "center",
+            x: 32,
+            y: 30,
+            w: W - 64,
+            h: 50,
+          }),
+          newBlock("text", {
+            text: "멤버·장르 상관없이 자유롭게! 비워 둔 칸이 있어도 괜찮아요",
+            tsize: 17,
+            tweight: 500,
+            tcolor: "#6b7684",
+            talign: "center",
+            x: 32,
+            y: 88,
+            w: W - 64,
+            h: 26,
+          }),
+        ];
+        for (let i = 0; i < 9; i++) {
+          blocks.push(
+            newBlock("question", {
+              x: 46 + (i % 3) * 214,
+              y: 150 + Math.floor(i / 3) * 232,
+              w: 200,
+              h: 200,
+              fill: fills[i],
+              source: srcs[i],
+              label: {
+                on: true,
+                text: labels[i],
+                pos: "corner",
+                style: "chip",
+                size: 16,
+                color: "#9d174d",
+                bg: "#fce7f3",
+              },
+              ans:
+                i === 7
+                  ? {
+                      on: true,
+                      pos: "inside",
+                      align: "center",
+                      style: "chip",
+                      size: 14,
+                      weight: 700,
+                      color: "#ffffff",
+                      bg: "#111827",
+                      radius: 8,
+                      font: "pretendard",
+                    }
+                  : {
+                      on: true,
+                      pos: "bottom",
+                      align: "center",
+                      style: "plain",
+                      size: 14,
+                      weight: 600,
+                      color: "#8b95a1",
+                      bg: "#ffffff",
+                      radius: 999,
+                      font: "pretendard",
+                    },
+            }),
+          );
+        }
+        blocks.push(
+          newBlock("text", {
+            text: "template by @moonrise_psd · ducktility.studio",
+            tsize: 14,
+            tweight: 600,
+            tcolor: "#8b95a1",
+            talign: "center",
+            x: 32,
+            y: 852,
+            w: W - 64,
+            h: 20,
+          }),
+        );
+        return {
+          preset: "4:5",
+          w: PRESETS["4:5"].w,
+          h: PRESETS["4:5"].h,
+          bg: "#fff7fa",
+          bgImg: null,
+          blocks,
+        };
+      }
+
+      function load() {
+        try {
+          const d = JSON.parse(localStorage.getItem(KEY));
+          if (d && d.blocks) {
+            uid = d.blocks.length + 1000;
+            return d;
+          }
+        } catch (e) {}
+        return null;
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(doc));
+        } catch (e) {}
+        $("#savetag").textContent =
+          "저장됨 " +
+          new Date().toLocaleTimeString("ko-KR", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        commitHist();
+      }
+
+      /* ---------- undo / redo ---------- */
+      let hist = [],
+        redos = [];
+      function commitHist() {
+        const s = JSON.stringify(doc);
+        if (hist[hist.length - 1] === s) return;
+        hist.push(s);
+        if (hist.length > 80) hist.shift();
+        redos = [];
+      }
+      function restoreHist(s) {
+        doc = JSON.parse(s);
+        sel = new Set(
+          [...sel].filter((id) => doc.blocks.some((b) => b.id === id)),
+        );
+        editingId = null;
+        try {
+          localStorage.setItem(KEY, JSON.stringify(doc));
+        } catch (e) {}
+        renderAll();
+      }
+      function undo() {
+        if (hist.length < 2) {
+          toast("되돌릴 게 없어요");
+          return;
+        }
+        redos.push(hist.pop());
+        restoreHist(hist[hist.length - 1]);
+        toast("되돌렸어요 (⌘⇧Z 다시 실행)");
+      }
+      function redo() {
+        if (!redos.length) {
+          toast("다시 실행할 게 없어요");
+          return;
+        }
+        const s = redos.pop();
+        hist.push(s);
+        restoreHist(s);
+        toast("다시 실행했어요");
+      }
+
+      const visible = () => doc.blocks.filter((b) => !b.hidden);
+      const questions = () => doc.blocks.filter((b) => b.type === "question");
+      const qnum = (b) => questions().indexOf(b) + 1;
+      const byId = (id) => doc.blocks.find((b) => b.id === id);
+      const selected = () => doc.blocks.filter((b) => sel.has(b.id));
+      function canvasH() {
+        if (doc.preset !== "자동" && doc.h) return doc.h;
+        return Math.max(400, ...visible().map((b) => b.y + b.h + 40), 0) | 0;
+      }
+      const esc = (s) =>
+        String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      function setPath(o, path, v) {
+        const p = path.split(".");
+        while (p.length > 1) o = o[p.shift()];
+        o[p[0]] = v;
+      }
+
+      /* ---------- rendering ---------- */
+      function blockHTML(b) {
+        if (b.hidden) return "";
+        let inner = "";
+        if (b.type === "question") {
+          const st =
+            `background:${b.fill};border-radius:${b.radius}px;` +
+            (b.border.on
+              ? `border:${b.border.width}px solid ${b.border.color};`
+              : "");
+          inner = `<div class="qfill" style="${st}"><span class="qsrc">${SRC[b.source]}</span></div>`;
+          if (b.label.on) {
+            const chip = b.label.style === "chip";
+            const al =
+              b.label.align || (b.label.pos === "corner" ? "right" : "left");
+            const inset = b.label.pos === "corner" ? "7px" : "0";
+            const alst =
+              al === "center"
+                ? "left:50%;right:auto;transform:translateX(-50%);"
+                : al === "right"
+                  ? `right:${inset};left:auto;`
+                  : `left:${inset};right:auto;`;
+            const lst =
+              `font-size:${b.label.size}px;color:${b.label.color};font-family:${fontCSS(b.label.font)};` +
+              alst +
+              (chip
+                ? `background:${b.label.bg};padding:1px 8px;border-radius:999px;`
+                : "background:transparent;padding:0;");
+            inner += `<span class="qlab ${b.label.pos}" style="${lst}">${esc(b.label.text)}</span>`;
+          }
+          if (b.ans.on) {
+            const A = b.ans;
+            const chip = (A.style || "plain") === "chip";
+            const sz = A.size ?? 14,
+              wt = A.weight ?? 600,
+              al = A.align || "center";
+            const inset = A.pos === "inside" ? "7px" : "0";
+            const alst =
+              al === "center"
+                ? "left:50%;right:auto;transform:translateX(-50%);"
+                : al === "right"
+                  ? `right:${inset};left:auto;`
+                  : `left:${inset};right:auto;`;
+            const off = Math.round(sz * 1.4 + 6);
+            const vst =
+              A.pos === "inside"
+                ? "bottom:7px;"
+                : `bottom:-${b.label.on && b.label.pos === "bottom" ? off + Math.round(b.label.size * 1.4 + 8) : off}px;`;
+            const chipSt = chip
+              ? `background:${A.bg || "#ffffff"};padding:1px 8px;border-radius:${A.radius ?? 999}px;`
+              : "background:transparent;padding:0;";
+            inner += `<span class="alab" style="font-size:${sz}px;font-weight:${wt};color:${A.color || "#8b95a1"};font-family:${fontCSS(A.font)};${alst}${vst}${chipSt}">이름</span>`;
+          }
+        } else if (b.type === "text") {
+          const ce = editingId === b.id;
+          inner = `<div class="txt" data-txt contenteditable="${ce}" style="font-size:${b.tsize}px;font-weight:${b.tweight};color:${b.tcolor};text-align:${b.talign};font-family:${fontCSS(b.font)}">${esc(b.text)}</div>`;
+        } else if (b.type === "image") {
+          inner = b.img
+            ? `<img src="${b.img}" style="border-radius:${b.radius}px;opacity:${b.opacity / 100}">`
+            : `<div class="imgph" style="border-radius:${b.radius}px;opacity:${b.opacity / 100}">이미지<br>클릭 후 우측에서 업로드<br>혹은 PNG 붙여넣기</div>`;
+        } else {
+          inner = `<div class="spc">↕ 여백</div>`;
+        }
+        return `<div class="blk" data-id="${b.id}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;transform:rotate(${b.rot || 0}deg);z-index:${doc.blocks.indexOf(b) + 1}">${inner}</div>`;
+      }
+
+      function renderOverlay() {
+        const sels = selected().filter((b) => !b.hidden && b.id !== editingId);
+        $("#ova").innerHTML =
+          sels
+            .map(
+              (
+                b,
+              ) => `<div class="selbox" data-sel="${b.id}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;transform:rotate(${b.rot || 0}deg)">
+    <span class="hd tl"></span><span class="hd tr"></span><span class="hd bl"></span><span class="hd br" data-h></span>
+    ${sels.length === 1 ? `<span class="szb">${Math.round(b.w)} × ${Math.round(b.h)}</span>` : ""}
+  </div>`,
+            )
+            .join("") +
+          '<div class="guide" id="gx"></div><div class="guide" id="gy"></div>';
+      }
+
+      function renderCanvas() {
+        const cv = $("#canvas"),
+          H = canvasH(),
+          W = cvW();
+        cv.style.width = W + "px";
+        cv.style.height = H + "px";
+        cv.style.background = doc.bgImg
+          ? `url(${doc.bgImg}) center/cover, ${doc.bg}`
+          : doc.bg;
+        /* 서비스 워터마크 — 유저 크레딧(credit 블록)과 별개로 항상 우측 하단. 숨기기 = 유료 기능(예정) */
+        cv.innerHTML =
+          doc.blocks.map(blockHTML).join("") +
+          '<span class="wm">🐤 ducktility</span>';
+        $("#fname").innerHTML =
+          `취향표 캔버스 <small>${W} × ${doc.preset === "자동" ? "자동(" + H + ")" : H} · ${doc.preset}</small>`;
+        renderOverlay();
+      }
+
+      function renderLayers() {
+        const icons = { question: "⬚", text: "T", image: "🖼", spacer: "↕" };
+        /* Figma처럼 목록 맨 위 = 캔버스 맨 앞 — 배열을 역순으로 표시 (z-index = 배열 인덱스) */
+        $("#layers").innerHTML = [...doc.blocks]
+          .reverse()
+          .map((b) => {
+            const nm =
+              b.type === "question"
+                ? `Q${qnum(b)} ${b.label.text}`
+                : b.type === "text"
+                  ? b.text.length > 12
+                    ? b.text.slice(0, 12) + "…"
+                    : b.text
+                  : b.type === "image"
+                    ? "이미지"
+                    : "여백";
+            return `<div class="lr ${sel.has(b.id) ? "on" : ""} ${b.hidden ? "dim" : ""}" data-id="${b.id}" draggable="true">
+      <span class="lic">${b.type === "question" ? "⬚" : icons[b.type]}</span><span class="lnm">${esc(nm)}</span>
+      <span class="lact"><button data-a="eye" title="숨김">👁</button><button data-a="up" title="앞으로">▲</button><button data-a="dn" title="뒤로">▼</button><button data-a="del" title="삭제">✕</button></span>
+    </div>`;
+          })
+          .join("");
+      }
+
+      const fin = (lb, k, v, extra) =>
+        `<label class="fin"><span>${lb}</span><input type="number" data-k="${k}" value="${v}" ${extra || ""}></label>`;
+      const finSel = (lb, k, v, opts) =>
+        `<label class="fin"><span>${lb}</span><select data-k="${k}">${opts
+          .map((o) => {
+            const val = o.v ?? o,
+              lab = o.l ?? o;
+            return `<option value="${val}" ${String(val) === String(v) ? "selected" : ""}>${lab}</option>`;
+          })
+          .join("")}</select></label>`;
+      const finColor = (lb, k, v) =>
+        `<label class="fin"><span>${lb}</span><input type="color" data-k="${k}" value="${v}"><input type="text" data-k="${k}" value="${v}" style="text-transform:uppercase"></label>`;
+      const fontSel = (k, v) =>
+        `<label class="fin"><span>폰트</span><select data-k="${k}">${Object.keys(
+          FONTS,
+        )
+          .map(
+            (f) =>
+              `<option value="${f}" ${f === (v || "pretendard") ? "selected" : ""} style="font-family:${FONTS[f].v}">${FONTS[f].l}</option>`,
+          )
+          .join("")}</select></label>`;
+      const togRow = (lb, k, on, small) =>
+        `<div class="ctog">${lb}${small ? ` <small style="color:var(--g400);font-weight:600">${small}</small>` : ""}<span class="sp"></span><button class="tog ${on ? "on" : ""}" data-tog="${k}"></button></div>`;
+      const ALN = `<div class="alnrow"><button data-act="al-l" title="왼쪽">⇤</button><button data-act="al-c" title="가로 중앙">⇔</button><button data-act="al-r" title="오른쪽">⇥</button><button data-act="al-t" title="위">⤒</button><button data-act="al-m" title="세로 중앙">⇕</button><button data-act="al-b" title="아래">⤓</button></div>`;
+
+      function renderProps() {
+        const el = $("#props"),
+          s = selected();
+        if (s.length === 0) {
+          el.innerHTML = `
+      <div class="psec"><div class="ptitle"><b>캔버스</b><span class="pill">선택 없음</span></div></div>
+      <div class="psec"><div class="pt">판 크기</div>
+        <div class="seg">${Object.keys(PRESETS)
+          .map(
+            (p) =>
+              `<button class="${doc.preset === p ? "on" : ""}" data-preset="${p}">${p}</button>`,
+          )
+          .join("")}</div>
+        <div class="frow2">
+          <label class="fin"><span>W</span><input type="number" data-k="c:w" value="${doc.w}" min="100" max="2000"></label>
+          <label class="fin"><span>H</span><input type="number" data-k="c:h" value="${canvasH()}" min="100" max="2000"></label>
+        </div>
+        <p class="psub">자유 크기 100–2000px — 숫자를 직접 고치면 프리셋이 해제돼요${doc.preset === "자유" ? " · <b>지금 자유 크기</b>" : ""}.</p>
+      </div>
+      <div class="psec"><div class="pt">배경</div>
+        ${finColor("색", "c:bg", doc.bg)}
+        <button class="pbtn" data-act="bgimg">🖼 배경 이미지 업로드 (PSD 이식)</button>
+        ${doc.bgImg ? '<button class="pbtn" data-act="bgimg-del">배경 이미지 제거</button>' : ""}
+        <p class="psub">포토샵에서 완성한 배경을 깔고, 그 위에 문항 블럭을 도형처럼 얹으세요.</p>
+      </div>
+      <div class="psec"><div class="pt">서비스 워터마크</div>
+        <div class="ctog">덕틸리티 로고 <small style="color:var(--g400);font-weight:600">우측 하단</small><span class="sp"></span><button class="tog on" disabled style="opacity:.45;cursor:not-allowed" title="숨기기는 유료 기능으로 제공 예정"></button></div>
+        <p class="psub">제작자 크레딧과 별개로 항상 표시돼요. 숨기기는 유료 기능으로 제공 예정 🔒</p>
+      </div>
+      <div class="psec"><p class="psub">블럭을 클릭하면 그 블럭의 속성이 여기 열려요. 문항의 레이어 순서 = 응답 순서 · 다인용 취합 순서.</p>
+      <p class="psub">판 크기를 줄여 밖으로 나간 블럭은 잘려 보여요 — 레이어 패널에서 선택하면 파란 박스가 떠서 캔버스 안으로 끌어올 수 있어요.</p></div>`;
+          return;
+        }
+        if (s.length > 1) {
+          el.innerHTML = `
+      <div class="psec"><div class="ptitle"><b>${s.length}개 선택</b><span class="pill">다중</span></div>${ALN}</div>
+      <div class="psec"><div class="pt">그리드 정렬 — 도구일 뿐, 묶이지 않아요</div>
+        <div class="frow2">
+          <label class="fin"><span>열</span><input type="number" id="gcols" value="3" min="1"></label>
+          <label class="fin"><span>간격</span><input type="number" id="ggap" value="16" min="0"></label>
+        </div>
+        <button class="pbtn" data-act="grid">▦ 그리드로 정렬</button>
+        <p class="psub">정렬 후에도 블럭은 개별로 드래그돼요.</p>
+      </div>`;
+          return;
+        }
+        const b = s[0];
+        const posSize = `<div class="frow2">
+      ${fin("X", "x", Math.round(b.x))}${fin("Y", "y", Math.round(b.y))}
+      ${fin("W", "w", Math.round(b.w))}${fin("H", "h", Math.round(b.h))}
+      ${fin("∠", "rot", b.rot || 0)}${fin("◜", "radius", b.radius)}
+    </div>`;
+        if (b.type === "question") {
+          el.innerHTML = `
+      <div class="psec"><div class="ptitle"><b>문항 블럭 — Q${qnum(b)}</b><span class="pill">선택됨</span></div>${ALN}${posSize}
+        <p class="psub">도형처럼 자유 배치 — 드래그 · 핸들 · 스냅 가이드</p></div>
+      <div class="psec"><div class="pt">응답 설정</div>
+        <label class="fin"><span>소스</span><select data-k="source">${Object.keys(
+          SRC,
+        )
+          .map(
+            (k) =>
+              `<option value="${k}" ${b.source === k ? "selected" : ""}>${SRC[k]}</option>`,
+          )
+          .join("")}</select></label>
+        <div class="frow2">
+          ${finSel("비율", "ratio", b.ratio, Object.keys(RATIOS))}
+          <div class="fin"><span>순서</span><b style="flex:1">Q${qnum(b)}</b><button data-act="ord-up" style="color:var(--g400);font-weight:800">−</button><button data-act="ord-dn" style="color:var(--g400);font-weight:800">＋</button></div>
+        </div>
+        <p class="psub">순서는 응답 플로우 · 다인용 취합에 쓰여요 — 위치와 무관</p></div>
+      <div class="psec"><div class="pt">채우기 (빈 상태)</div>${finColor("색", "fill", b.fill)}</div>
+      <div class="psec">${togRow("테두리", "border.on", b.border.on)}
+        ${b.border.on ? `<div class="frow2">${finColor("색", "border.color", b.border.color)}${fin("굵기", "border.width", b.border.width, 'min="0"')}</div>` : ""}</div>
+      <div class="psec"><div class="pt">라벨 — 컴포넌트 속성 <span class="varchip">◇ 테마</span></div>
+        ${togRow("문항 이름 보이기", "label.on", b.label.on)}
+        ${
+          b.label.on
+            ? `
+          <label class="fin"><span>T</span><input type="text" data-k="label.text" value="${esc(b.label.text)}"></label>
+          <div class="frow2">
+            ${finSel("위치", "label.pos", b.label.pos, [
+              { v: "corner", l: "모서리(안)" },
+              { v: "top", l: "위" },
+              { v: "bottom", l: "아래" },
+            ])}
+            ${finSel(
+              "정렬",
+              "label.align",
+              b.label.align || (b.label.pos === "corner" ? "right" : "left"),
+              [
+                { v: "left", l: "왼쪽" },
+                { v: "center", l: "가운데" },
+                { v: "right", l: "오른쪽" },
+              ],
+            )}
+          </div>
+          ${finSel("스타일", "label.style", b.label.style, [
+            { v: "chip", l: "배경 칩" },
+            { v: "plain", l: "글자만" },
+          ])}
+          <div class="frow2">${fin("크기", "label.size", b.label.size, 'min="6"')}${finColor("컬러", "label.color", b.label.color)}</div>
+          ${fontSel("label.font", b.label.font)}
+          ${b.label.style === "chip" ? finColor("칩 배경", "label.bg", b.label.bg) : ""}`
+            : ""
+        }
+        ${togRow("항목 이름 보이기", "ans.on", b.ans.on, "인물 · 곡명")}
+        ${
+          b.ans.on
+            ? `
+          <div class="frow2">
+            ${finSel("위치", "ans.pos", b.ans.pos, [
+              { v: "bottom", l: "아래" },
+              { v: "inside", l: "안쪽" },
+            ])}
+            ${finSel("정렬", "ans.align", b.ans.align || "center", [
+              { v: "left", l: "왼쪽" },
+              { v: "center", l: "가운데" },
+              { v: "right", l: "오른쪽" },
+            ])}
+          </div>
+          <div class="frow2">
+            ${fin("크기", "ans.size", b.ans.size ?? 14, 'min="6"')}
+            ${finSel("굵기", "ans.weight", String(b.ans.weight ?? 600), ["400", "500", "600", "700", "800"])}
+          </div>
+          <div class="frow2">${fontSel("ans.font", b.ans.font)}${finColor("컬러", "ans.color", b.ans.color || "#8b95a1")}</div>
+          ${finSel("스타일", "ans.style", b.ans.style || "plain", [
+            { v: "plain", l: "글자만" },
+            { v: "chip", l: "배경 칩" },
+          ])}
+          ${(b.ans.style || "plain") === "chip" ? `<div class="frow2">${finColor("칩 배경", "ans.bg", b.ans.bg || "#ffffff")}${fin("칩 라운드", "ans.radius", b.ans.radius ?? 999, 'min="0"')}</div>` : ""}`
+            : ""
+        }
+        <p class="psub">텍스트를 입력하면 캔버스에 즉시 반영 — Figma 컴포넌트의 text property처럼.</p></div>`;
+        } else if (b.type === "text") {
+          el.innerHTML = `
+      <div class="psec"><div class="ptitle"><b>글</b><span class="pill">선택됨</span></div>${ALN}${posSize}</div>
+      <div class="psec"><div class="pt">내용</div>
+        <label class="fin"><span>T</span><input type="text" data-k="text" value="${esc(b.text)}"></label>
+        <p class="psub">캔버스에서 더블클릭해도 바로 편집돼요.</p></div>
+      <div class="psec"><div class="pt">타이포그래피 <span class="varchip">◇ 테마</span></div>
+        ${fontSel("font", b.font)}
+        <div class="frow2">${fin("크기", "tsize", b.tsize, 'min="6"')}${finSel("굵기", "tweight", String(b.tweight), ["400", "500", "600", "700", "800"])}</div>
+        ${finSel("정렬", "talign", b.talign, [
+          { v: "left", l: "왼쪽" },
+          { v: "center", l: "가운데" },
+          { v: "right", l: "오른쪽" },
+        ])}
+        ${finColor("컬러", "tcolor", b.tcolor)}</div>`;
+        } else if (b.type === "image") {
+          el.innerHTML = `
+      <div class="psec"><div class="ptitle"><b>이미지</b><span class="pill">선택됨</span></div>${ALN}${posSize}</div>
+      <div class="psec"><div class="pt">이미지</div>
+        <button class="pbtn" data-act="img">🖼 ${b.img ? "이미지 바꾸기" : "이미지 업로드"}</button>
+        <label class="fin"><span>불투명</span><input type="range" data-k="opacity" min="10" max="100" value="${b.opacity}"></label>
+        <p class="psub">투명 PNG를 올리면 스티커처럼 쓸 수 있어요 — 붙여넣기(⌘V)도 돼요.</p></div>`;
+        } else {
+          el.innerHTML = `<div class="psec"><div class="ptitle"><b>여백</b><span class="pill">선택됨</span></div>${ALN}${posSize}
+      <p class="psub">렌더에는 아무것도 그려지지 않는 간격용 블록이에요.</p></div>`;
+        }
+      }
+
+      function renderAll() {
+        renderCanvas();
+        renderLayers();
+        renderProps();
+      }
+
+      /* ---------- selection ---------- */
+      function select(id, add) {
+        if (add) {
+          sel.has(id) ? sel.delete(id) : sel.add(id);
+        } else if (!sel.has(id)) {
+          sel = new Set([id]);
+        }
+        renderAll();
+      }
+
+      /* ---------- drag / resize / snap ---------- */
+      let drag = null;
+      function snapLines(exclude) {
+        const H = canvasH(),
+          W = cvW(),
+          vx = [0, W / 2, W],
+          hy = [0, H / 2, H];
+        visible().forEach((b) => {
+          if (exclude.has(b.id)) return;
+          vx.push(b.x, b.x + b.w / 2, b.x + b.w);
+          hy.push(b.y, b.y + b.h / 2, b.y + b.h);
+        });
+        return { vx, hy };
+      }
+      function applySnap(b, nx, ny, lines) {
+        let gx = null,
+          gy = null,
+          bx = nx,
+          by = ny;
+        const edgesX = (d) => [d, d + b.w / 2, d + b.w],
+          edgesY = (d) => [d, d + b.h / 2, d + b.h];
+        let best = 8 / zoom;
+        edgesX(nx).forEach((e, i) =>
+          lines.vx.forEach((l) => {
+            if (Math.abs(l - e) < best) {
+              best = Math.abs(l - e);
+              bx = nx + (l - e);
+              gx = l;
+            }
+          }),
+        );
+        best = 8 / zoom;
+        edgesY(ny).forEach((e, i) =>
+          lines.hy.forEach((l) => {
+            if (Math.abs(l - e) < best) {
+              best = Math.abs(l - e);
+              by = ny + (l - e);
+              gy = l;
+            }
+          }),
+        );
+        return { x: bx, y: by, gx, gy };
+      }
+      function showGuides(gx, gy) {
+        const ex = $("#gx"),
+          ey = $("#gy");
+        if (ex) {
+          ex.style.display = gx == null ? "none" : "block";
+          if (gx != null) ex.style.left = gx + "px";
+        }
+        if (ey) {
+          ey.style.display = gy == null ? "none" : "block";
+          if (gy != null) ey.style.top = gy + "px";
+        }
+      }
+
+      /* ---------- ⌥(option) 거리 측정 — Figma의 alt-hover measure ---------- */
+      let altDown = false,
+        hoverBlockId = null,
+        hoverInWrap = false;
+      function gapsBetween(a, b) {
+        const out = [];
+        let hx = null;
+        if (b.x1 >= a.x2) hx = [a.x2, b.x1];
+        else if (b.x2 <= a.x1) hx = [b.x2, a.x1];
+        const oy1 = Math.max(a.y1, b.y1),
+          oy2 = Math.min(a.y2, b.y2);
+        const midY = oy1 < oy2 ? (oy1 + oy2) / 2 : (a.y1 + a.y2) / 2;
+        if (hx && hx[1] - hx[0] > 0.5)
+          out.push({ dir: "h", x: hx[0], y: midY, len: hx[1] - hx[0] });
+        let vy = null;
+        if (b.y1 >= a.y2) vy = [a.y2, b.y1];
+        else if (b.y2 <= a.y1) vy = [b.y2, a.y1];
+        const ox1 = Math.max(a.x1, b.x1),
+          ox2 = Math.min(a.x2, b.x2);
+        const midX = ox1 < ox2 ? (ox1 + ox2) / 2 : (a.x1 + a.x2) / 2;
+        if (vy && vy[1] - vy[0] > 0.5)
+          out.push({ dir: "v", x: midX, y: vy[0], len: vy[1] - vy[0] });
+        return out;
+      }
+      function drawMeasure() {
+        const m = $("#meas");
+        if (!altDown || drag || sel.size !== 1 || !hoverInWrap) {
+          m.innerHTML = "";
+          return;
+        }
+        const A = byId([...sel][0]);
+        if (!A || A.hidden) {
+          m.innerHTML = "";
+          return;
+        }
+        const a = { x1: A.x, y1: A.y, x2: A.x + A.w, y2: A.y + A.h };
+        let items = [];
+        const B =
+          hoverBlockId && !sel.has(hoverBlockId) ? byId(hoverBlockId) : null;
+        if (B && !B.hidden) {
+          items = gapsBetween(a, {
+            x1: B.x,
+            y1: B.y,
+            x2: B.x + B.w,
+            y2: B.y + B.h,
+          });
+        } else {
+          const W = cvW(),
+            H = canvasH(),
+            cx = (a.x1 + a.x2) / 2,
+            cy = (a.y1 + a.y2) / 2;
+          items = [
+            { dir: "h", x: 0, y: cy, len: a.x1 },
+            { dir: "h", x: a.x2, y: cy, len: W - a.x2 },
+            { dir: "v", x: cx, y: 0, len: a.y1 },
+            { dir: "v", x: cx, y: a.y2, len: H - a.y2 },
+          ].filter((i) => i.len > 0.5);
+        }
+        m.innerHTML = items
+          .map((i) =>
+            i.dir === "h"
+              ? `<div class="mline h" style="left:${i.x}px;top:${i.y}px;width:${i.len}px"></div><span class="mtag" style="left:${i.x + i.len / 2}px;top:${i.y - 11}px">${Math.round(i.len)}</span>`
+              : `<div class="mline v" style="left:${i.x}px;top:${i.y}px;height:${i.len}px"></div><span class="mtag" style="left:${i.x + 14}px;top:${i.y + i.len / 2}px">${Math.round(i.len)}</span>`,
+          )
+          .join("");
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Alt") {
+          altDown = true;
+          drawMeasure();
+          e.preventDefault();
+        }
+      });
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "Alt") {
+          altDown = false;
+          drawMeasure();
+        }
+      });
+      window.addEventListener("blur", () => {
+        altDown = false;
+        drawMeasure();
+      });
+      $("#wrap").addEventListener("pointermove", (e) => {
+        const t = e.target.closest(".blk, .selbox");
+        hoverBlockId = t ? t.dataset.id || t.dataset.sel : null;
+        hoverInWrap = true;
+        if (altDown) drawMeasure();
+      });
+      $("#wrap").addEventListener("pointerleave", () => {
+        hoverInWrap = false;
+        hoverBlockId = null;
+        drawMeasure();
+      });
+
+      function startMove(e, id) {
+        const ids = [...sel];
+        drag = {
+          mode: "move",
+          primary: byId(id),
+          ids,
+          sx: e.clientX,
+          sy: e.clientY,
+          moved: false,
+          orig: Object.fromEntries(
+            ids.map((i) => {
+              const b = byId(i);
+              return [i, { x: b.x, y: b.y }];
+            }),
+          ),
+          lines: snapLines(sel),
+        };
+      }
+      $("#wrap").addEventListener("pointerdown", (e) => {
+        const hEl = e.target.closest("[data-h]");
+        const sbEl = e.target.closest(".selbox");
+        const blkEl = e.target.closest(".blk");
+        const id = sbEl ? sbEl.dataset.sel : blkEl ? blkEl.dataset.id : null;
+        if (editingId && id === editingId) return;
+        if (editingId) stopEdit();
+        if (hEl && id) {
+          const b = byId(id);
+          drag = {
+            mode: "resize",
+            b,
+            sx: e.clientX,
+            sy: e.clientY,
+            ow: b.w,
+            oh: b.h,
+          };
+          e.preventDefault();
+          return;
+        }
+        if (id) {
+          if (e.shiftKey) {
+            select(id, true);
+            return;
+          }
+          if (!sel.has(id)) {
+            sel = new Set([id]);
+            renderAll();
+          }
+          startMove(e, id);
+          /* preventDefault 금지 — pointerdown을 취소하면 dblclick(텍스트 편집)이 아예 발생하지 않는다.
+       드래그 중 텍스트 선택은 CSS user-select:none으로 막는다 */
+          return;
+        }
+        sel.clear();
+        renderAll();
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const dx = (e.clientX - drag.sx) / zoom,
+          dy = (e.clientY - drag.sy) / zoom;
+        if (drag.mode === "resize") {
+          const b = drag.b,
+            r = RATIOS[b.ratio];
+          b.w = Math.max(20, drag.ow + dx);
+          b.h =
+            b.type === "question" && r ? b.w / r : Math.max(14, drag.oh + dy);
+          const el = $(`.blk[data-id="${b.id}"]`);
+          if (el) {
+            el.style.width = b.w + "px";
+            el.style.height = b.h + "px";
+          }
+          const sb = $(`.selbox[data-sel="${b.id}"]`);
+          if (sb) {
+            sb.style.width = b.w + "px";
+            sb.style.height = b.h + "px";
+            const z = sb.querySelector(".szb");
+            if (z) z.textContent = `${Math.round(b.w)} × ${Math.round(b.h)}`;
+          }
+          return;
+        }
+        drag.moved = true;
+        const o = drag.orig[drag.primary.id];
+        const snapped = applySnap(drag.primary, o.x + dx, o.y + dy, drag.lines);
+        const adx = snapped.x - o.x,
+          ady = snapped.y - o.y;
+        showGuides(snapped.gx, snapped.gy);
+        drag.ids.forEach((i) => {
+          const b = byId(i),
+            oo = drag.orig[i];
+          b.x = oo.x + adx;
+          b.y = oo.y + ady;
+          const el = $(`.blk[data-id="${i}"]`);
+          if (el) {
+            el.style.left = b.x + "px";
+            el.style.top = b.y + "px";
+          }
+          const sb = $(`.selbox[data-sel="${i}"]`);
+          if (sb) {
+            sb.style.left = b.x + "px";
+            sb.style.top = b.y + "px";
+          }
+        });
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!drag) return;
+        const wasClick = drag.mode === "move" && !drag.moved;
+        drag = null;
+        showGuides(null, null);
+        /* 단순 클릭이면 재렌더하지 않는다 — pointerup에서 DOM을 갈아끼우면 mouseup의 타깃이 조상으로
+     바뀌어 dblclick(텍스트 편집)의 target이 블럭이 아니게 된다. 선택 렌더는 pointerdown에서 이미 끝남 */
+        if (!wasClick) {
+          save();
+          renderAll();
+        }
+      });
+
+      /* ---------- inline text edit ---------- */
+      $("#wrap").addEventListener("dblclick", (e) => {
+        const t0 = e.target.closest(".selbox, .blk");
+        if (!t0) return;
+        const b = byId(t0.dataset.sel || t0.dataset.id);
+        if (!b || b.type !== "text") return;
+        editingId = b.id;
+        sel = new Set([b.id]);
+        renderAll();
+        const t = $(`.blk[data-id="${b.id}"] [data-txt]`);
+        if (t) {
+          t.focus();
+          document.getSelection().selectAllChildren(t);
+        }
+      });
+      function stopEdit() {
+        if (!editingId) return;
+        const t = $(`.blk[data-id="${editingId}"] [data-txt]`);
+        if (t) {
+          const b = byId(editingId);
+          b.text = t.textContent.trim() || "글";
+        }
+        editingId = null;
+        save();
+        renderAll();
+      }
+      document.addEventListener("focusout", (e) => {
+        if (e.target.closest && e.target.closest("[data-txt]")) stopEdit();
+      });
+
+      /* ---------- layers panel ---------- */
+      $("#layers").addEventListener("click", (e) => {
+        const row = e.target.closest(".lr");
+        if (!row) return;
+        const id = row.dataset.id,
+          btn = e.target.closest("[data-a]");
+        const b = byId(id),
+          idx = doc.blocks.indexOf(b);
+        if (btn) {
+          const a = btn.dataset.a;
+          if (a === "eye") b.hidden = !b.hidden;
+          if (a === "del") {
+            doc.blocks.splice(idx, 1);
+            sel.delete(id);
+          }
+          /* 목록이 역순 표시라 '▲(앞으로)' = 배열 뒤쪽으로 */
+          if (a === "up" && idx < doc.blocks.length - 1) {
+            doc.blocks.splice(idx, 1);
+            doc.blocks.splice(idx + 1, 0, b);
+          }
+          if (a === "dn" && idx > 0) {
+            doc.blocks.splice(idx, 1);
+            doc.blocks.splice(idx - 1, 0, b);
+          }
+          save();
+          renderAll();
+          return;
+        }
+        select(id, e.shiftKey);
+      });
+
+      /* ---------- 레이어 드래그 재정렬 ---------- */
+      let dragLayerId = null;
+      const clearDropMarks = () =>
+        document
+          .querySelectorAll("#layers .lr")
+          .forEach((r) => r.classList.remove("dropa", "dropb"));
+      $("#layers").addEventListener("dragstart", (e) => {
+        const row = e.target.closest(".lr");
+        if (!row) return;
+        dragLayerId = row.dataset.id;
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", dragLayerId);
+      });
+      $("#layers").addEventListener("dragover", (e) => {
+        if (!dragLayerId) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        clearDropMarks();
+        const row = e.target.closest(".lr");
+        if (!row || row.dataset.id === dragLayerId) return;
+        const r = row.getBoundingClientRect();
+        row.classList.add(e.clientY < r.top + r.height / 2 ? "dropa" : "dropb");
+      });
+      $("#layers").addEventListener("drop", (e) => {
+        e.preventDefault();
+        const row = e.target.closest(".lr");
+        clearDropMarks();
+        if (!dragLayerId || !row || row.dataset.id === dragLayerId) {
+          dragLayerId = null;
+          return;
+        }
+        const dragged = byId(dragLayerId),
+          target = byId(row.dataset.id);
+        if (!dragged || !target) {
+          dragLayerId = null;
+          return;
+        }
+        const above =
+          e.clientY <
+          row.getBoundingClientRect().top +
+            row.getBoundingClientRect().height / 2;
+        doc.blocks.splice(doc.blocks.indexOf(dragged), 1);
+        const ti = doc.blocks.indexOf(target);
+        /* 목록이 역순이므로 '타깃 위(시각)' = 배열에서 타깃 뒤 */
+        doc.blocks.splice(above ? ti + 1 : ti, 0, dragged);
+        dragLayerId = null;
+        save();
+        renderAll();
+      });
+      $("#layers").addEventListener("dragend", () => {
+        dragLayerId = null;
+        clearDropMarks();
+      });
+
+      /* ---------- properties panel ---------- */
+      function applyInput(t) {
+        const kc = t.dataset.k;
+        if (!kc) return;
+        let v = t.type === "checkbox" ? t.checked : t.value;
+        if (t.type === "number" || t.type === "range") v = parseFloat(v) || 0;
+        if (kc === "tweight" || kc === "ans.weight") v = parseInt(v, 10);
+        if (kc.startsWith("c:")) {
+          const key = kc.slice(2);
+          if (key === "w" || key === "h") {
+            v = Math.min(2000, +v || 0);
+            if (v < 100) return;
+            if (key === "w") {
+              doc.w = v;
+              if (doc.preset !== "자동") doc.preset = "자유";
+            } else {
+              doc.h = v;
+              doc.preset = "자유";
+            }
+          } else setPath(doc, key, v);
+          renderCanvas();
+          return;
+        }
+        selected().forEach((b) => {
+          setPath(b, kc, v);
+          if (kc === "ratio") {
+            const r = RATIOS[b.ratio];
+            if (r) b.h = b.w / r;
+          }
+          if (kc === "w" && b.type === "question") {
+            const r = RATIOS[b.ratio];
+            if (r) b.h = b.w / r;
+          }
+          if (kc === "h" && b.type === "question") {
+            const r = RATIOS[b.ratio];
+            if (r) b.w = b.h * r;
+          }
+        });
+        renderCanvas();
+      }
+      $("#props").addEventListener("input", (e) => {
+        if (e.target.dataset.k) applyInput(e.target);
+      });
+      /* Safari는 select에 input 이벤트를 안 쏘므로 change에서도 반드시 적용한다.
+   숫자·텍스트·컬러 입력의 blur-change에서는 props를 다시 그리지 않는다 — 사용자가 방금
+   포커스한 다음 입력칸이 재렌더로 날아가는 문제 방지. 구조가 바뀌는 건 select뿐 */
+      $("#props").addEventListener("change", (e) => {
+        if (e.target.dataset.k) applyInput(e.target);
+        save();
+        renderCanvas();
+        renderLayers();
+        if (e.target.tagName === "SELECT") renderProps();
+      });
+      $("#props").addEventListener("click", (e) => {
+        const tog = e.target.closest("[data-tog]");
+        if (tog) {
+          selected().forEach((b) =>
+            setPath(b, tog.dataset.tog, !tog.classList.contains("on")),
+          );
+          save();
+          renderAll();
+          return;
+        }
+        const pr = e.target.closest("[data-preset]");
+        if (pr) {
+          doc.preset = pr.dataset.preset;
+          const P = PRESETS[doc.preset];
+          if (P) {
+            doc.w = P.w;
+            if (P.h) doc.h = P.h;
+          }
+          save();
+          renderAll();
+          return;
+        }
+        const act = e.target.closest("[data-act]");
+        if (act) doAct(act.dataset.act);
+      });
+
+      function bbox(list) {
+        const x1 = Math.min(...list.map((b) => b.x)),
+          y1 = Math.min(...list.map((b) => b.y));
+        const x2 = Math.max(...list.map((b) => b.x + b.w)),
+          y2 = Math.max(...list.map((b) => b.y + b.h));
+        return { x1, y1, x2, y2, w: x2 - x1, h: y2 - y1 };
+      }
+      function doAct(a) {
+        const s = selected(),
+          H = canvasH(),
+          W = cvW();
+        if (a.startsWith("al-") && s.length) {
+          const bb = bbox(s);
+          let dx = 0,
+            dy = 0;
+          if (a === "al-l") dx = 32 - bb.x1;
+          if (a === "al-c") dx = (W - bb.w) / 2 - bb.x1;
+          if (a === "al-r") dx = W - 32 - bb.x2;
+          if (a === "al-t") dy = 32 - bb.y1;
+          if (a === "al-m") dy = (H - bb.h) / 2 - bb.y1;
+          if (a === "al-b") dy = H - 32 - bb.y2;
+          s.forEach((b) => {
+            b.x += dx;
+            b.y += dy;
+          });
+        }
+        if (a === "grid" && s.length > 1) {
+          const cols = Math.max(1, parseInt($("#gcols").value, 10) || 3);
+          const gap = Math.max(0, parseInt($("#ggap").value, 10) || 8);
+          const list = [...s].sort((p, q) => p.y - q.y || p.x - q.x);
+          const cw = Math.max(...list.map((b) => b.w)),
+            ch = Math.max(...list.map((b) => b.h));
+          const ox = Math.min(...list.map((b) => b.x)),
+            oy = Math.min(...list.map((b) => b.y));
+          list.forEach((b, i) => {
+            b.x = ox + (i % cols) * (cw + gap) + (cw - b.w) / 2;
+            b.y = oy + Math.floor(i / cols) * (ch + gap) + (ch - b.h) / 2;
+          });
+        }
+        if (
+          (a === "ord-up" || a === "ord-dn") &&
+          s.length === 1 &&
+          s[0].type === "question"
+        ) {
+          const qs = questions(),
+            qi = qs.indexOf(s[0]),
+            ti = a === "ord-up" ? qi - 1 : qi + 1;
+          if (ti >= 0 && ti < qs.length) {
+            const i1 = doc.blocks.indexOf(qs[qi]),
+              i2 = doc.blocks.indexOf(qs[ti]);
+            [doc.blocks[i1], doc.blocks[i2]] = [doc.blocks[i2], doc.blocks[i1]];
+          }
+        }
+        if (a === "img") {
+          fileTarget = s[0] ? s[0].id : null;
+          $("#file").click();
+          return;
+        }
+        if (a === "bgimg") {
+          fileTarget = "canvas";
+          $("#file").click();
+          return;
+        }
+        if (a === "bgimg-del") {
+          doc.bgImg = null;
+        }
+        save();
+        renderAll();
+      }
+
+      /* ---------- add blocks ---------- */
+      let cascade = 0;
+      document.addEventListener("click", (e) => {
+        const add = e.target.closest("[data-add]");
+        if (!add) return;
+        const type = add.dataset.add;
+        const b = newBlock(type, {
+          x: 40 + (cascade % 5) * 32,
+          y: 40 + (cascade % 5) * 32,
+        });
+        cascade++;
+        if (type === "question")
+          b.label.text = "문항 " + (questions().length + 1);
+        doc.blocks.push(b);
+        sel = new Set([b.id]);
+        save();
+        renderAll();
+      });
+
+      /* ---------- file / paste ---------- */
+      $("#file").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          if (fileTarget === "canvas") {
+            doc.bgImg = rd.result;
+          } else {
+            const b = byId(fileTarget);
+            if (b) b.img = rd.result;
+          }
+          save();
+          renderAll();
+        };
+        rd.readAsDataURL(f);
+        e.target.value = "";
+      });
+      /* ---------- 블록 클립보드 (⌘C/⌘X/⌘V) ---------- */
+      const CLIP_MARK = "ducktility-blocks:";
+      let blockClip = null,
+        lastPaste = 0;
+      function copySel(cut) {
+        const s = selected();
+        if (!s.length) return;
+        blockClip = JSON.stringify(s.map((b) => byId(b.id)));
+        try {
+          navigator.clipboard.writeText(CLIP_MARK + blockClip).catch(() => {});
+        } catch (e) {}
+        if (cut) {
+          doc.blocks = doc.blocks.filter((b) => !sel.has(b.id));
+          sel.clear();
+          save();
+          renderAll();
+        }
+        toast(
+          cut
+            ? `${s.length}개 블럭을 잘라냈어요 — ⌘V로 붙여넣기`
+            : `${s.length}개 블럭을 복사했어요 — ⌘V로 붙여넣기`,
+        );
+      }
+      function pasteBlocks(json) {
+        let list;
+        try {
+          list = JSON.parse(json);
+        } catch (e) {
+          return;
+        }
+        if (!Array.isArray(list) || !list.length) return;
+        lastPaste = Date.now();
+        const clones = list.map((b) => {
+          const c = JSON.parse(JSON.stringify(b));
+          c.id = "b" + uid++;
+          c.x += 20;
+          c.y += 20;
+          c.hidden = false;
+          return c;
+        });
+        doc.blocks.push(...clones);
+        sel = new Set(clones.map((c) => c.id));
+        save();
+        renderAll();
+      }
+
+      document.addEventListener("paste", (e) => {
+        if (
+          e.target.closest &&
+          e.target.closest('input,textarea,[contenteditable="true"]')
+        )
+          return;
+        const txt = e.clipboardData?.getData("text/plain") || "";
+        if (txt.startsWith(CLIP_MARK)) {
+          e.preventDefault();
+          pasteBlocks(txt.slice(CLIP_MARK.length));
+          return;
+        }
+        const item = [...(e.clipboardData?.items || [])].find((i) =>
+          i.type.startsWith("image/"),
+        );
+        if (item) {
+          lastPaste = Date.now();
+          const f = item.getAsFile(),
+            rd = new FileReader();
+          rd.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const sc = Math.min(1, 360 / img.width);
+              const b = newBlock("image", {
+                img: rd.result,
+                w: Math.round(img.width * sc),
+                h: Math.round(img.height * sc),
+                x: 40,
+                y: 40,
+                radius: 0,
+              });
+              doc.blocks.push(b);
+              sel = new Set([b.id]);
+              save();
+              renderAll();
+            };
+            img.src = rd.result;
+          };
+          rd.readAsDataURL(f);
+          return;
+        }
+        if (blockClip) {
+          lastPaste = Date.now();
+          pasteBlocks(blockClip);
+        }
+      });
+
+      /* ---------- keyboard ---------- */
+      document.addEventListener("keydown", (e) => {
+        if (e.target.closest('input,select,textarea,[contenteditable="true"]'))
+          return;
+        const mod = e.metaKey || e.ctrlKey;
+        const K = e.key.toLowerCase();
+        if (mod && K === "z") {
+          e.preventDefault();
+          e.shiftKey ? redo() : undo();
+          return;
+        }
+        if (mod && K === "y") {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if (mod && K === "s") {
+          e.preventDefault();
+          save();
+          toast("저장했어요 — 편집 중에도 자동 저장돼요");
+          return;
+        }
+        if (mod && K === "a") {
+          e.preventDefault();
+          sel = new Set(visible().map((b) => b.id));
+          renderAll();
+          return;
+        }
+        if (mod && K === "v") {
+          /* paste 이벤트가 처리 못 하는 환경(클립보드 접근 불가)을 위한 내부 클립보드 폴백 */
+          setTimeout(() => {
+            if (Date.now() - lastPaste > 250 && blockClip)
+              pasteBlocks(blockClip);
+          }, 150);
+          return;
+        }
+        const s = selected();
+        if (!s.length) return;
+        if (mod && K === "c") {
+          e.preventDefault();
+          copySel(false);
+          return;
+        }
+        if (mod && K === "x") {
+          e.preventDefault();
+          copySel(true);
+          return;
+        }
+        if (mod && K === "d") {
+          e.preventDefault();
+          const clones = s.map((b) => {
+            const c = JSON.parse(JSON.stringify(b));
+            c.id = "b" + uid++;
+            c.x += 14;
+            c.y += 14;
+            return c;
+          });
+          doc.blocks.push(...clones);
+          sel = new Set(clones.map((c) => c.id));
+          save();
+          renderAll();
+          return;
+        }
+        const step = e.shiftKey ? 10 : 1;
+        if (
+          K === "arrowleft" ||
+          K === "arrowright" ||
+          K === "arrowup" ||
+          K === "arrowdown"
+        ) {
+          s.forEach((b) => {
+            if (K === "arrowleft") b.x -= step;
+            if (K === "arrowright") b.x += step;
+            if (K === "arrowup") b.y -= step;
+            if (K === "arrowdown") b.y += step;
+          });
+          e.preventDefault();
+          save();
+          renderAll();
+        }
+        if (K === "backspace" || K === "delete") {
+          doc.blocks = doc.blocks.filter((b) => !sel.has(b.id));
+          sel.clear();
+          e.preventDefault();
+          save();
+          renderAll();
+        }
+      });
+
+      /* ---------- top bar ---------- */
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("on");
+        clearTimeout(t._h);
+        t._h = setTimeout(() => t.classList.remove("on"), 2200);
+      }
+      $("#pubBtn").addEventListener("click", () =>
+        toast(
+          "게시는 목업이에요 — 실제로는 공개 범위 · 해시태그 · 예시 응답 시트가 열려요",
+        ),
+      );
+      $("#pvBtn").addEventListener("click", () => {
+        sel.clear();
+        document.body.classList.toggle("pv");
+        $("#pvBtn").textContent = document.body.classList.contains("pv")
+          ? "✕ 편집으로"
+          : "▶ 미리보기";
+        renderAll();
+      });
+      $("#resetBtn").addEventListener("click", () => {
+        if (!confirm("처음 상태로 되돌릴까요? 지금 편집한 내용은 사라져요."))
+          return;
+        localStorage.removeItem(KEY);
+        doc = seed();
+        sel.clear();
+        save();
+        renderAll();
+      });
+      $("#jsonBtn").addEventListener("click", () => {
+        const out = {
+          canvas: {
+            width: cvW(),
+            height: canvasH(),
+            preset: doc.preset,
+            background: doc.bg,
+            backgroundImage: doc.bgImg ? "(image)" : null,
+          },
+          blocks: doc.blocks.map((b) => {
+            const o = {
+              type: b.type,
+              x: b.x,
+              y: b.y,
+              w: b.w,
+              h: b.h,
+              rot: b.rot,
+              radius: b.radius,
+            };
+            if (b.type === "question")
+              Object.assign(o, {
+                order: qnum(b),
+                source: b.source,
+                ratio: b.ratio,
+                fill: b.fill,
+                border: b.border,
+                label: b.label,
+                answerLabel: b.ans,
+              });
+            if (b.type === "text")
+              Object.assign(o, {
+                text: b.text,
+                font: b.font || "pretendard",
+                size: b.tsize,
+                weight: b.tweight,
+                color: b.tcolor,
+                align: b.talign,
+              });
+            if (b.type === "image")
+              Object.assign(o, {
+                image: b.img ? "(image)" : null,
+                opacity: b.opacity,
+              });
+            return o;
+          }),
+        };
+        const a = Object.assign(document.createElement("a"), {
+          href: URL.createObjectURL(
+            new Blob([JSON.stringify(out, null, 2)], {
+              type: "application/json",
+            }),
+          ),
+          download: "template-document.json",
+        });
+        a.click();
+        toast("TemplateDocument JSON을 내려받았어요");
+      });
+
+      /* ---------- zoom ---------- */
+      const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+      function setZoom(z) {
+        zoom = z;
+        $("#wrap").style.zoom = z;
+        $("#zoomVal").textContent = Math.round(z * 100) + "%";
+      }
+      $("#undoBtn").addEventListener("click", undo);
+      $("#redoBtn").addEventListener("click", redo);
+      document.querySelectorAll(".zoomp button").forEach((bt) =>
+        bt.addEventListener("click", () => {
+          const i = ZOOMS.indexOf(zoom) + +bt.dataset.z;
+          if (i >= 0 && i < ZOOMS.length) setZoom(ZOOMS[i]);
+        }),
+      );
+
+      /* ---------- init ---------- */
+      doc = load() || seed();
+      if (!doc.w) {
+        doc.w = (PRESETS[doc.preset] || PRESETS["4:5"]).w;
+        doc.h = (PRESETS[doc.preset] || PRESETS["4:5"]).h || 900;
+      }
+      hist = [JSON.stringify(doc)];
+      setZoom(0.75);
+      renderAll();
+    </script>
+  </body>
+</html>

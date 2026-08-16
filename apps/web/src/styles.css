@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "tailwind-scrollbar-hide/v4";
+
+/* docs/DESIGN.md 디자인 토큰 — 페이지에서는 hex 대신 이 시맨틱 클래스만 쓴다.
+   (bg-paper, border-line, text-ink, text-muted, text-sub, bg-brand …)
+
+   타이포는 role 사다리(text-display1 … text-caption4)만 쓴다 — 임의 px 금지.
+   위계 규율: Display·Heading 700 / Title 600 / Body 400 / Caption 600·500·400.
+   숫자는 semibold, 단위 라벨은 regular로 분리한다 (예: **1,247** 참여). */
+@theme {
+  /* 그레이 램프 (Figma 덕틸리티 디자인 시스템 — gray 50~700) */
+  --color-grey-25: #f8fafc;
+  --color-grey-50: #f7f8f9;
+  --color-grey-100: #e5e8eb;
+  --color-grey-200: #c9cdd2;
+  --color-grey-400: #9ea4aa;
+  --color-grey-500: #6c7885;
+  --color-grey-600: #4e5968;
+  --color-grey-700: #24282d;
+  --color-grey-900: #1b1d1f; /* Figma "black" — 입력 텍스트 */
+
+  /* 시맨틱 별칭 */
+  --color-ink: #24282d; /* 본문·다크 버튼 */
+  --color-muted: #6c7885; /* 설명 */
+  --color-sub: #9ea4aa; /* 메타데이터 */
+  --color-paper: #f7f8f9; /* 인풋·조용한 카드 */
+  --color-line: #e5e8eb; /* 헤어라인 보더 */
+
+  /* 액션 블루 — 액션·선택 전용, 페이지 테마로 쓰지 않는다 */
+  --color-brand: #3377ff;
+  --color-brand-50: #f0f5ff;
+  --color-brand-100: #e0eaff;
+  --color-brand-600: #2563eb; /* hover·pressed */
+
+  /* 상태색 — weak(틴트 표면) / regular(아이콘·텍스트) / strong(pressed) */
+  --color-positive: #16a34a;
+  --color-positive-weak: #f0fdf4;
+  --color-positive-strong: #15803d;
+  --color-caution: #ea580c;
+  --color-caution-weak: #fff7ed;
+  --color-caution-strong: #c2410c;
+  --color-negative: #e5484d;
+  --color-negative-weak: #fef2f2;
+  --color-negative-strong: #d13438;
+
+  /* 하위 호환 별칭 (기존 라우트 사용분) */
+  --color-destructive: #e5484d;
+  --color-ok: #16a34a;
+  --color-ok-50: #f0fdf4;
+
+  /* press 오버레이 — hover 대신 press가 기본 피드백 */
+  --color-pressed: rgba(27, 29, 31, 0.06);
+  --color-pressed-dark: rgba(0, 0, 0, 0.08);
+  --color-dim: rgba(27, 29, 31, 0.44); /* 모달·시트 딤 */
+
+  /* 소셜 */
+  --color-kakao: #fee500;
+
+  /* 콘텐츠 하이라이트(빈칸 채움 카드 등) */
+  --color-hl-50: #fff7fa;
+  --color-hl-200: #fbcfe8;
+  --color-hl-600: #db2777;
+
+  /* 타이포 role 사다리 — size / line-height / weight 세트 (SOCAR Frame 사다리 준용) */
+  --text-display1: 40px;
+  --text-display1--line-height: 50px;
+  --text-display1--font-weight: 700;
+  --text-display2: 36px;
+  --text-display2--line-height: 44px;
+  --text-display2--font-weight: 700;
+  --text-display2--letter-spacing: -0.6px;
+  --text-heading1: 26px;
+  --text-heading1--line-height: 36px;
+  --text-heading1--font-weight: 700;
+  --text-heading2: 24px;
+  --text-heading2--line-height: 34px;
+  --text-heading2--font-weight: 700;
+  --text-heading3: 22px;
+  --text-heading3--line-height: 30px;
+  --text-heading3--font-weight: 700;
+  --text-heading4: 20px;
+  --text-heading4--line-height: 28px;
+  --text-heading4--font-weight: 700;
+  --text-title1: 18px;
+  --text-title1--line-height: 26px;
+  --text-title1--font-weight: 600;
+  --text-title2: 16px;
+  --text-title2--line-height: 24px;
+  --text-title2--font-weight: 600;
+  --text-title3: 14px;
+  --text-title3--line-height: 22px;
+  --text-title3--font-weight: 600;
+  --text-title4: 13px;
+  --text-title4--line-height: 20px;
+  --text-title4--font-weight: 600;
+  --text-body1: 18px;
+  --text-body1--line-height: 26px;
+  --text-body1--font-weight: 400;
+  --text-body2: 16px;
+  --text-body2--line-height: 24px;
+  --text-body2--font-weight: 400;
+  --text-body3: 14px;
+  --text-body3--line-height: 22px;
+  --text-body3--font-weight: 400;
+  --text-body4: 13px;
+  --text-body4--line-height: 20px;
+  --text-body4--font-weight: 400;
+  --text-caption1: 12px;
+  --text-caption1--line-height: 18px;
+  --text-caption1--font-weight: 600;
+  --text-caption2: 12px;
+  --text-caption2--line-height: 18px;
+  --text-caption2--font-weight: 500;
+  --text-caption3: 10px;
+  --text-caption3--line-height: 16px;
+  --text-caption3--font-weight: 600;
+  --text-caption4: 10px;
+  --text-caption4--line-height: 16px;
+  --text-caption4--font-weight: 400;
+
+  /* radius role — 용도별 고정, 임의 rounded-* 금지
+     버튼 12 / 인풋·선택카드 14 / 카드·썸네일 16 / 시트 상단 24 / 칩·pill full */
+  --radius-btn: 12px;
+  --radius-btn-sm: 10px;
+  --radius-field: 14px;
+  --radius-card: 16px;
+  --radius-thumb: 16px;
+  --radius-sheet: 24px;
+}
+
+/* press feedback — 모든 인터랙티브 표면의 기본 (hover는 보조).
+   버튼·필 표면은 pressable-btn(92%), 텍스트 인접 행·칩·카드는 pressable(96%). */
+@utility pressable {
+  transition:
+    transform 100ms cubic-bezier(0.42, 0, 0.58, 1),
+    background-color 100ms cubic-bezier(0.42, 0, 0.58, 1);
+  &:active {
+    transform: scale(0.96);
+  }
+}
+@utility pressable-btn {
+  transition:
+    transform 100ms cubic-bezier(0.42, 0, 0.58, 1),
+    background-color 100ms cubic-bezier(0.42, 0, 0.58, 1);
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    Roboto,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    "Malgun Gothic",
+    sans-serif;
+}

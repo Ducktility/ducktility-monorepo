@@ -1,0 +1,1472 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Gowun+Dodum&family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap");
+.duck-editor-root {
+  --brand: #3377ff;
+  --brand-50: #f0f5ff;
+  --brand-100: #e0eaff;
+  --brand-600: #2563eb;
+  /* 앱 styles.css 그레이 램프와 동일 값 (ink/paper/line/sub/muted) */
+  --fg: #24282d;
+  --g50: #f7f8f9;
+  --g100: #e5e8eb;
+  --g200: #c9cdd2;
+  --g400: #9ea4aa;
+  --g500: #6c7885;
+  --g600: #4e5968;
+  --snap: #f43f5e;
+  --editor-radius-xs: 6px;
+  --editor-radius-sm: 8px;
+  --editor-radius-md: 10px;
+  --editor-radius-lg: 12px;
+  --editor-radius-xl: 14px;
+  --editor-radius-pill: 999px;
+  /* DESIGN.md role 사다리 매핑 — control=caption1+(13), label=caption1(12), 패널 제목=title3(14/600) */
+  --editor-control-height: 34px;
+  --editor-control-font: 13px;
+  --editor-label-font: 12px;
+}
+.duck-editor-root * {
+  box-sizing: border-box;
+}
+.duck-editor-root {
+  height: 100%;
+}
+.duck-editor-root {
+  margin: 0;
+  background: #eceef1;
+  color: var(--fg);
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    sans-serif;
+  letter-spacing: -0.01em;
+  font-size: 13px;
+  overflow: hidden;
+}
+.duck-editor-root button {
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+.duck-editor-root input,
+.duck-editor-root select {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--g100);
+  z-index: 20;
+}
+.top .crumb {
+  color: var(--g400);
+  font-weight: 600;
+  font-size: 13px;
+}
+.top .crumb b {
+  color: var(--fg);
+  font-weight: 700;
+}
+.savetag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--g400);
+  font-weight: 600;
+  background: var(--g50);
+  border-radius: var(--editor-radius-pill);
+  padding: 4px 10px;
+}
+.savetag .lci svg {
+  width: 12px;
+  height: 12px;
+}
+.hback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--editor-radius-sm);
+  color: var(--g500);
+  flex-shrink: 0;
+}
+.hback:hover {
+  background: var(--g50);
+  color: var(--fg);
+}
+.hback .lci svg {
+  width: 17px;
+  height: 17px;
+}
+.sp {
+  flex: 1;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--editor-control-height);
+  border-radius: var(--editor-radius-md);
+  padding: 7px 13px;
+  font-weight: 600;
+  font-size: var(--editor-control-font);
+}
+.btn.primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn.ghost {
+  background: var(--g50);
+  color: var(--g600);
+}
+.fava {
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #f9a8d4, #f472b6);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* ---------- left panel ---------- */
+.left {
+  width: 238px;
+  background: #fff;
+  border-right: 1px solid var(--g100);
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.right {
+  width: 262px;
+  background: #fff;
+  border-left: 1px solid var(--g100);
+  padding: 12px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+/* ds.tsx Tabbar(Figma tapbar)와 동일 스펙 — grey-400/10 트랙, 흰 썸 + 썸 그림자 */
+.seg {
+  display: flex;
+  align-items: stretch;
+  background: rgba(158, 164, 170, 0.1);
+  border-radius: var(--editor-radius-sm);
+  padding: 4px;
+  gap: 4px;
+}
+.seg > * {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: var(--editor-label-font);
+  font-weight: 400;
+  color: rgba(158, 164, 170, 0.8);
+  padding: 5px 0;
+  border-radius: var(--editor-radius-xs);
+}
+.seg > *:not(.on):hover {
+  color: var(--g500);
+}
+.seg > .on {
+  background: #fff;
+  color: var(--fg);
+  font-weight: 600;
+  box-shadow: 0px 1px 2px 0px rgba(158, 164, 170, 0.3);
+}
+/* 좌측 캔버스 전환 세그먼트는 앱 Tabbar 원 사이즈(h-11 · 14px) 그대로 */
+.left .seg {
+  height: 44px;
+  padding: 6px;
+}
+.left .seg > * {
+  font-size: 14px;
+}
+.seg > .dis {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.ph {
+  position: relative; /* .phi 툴팁의 배치 기준 — 패널 폭 안에서만 그린다 */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--g400);
+  letter-spacing: 0.02em;
+}
+.ph .lci svg {
+  width: 12px;
+  height: 12px;
+}
+
+.lr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--g600);
+  padding: 5px 6px 5px 8px;
+  border-radius: 7px;
+  cursor: grab;
+  text-align: left; /* 버튼 기본 center 상속 방지 — 캔버스 설정 행 */
+}
+.lr.on {
+  font-weight: 600;
+}
+.lr.dropa {
+  box-shadow: 0 -2px 0 var(--brand);
+}
+.lr.dropb {
+  box-shadow: 0 2px 0 var(--brand);
+}
+.lr:hover {
+  background: var(--g50);
+}
+.lr.on {
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+.lr.dim {
+  opacity: 0.45;
+}
+.lr .lic {
+  width: 15px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--g400);
+  flex-shrink: 0;
+}
+.lr.on .lic {
+  color: var(--brand-600);
+}
+.lr .lnm {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lr .lact {
+  display: none;
+  gap: 2px;
+}
+.lr:hover .lact,
+.lr.on .lact {
+  display: flex;
+}
+.lr .lact button {
+  font-size: 9px;
+  color: var(--g400);
+  padding: 2px 3px;
+  border-radius: 4px;
+}
+.lr .lact button:hover {
+  background: var(--g100);
+  color: var(--fg);
+}
+
+.addgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.addgrid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 70px;
+  border: 1px solid var(--g100);
+  border-radius: var(--editor-radius-lg);
+  padding: 10px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--g600);
+}
+.addgrid button:hover {
+  border-color: var(--brand);
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+.addgrid button i {
+  font-style: normal;
+  font-size: 14px;
+}
+.phi {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+  border-radius: 99px;
+  background: var(--g100);
+  color: var(--g500);
+  font-size: 8.5px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  letter-spacing: 0;
+}
+.phi::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 7px);
+  width: auto;
+  background: var(--fg);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 60;
+  text-transform: none;
+  white-space: normal;
+}
+.phi:hover::after {
+  opacity: 1;
+}
+.keys {
+  margin-top: auto;
+  border-top: 1px solid var(--g50);
+  padding-top: 9px;
+}
+.keys summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--g400);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.keys summary::-webkit-details-marker {
+  display: none;
+}
+.keys summary::after {
+  content: "▾";
+  font-size: 8px;
+  transform: rotate(-90deg);
+  transition: transform 0.12s;
+}
+.keys[open] summary::after {
+  transform: rotate(0);
+}
+.keygrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 9px;
+  margin-top: 9px;
+  font-size: 10.5px;
+  color: var(--g500);
+  letter-spacing: -0.01em;
+  align-items: center;
+}
+.keygrid kbd {
+  justify-self: start;
+  font-family: inherit;
+  background: var(--g50);
+  border: 1px solid var(--g100);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--g600);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.panelLink {
+  display: block;
+  margin-top: -4px;
+  border-radius: 7px;
+  padding: 7px 8px;
+  color: var(--g400);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+}
+.panelLink:hover {
+  background: var(--brand-50);
+  color: var(--brand);
+}
+
+/* ---------- stage / canvas ---------- */
+.stage {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  display: flex;
+}
+.stagein {
+  margin: auto;
+  padding: 52px 40px 76px;
+  position: relative;
+}
+.fname {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--g500);
+  white-space: nowrap;
+}
+.fname small {
+  font-weight: 600;
+  color: var(--g400);
+}
+.canvas {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.1);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.ova {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.ova .selbox {
+  position: absolute;
+  outline: 2px solid var(--brand);
+  pointer-events: auto;
+  cursor: grab;
+}
+.ova .hd {
+  pointer-events: auto;
+}
+
+.blk {
+  position: absolute;
+  cursor: grab;
+}
+.blk:hover {
+  outline: 1.5px solid var(--brand-100);
+}
+.blk .qfill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.blk .qsrc {
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(25, 31, 40, 0.38);
+  letter-spacing: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.qlab {
+  position: absolute;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.4;
+}
+.qlab.top {
+  top: -28px;
+  left: 0;
+}
+.qlab.bottom {
+  bottom: -28px;
+  left: 0;
+}
+.qlab.corner {
+  right: 7px;
+  bottom: 7px;
+}
+.alab {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.blk .txt {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow: hidden;
+}
+.blk .txt[contenteditable="true"] {
+  overflow: visible;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.canvas,
+.ova {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wm {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0.38;
+}
+.wm img {
+  display: block;
+  height: 13px;
+  width: auto;
+}
+.blk img {
+  -webkit-user-drag: none;
+}
+.blk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.imgph {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(140deg, #e6eaef, #dbe1e8 55%, #cdd5de);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--g500);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.spc {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed var(--g200);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--g400);
+  letter-spacing: 0;
+}
+
+.hd {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1.5px solid var(--brand);
+  border-radius: 2px;
+  z-index: 5;
+}
+.hd.tl {
+  left: -5px;
+  top: -5px;
+  cursor: nwse-resize;
+}
+.hd.tr {
+  right: -5px;
+  top: -5px;
+  cursor: nesw-resize;
+}
+.hd.bl {
+  left: -5px;
+  bottom: -5px;
+  cursor: nesw-resize;
+}
+.hd.br {
+  right: -5px;
+  bottom: -5px;
+  cursor: nwse-resize;
+}
+.rh {
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 1.5px solid var(--brand);
+  border-radius: 99px;
+  cursor: grab;
+  pointer-events: auto;
+  z-index: 6;
+}
+.rh::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  width: 1px;
+  height: 13px;
+  background: var(--brand);
+  opacity: 0.5;
+}
+.szb {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  background: var(--brand);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2.5px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.guide {
+  position: absolute;
+  background: var(--snap);
+  display: none;
+  z-index: 9;
+  pointer-events: none;
+}
+.mline {
+  position: absolute;
+  background: var(--snap);
+  pointer-events: none;
+  z-index: 8;
+}
+.mline.h {
+  height: 1px;
+}
+.mline.h::before,
+.mline.h::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--snap);
+}
+.mline.h::before {
+  left: 0;
+}
+.mline.h::after {
+  right: 0;
+}
+.mline.v {
+  width: 1px;
+}
+.mline.v::before,
+.mline.v::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 1px;
+  background: var(--snap);
+}
+.mline.v::before {
+  top: 0;
+}
+.mline.v::after {
+  bottom: 0;
+}
+.mtag {
+  position: absolute;
+  background: var(--snap);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9;
+}
+#gx {
+  top: -24px;
+  bottom: -24px;
+  width: 1px;
+}
+#gy {
+  left: -24px;
+  right: -24px;
+  height: 1px;
+}
+
+.fbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid var(--g100);
+  border-radius: var(--editor-radius-lg);
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.16);
+  z-index: 15;
+}
+.fbar button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--editor-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--g500);
+  font-weight: 700;
+  font-size: 13px;
+}
+.fbar button:hover {
+  background: var(--g50);
+}
+.fbar button.on {
+  background: var(--fg);
+  color: #fff;
+}
+.fbar .vd {
+  width: 1px;
+  height: 18px;
+  background: var(--g100);
+  margin: 0 4px;
+}
+.zoomp {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: #fff;
+  border: 1px solid var(--g100);
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--g500);
+  padding: 4px 7px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.zoomp button {
+  font-weight: 700;
+  color: var(--g400);
+  font-size: 12px;
+  width: 14px;
+}
+.zoomp button:hover {
+  color: var(--fg);
+}
+
+/* ---------- properties ---------- */
+.psec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--g50);
+}
+.psec:first-child {
+  padding-top: 2px;
+}
+.psec:last-child {
+  border-bottom: 0;
+}
+/* 섹션 라벨 = caption1(12/600), 패널 제목 = title3(14/600) — DESIGN.md role 사다리 */
+.pt {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--g600);
+  letter-spacing: 0.02em;
+  gap: 6px;
+}
+.ptitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ptitle b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--editor-radius-pill);
+  padding: 3px 9px;
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+.frow2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.fin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--g50);
+  border-radius: var(--editor-radius-sm);
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.fin > span {
+  color: var(--g400);
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.fin input[type="number"],
+.fin input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 1px 0;
+}
+.fin select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 12px;
+  appearance: auto;
+}
+.fin input[type="color"] {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.fin input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand);
+}
+.alnrow {
+  display: flex;
+  justify-content: space-between;
+  background: var(--g50);
+  border-radius: var(--editor-radius-sm);
+  padding: 3px 5px;
+}
+.alnrow button {
+  width: 26px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--g500);
+  font-size: 11px;
+}
+.alnrow button:hover {
+  background: #fff;
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.ctog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--g600);
+}
+.ctog .sp {
+  flex: 1;
+}
+.tog {
+  width: 34px;
+  height: 20px;
+  border-radius: var(--editor-radius-pill);
+  background: var(--g200);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.tog::after {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: 2.5px;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  border-radius: var(--editor-radius-pill);
+  transition: left 0.12s;
+}
+.tog.on {
+  background: var(--brand);
+}
+.tog.on::after {
+  left: 16.5px;
+}
+.varchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--g100);
+  border-radius: 4px;
+  padding: 1.5px 5px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--g500);
+  flex-shrink: 0;
+}
+.psub {
+  font-size: 11px;
+  color: var(--g400);
+  line-height: 1.55;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.pbtn {
+  border: 1px solid var(--g100);
+  border-radius: var(--editor-radius-md);
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--g600);
+  text-align: center;
+}
+.pbtn:hover {
+  border-color: var(--brand);
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 10px);
+  background: var(--fg);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 99;
+}
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.duck-editor-root.pv .left,
+.duck-editor-root.pv .right,
+.duck-editor-root.pv .fbar,
+.duck-editor-root.pv .fname,
+.duck-editor-root.pv .zoomp {
+  display: none;
+}
+
+/* 다인용 모드: 1인용 전용 도구(블록 추가·플로팅 툴바·단축키)는 숨긴다 — 취합 캔버스는 반복 요소 스타일링만 */
+.duck-editor-root.mv #addPh,
+.duck-editor-root.mv .addgrid,
+.duck-editor-root.mv .fbar,
+.duck-editor-root.mv .keys,
+.duck-editor-root.mv #canvasLayer {
+  display: none;
+}
+#mtitle {
+  cursor: text;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+#mtitle[contenteditable="true"] {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- icons & late overrides (editorCss 뒤에 와야 스펙피시티 오버라이드가 유지된다) ---------- */
+.lci {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.lci svg {
+  width: 1em;
+  height: 1em;
+}
+.duck-editor-root .addgrid button i .lci svg {
+  width: 15px;
+  height: 15px;
+}
+.duck-editor-root .lr .lic {
+  display: inline-flex;
+  justify-content: center;
+}
+.duck-editor-root .lr .lic .lci svg {
+  width: 12px;
+  height: 12px;
+}
+.duck-editor-root .lr .lact button .lci svg {
+  width: 11px;
+  height: 11px;
+}
+.duck-editor-root .fbar button .lci svg {
+  width: 15px;
+  height: 15px;
+}
+.duck-editor-root .zoomp button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.duck-editor-root .btn {
+  gap: 5px;
+}
+.duck-editor-root .btn .lci svg {
+  width: 13px;
+  height: 13px;
+}
+.duck-editor-root .pbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.duck-editor-root .pbtn .lci svg {
+  width: 13px;
+  height: 13px;
+}
+.duck-editor-root .qsrc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.duck-editor-root .qsrc .lci svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.duck-editor-root .psub .lci svg {
+  vertical-align: -1.5px;
+}
+.duck-editor-root .mq {
+  position: absolute;
+  border: 1px solid var(--brand);
+  background: rgba(51, 119, 255, 0.08);
+}
+.duck-editor-root .blk .txt {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.duck-editor-root .fin textarea {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 1px 0;
+  resize: vertical;
+  min-height: 34px;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+.duck-editor-root .lr .lnm[contenteditable="true"] {
+  outline: 1.5px solid var(--brand);
+  border-radius: 4px;
+  padding: 0 3px;
+  background: #fff;
+}
+.duck-editor-root .lr.lk {
+  opacity: 0.75;
+}
+.duck-editor-root .sheetbg {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 29, 31, 0.44);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.duck-editor-root .sheet {
+  width: 330px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(16, 24, 40, 0.3);
+}
+.duck-editor-root .sheet .ptitle button {
+  color: var(--g400);
+}
+/* 버튼 리셋(.duck-editor-root button, 0-1-1)이 단일 클래스 규칙(0-1-0)을 이겨 토글이 투명해지는 문제 —
+     패널 컨트롤들의 스펙피시티를 리셋보다 높인다 */
+.duck-editor-root .tog {
+  background: var(--g200);
+  border-radius: var(--editor-radius-pill);
+}
+.duck-editor-root .tog.on {
+  background: var(--brand);
+}
+.duck-editor-root .btn {
+  padding: 7px 13px;
+  border-radius: var(--editor-radius-md);
+}
+.duck-editor-root .pbtn {
+  padding: 8px;
+  border: 1px solid var(--g100);
+  border-radius: var(--editor-radius-md);
+  color: var(--g600);
+}
+.duck-editor-root .alnrow button {
+  color: var(--g500);
+}
+.duck-editor-root .lr .lact button {
+  color: var(--g400);
+}
+.duck-editor-root .optlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.duck-editor-root .optrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.duck-editor-root .optrow input {
+  flex: 1;
+  min-width: 0;
+  background: var(--g50);
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-weight: 600;
+  font-size: 12px;
+  outline: none;
+}
+.duck-editor-root .optrow .optimg {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--g50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: var(--g400);
+}
+.duck-editor-root .optrow .optimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.duck-editor-root .optrow button {
+  color: var(--g400);
+}
+.duck-editor-root .optrow button:hover {
+  color: var(--fg);
+}
+.duck-editor-root .optprev {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 8px;
+  max-width: 100%;
+}
+.duck-editor-root .optprev img,
+.duck-editor-root .optprev .optph {
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  object-fit: cover;
+  background: var(--g100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--g500);
+}
+
+/* 판 크기 프리셋 — 8종이라 한 줄에 안 들어가서 4열 × 2행으로 감싼다 */
+.seg.wrap {
+  flex-wrap: wrap;
+}
+.seg.wrap > * {
+  flex: 1 0 calc(25% - 4px);
+}
+
+/* 다인용 편집 컨텍스트 바 — 게시 퍼널의 "직접 꾸미기"로 진입한 mv 모드에서만 표시 */
+.mvbar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-50);
+  color: var(--brand-600);
+  border-radius: var(--editor-radius-md);
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.duck-editor-root.mv .mvbar {
+  display: flex;
+}
+.mvbar .mvbar-t {
+  flex: 1 1 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mvbar .mvbar-t .lci svg {
+  width: 12px;
+  height: 12px;
+}
+.duck-editor-root .mvbar button {
+  flex: 1;
+  border-radius: var(--editor-radius-sm);
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--brand-600);
+  border: 1px solid var(--brand-100);
+}
+.duck-editor-root .mvbar #mvResume {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* 게시 퍼널 step 컨테이너 */
+.pubstep {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pubstep[hidden] {
+  display: none;
+}
+.pubnav {
+  display: flex;
+  gap: 8px;
+}
+/* step 1: 뒤 캔버스(취합 미리보기)가 보이도록 옅은 딤 + 우측 배치 */
+.duck-editor-root .sheetbg.s1 {
+  background: rgba(27, 29, 31, 0.14);
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+/* 폰트 셀렉트 — 숨은 네이티브 select + 커스텀 트리거/팝오버 */
+.duck-editor-root .fsel-native {
+  display: none;
+}
+.duck-editor-root .fsel-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: left;
+}
+.duck-editor-root .fsel-btn .fsel-lab {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duck-editor-root .fsel-btn > .lci {
+  color: var(--g400);
+}
+.duck-editor-root .fsel-btn .lci svg {
+  width: 13px;
+  height: 13px;
+}
+.duck-editor-root .fsel-pop {
+  position: fixed;
+  z-index: 90;
+  width: 232px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--g100);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.16); /* fbar와 동일 강도 */
+  padding: 4px;
+}
+.duck-editor-root .fsel-pop button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--fg);
+  text-align: left;
+}
+.duck-editor-root .fsel-pop button .fsel-lab {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duck-editor-root .fsel-pop button:hover {
+  background: var(--g50);
+}
+.duck-editor-root .fsel-pop button.on {
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+.duck-editor-root .fsel-pop button .lci svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* press feedback — 패널·툴바 버튼 한정 (SOCAR Frame 규율).
+   캔버스 블록/레이어 행은 드래그 제스처와 겹치므로 제외한다 */
+.duck-editor-root .btn,
+.duck-editor-root .fbar button,
+.duck-editor-root .addgrid button,
+.duck-editor-root .pbtn,
+.duck-editor-root .seg > *,
+.duck-editor-root .alnrow button,
+.duck-editor-root .zoomp button {
+  transition:
+    transform 100ms cubic-bezier(0.42, 0, 0.58, 1),
+    background-color 100ms cubic-bezier(0.42, 0, 0.58, 1);
+}
+.duck-editor-root .btn:active,
+.duck-editor-root .fbar button:active,
+.duck-editor-root .addgrid button:active,
+.duck-editor-root .pbtn:active,
+.duck-editor-root .seg > *:active,
+.duck-editor-root .alnrow button:active,
+.duck-editor-root .zoomp button:active {
+  transform: scale(0.94);
+}
+
+/* 게시 시트 해시태그 칩 */
+.tagchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tagchips:empty {
+  display: none;
+}
+.tagchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 6px 4px 10px;
+}
+.duck-editor-root .tagchip button {
+  width: 15px;
+  height: 15px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--brand-600);
+}
+.duck-editor-root .tagchip button:hover {
+  background: var(--brand-100);
+}

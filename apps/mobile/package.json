@@ -12,6 +12,6 @@
     "@ducktility/shared": "workspace:*"
   },
   "devDependencies": {
-    "typescript": "workspace:*"
+    "typescript": "^7.0.2"
   }
 }
